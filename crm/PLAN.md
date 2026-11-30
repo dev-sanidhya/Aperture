@@ -815,3 +815,8 @@ Code: `crm/app/bot/` (Claude Agent SDK, same pattern as Maddie PA). Founders lin
 - Groq maps this sheet as Company / DM mobile / City / Website, score = Live Meta ads, status = Outcome ("Not called" -> new); all other columns go into extra_fields.
 - Same bug hit Google Sheet links (Diksha pasted Drive links to the same workbook, 3 imports at 0 rows): a link without #gid exported only the first tab as CSV. Fix fc8d044: such links now download the whole workbook (export?format=xlsx) and pick the lead tab; links with #gid still import that tab.
 - Imported the sheet via Diksha's link in her session: 47 new leads, Influencer management list (the list she chose), assigned to Diksha, stage new. CRM now 263 leads.
+
+## 28. Founders and Jas manage lists (2026-11-30)
+- Lists (lead_categories) can now be created and deleted by founders only: CRM import page has "+ New list" (founders) and a founders-only "Lists" section with lead counts and Delete; Jas has crm_create_list, crm_delete_list (asks "Shall I go ahead?" first) and crm_move_list now takes up to 300 lead ids and any list key.
+- DB: migrations 20261130120000_create_lists (botw._make_category, public.create_lead_category, botw.create_list) and 20261130130000_delete_lists (botw._drop_category, public.delete_lead_category, botw.delete_list). Founder check is is_founder(); Diksha (caller) can't create or delete. Deleting a list that has leads requires a target list: its leads and imports move there first, leads are never deleted; the last list can't be deleted.
+- Applied via the Supabase SQL editor in the built-in browser (it is signed in to the Aperture org now) and recorded in schema_migrations. Tested with Jas: create, duplicate refused, delete with confirmation.
