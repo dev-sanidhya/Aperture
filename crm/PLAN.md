@@ -813,3 +813,5 @@ Code: `crm/app/bot/` (Claude Agent SDK, same pattern as Maddie PA). Founders lin
 - Meta_Ads_DM_CALL_LIST_2026-11-30.xlsx failed to import: the CRM only read the first tab ("Read me", notes) and never saw "Call list" (47 leads).
 - Fix 38b4dd1: pullFile now reads every visible tab and imports the one with the most rows carrying a phone number. Google Sheet links are unchanged (they import the tab in the link's gid).
 - Groq maps this sheet as Company / DM mobile / City / Website, score = Live Meta ads, status = Outcome ("Not called" -> new); all other columns go into extra_fields.
+- Same bug hit Google Sheet links (Diksha pasted Drive links to the same workbook, 3 imports at 0 rows): a link without #gid exported only the first tab as CSV. Fix fc8d044: such links now download the whole workbook (export?format=xlsx) and pick the lead tab; links with #gid still import that tab.
+- Imported the sheet via Diksha's link in her session: 47 new leads, Influencer management list (the list she chose), assigned to Diksha, stage new. CRM now 263 leads.
