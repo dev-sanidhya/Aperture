@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Aperture Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@page{size:1920px 1080px;margin:0}
+:root{--cream:#F2EEE7;--card:#FAF8F3;--ink:#0B0B0A;--or:#F26A21;--gray:#55514B;--dk:#151512}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink)}
+body{font-family:'Archivo',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.s{width:1920px;height:1080px;position:relative;overflow:hidden;break-after:page;page-break-after:always;background:var(--cream);color:var(--ink);padding:150px 104px 0}
+.s.dark{background:var(--ink);color:#F2EEE7}
+.hd,.ft{position:absolute;left:104px;right:104px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.16em;text-transform:uppercase}
+.hd{top:44px;color:#5b564f}.ft{bottom:44px;color:#5b564f}
+.hd b{color:var(--ink);font-weight:700}.dark .hd b{color:#fff}.dark .hd,.dark .ft{color:#8a857c}
+.ey{display:flex;align-items:center;gap:18px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-bottom:22px}
+.ey:before{content:"";width:36px;height:4px;background:var(--or)}
+h1,h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:-.01em;line-height:1.04}
+h2{font-size:100px}
+.hl{background:var(--or);color:var(--ink);padding:0 16px;margin-left:-16px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.or{color:var(--or)}
+.sub{font-size:32px;line-height:1.4;color:var(--gray);margin-top:26px;max-width:1000px}
+.dark .sub{color:#cfc9bf}
+.box{background:var(--card);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.dark .box{background:var(--dk);border-color:#F2EEE7;box-shadow:10px 10px 0 var(--or)}
+.mono{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em}
+.ico{width:64px;height:64px;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;flex:none;background:transparent}
+.ico svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico.f{background:var(--or)}
+.dark .ico{border-color:#F2EEE7}
+.dark .ico.f{border-color:var(--ink)}
+.li{display:flex;gap:26px;align-items:center;margin-bottom:26px}
+.li h3{font-size:36px;font-weight:700;line-height:1.1}
+.li p{font-size:26px;color:var(--gray);margin-top:4px}
+.dark .li p{color:#bdb7ad}
+.split{display:flex;gap:80px;align-items:flex-start;margin-top:10px}
+.cols{display:grid;gap:28px;margin-top:56px}
+.big{font-family:'Archivo Black',sans-serif;line-height:1}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px;letter-spacing:.12em;padding:6px 14px;border:2.5px solid var(--ink);text-transform:uppercase}
+.tag.o{background:var(--or)}
+.chip{font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.1em;text-transform:uppercase;border:3px solid var(--ink);padding:14px 22px;background:var(--card)}
+.win{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:3px solid var(--ink);font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.12em;text-transform:uppercase}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.dot.o{background:var(--or)}.dot.r{border:3px solid var(--ink);background:none}
+
+.ph{border:3px dashed var(--or)!important;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(242,106,33,.07) 14px 28px)!important}
+.stamp{position:absolute;right:104px;top:92px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px;letter-spacing:.14em;text-transform:uppercase;background:var(--or);color:var(--ink);padding:8px 16px;border:3px solid var(--ink);transform:rotate(2deg);z-index:5}
+.st .big{font-size:104px}
+.lbl{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:21px;color:var(--gray);margin-top:16px;line-height:1.35}
+.dark .lbl{color:#bdb7ad}
+.bar{width:112px;border:3px solid var(--ink);background:var(--or);box-shadow:8px 8px 0 var(--ink);position:relative}
+.bar span{position:absolute;top:-52px;left:0;right:0;text-align:center;font-family:'Archivo Black';font-size:38px}
+
+.chip.dk{background:var(--dk);border-color:#F2EEE7;color:#F2EEE7}
+.g{display:grid;gap:34px}
+.c{padding:34px 34px 30px}
+.c h3{font-size:38px;line-height:1.1;margin:18px 0 12px}
+.c p{font-size:25px;line-height:1.38;color:var(--gray)}
+.dark .c p{color:#bdb7ad}
+.n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px;letter-spacing:.14em;color:var(--or);text-transform:uppercase}
+.pl{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.pl span{font-family:'JetBrains Mono',monospace;font-size:18px;letter-spacing:.08em;text-transform:uppercase;border:2.5px solid var(--ink);padding:8px 14px;background:var(--card)}
+.dark .pl span{background:var(--dk);border-color:#F2EEE7;color:#F2EEE7}
+.pt{font-size:27px;padding:13px 0;border-top:2px solid #cfc9be;line-height:1.3}
+.dark .pt{border-color:#3a3731}
+.pt b{color:var(--or)}
+.bub{padding:18px 24px;font-size:26px;line-height:1.3;margin-top:14px;width:78%}
+.bub.u{background:#F2EEE7;color:var(--ink);margin-left:auto}
+.bub.a{border:3px solid var(--or);background:#2a1c12;color:#F2EEE7}
+.bub i{display:block;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.bub.u i{color:#6b665e}.bub.a i{color:var(--or)}
+.st4{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M9 13h7M9 17h7"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-11"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l6.5 2.5L12 20z"/><path d="M9.5 13 21 3"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="shutter" viewBox="0 0 100 100"><g fill="none" stroke="#0B0B0A" stroke-width="3.6"><circle cx="50" cy="50" r="44"/><path d="M50 32l15.6 9v18L50 68 34.4 59V41z"/><path d="M50 6c7 12 10 19 12 26"/><path d="M88 28 68 40"/><path d="M88 72 68 60"/><path d="M50 94c-7-12-10-19-12-26"/><path d="M12 72l20-12"/><path d="M12 28l20 12"/></g><circle cx="50" cy="50" r="3.6" fill="#0B0B0A"/></symbol>
+</defs></svg>
+<section class="s dark" style="padding:0"><div class="hd"><b>Aperture</b><span>What we do</span><span>aperturecm.in</span></div>
+  <div style="position:absolute;left:104px;top:200px;width:1050px">
+    <div class="ey">Capabilities</div>
+    <h1 style="font-size:140px;line-height:.98;color:#F2EEE7">WHAT<br><span class="or">APERTURE<br>DOES.</span></h1>
+    <p style="font-size:36px;line-height:1.4;color:#d8d2c8;margin-top:36px;width:900px">AI systems, automation, apps and websites for businesses that are done doing things by hand.</p>
+  </div>
+  <div style="position:absolute;right:-200px;top:90px;width:800px;height:800px;background:var(--or);transform:rotate(7deg);display:flex;align-items:center;justify-content:center"><svg style="width:640px;height:640px;transform:rotate(-7deg)"><use href="#shutter"/></svg></div>
+  <div class="ft"><span>Aperture / Gurugram, India</span><span>November 2026</span></div>
+</section>
+<section class="s"><div class="hd"><b>Aperture</b><span>Overview</span><span>aperturecm.in</span></div><div class="ey">Overview</div><h2>Four things.<br><span class="hl">All in-house.</span></h2>
+<p class="sub">Two founders, hands-on. No subcontractors and no handoffs to people you have not met.</p>
+<div class="g" style="grid-template-columns:repeat(4,1fr);margin-top:56px"><div class="box c "><div class="ico f"><svg><use href="#i-chat"/></svg></div><h3>AI that does the work</h3><p>Agents that answer customers, chase tasks and make phone calls.</p></div><div class="box c "><div class="ico f"><svg><use href="#i-layers"/></svg></div><h3>Systems and integrations</h3><p>Your CRM, forms, chats and tools connected so nothing is typed twice.</p></div><div class="box c "><div class="ico f"><svg><use href="#i-grid"/></svg></div><h3>Apps and products</h3><p>Portals, dashboards, internal tools and mobile apps. We write the code.</p></div><div class="box c "><div class="ico f"><svg><use href="#i-doc"/></svg></div><h3>Websites and brand</h3><p>The front door of your company, built to convert, not just to look good.</p></div></div><div class="ft"><span>Aperture</span><span>01</span></div></section>
+<section class="s dark"><div class="hd"><b>Aperture</b><span>AI chat agents</span><span>aperturecm.in</span></div><div style="display:flex;justify-content:space-between;gap:60px">
+<div style="width:860px"><div class="ey">01 / Chat agents</div>
+<h2 style="font-size:84px">Every message<br>answered in<br><span class="or">seconds.</span></h2>
+<p class="sub" style="margin-bottom:40px">Instagram, WhatsApp, website chat and Telegram, day and night, in your brand's voice.</p>
+<div class="li"><div class="ico"><svg><use href="#i-chat"/></svg></div><div><h3>Replies like your team would</h3><p>Trained on your offer, tone and rules</p></div></div>
+<div class="li"><div class="ico"><svg><use href="#i-doc"/></svg></div><div><h3>Qualifies every enquiry</h3><p>Name, budget, city, timing, saved for you</p></div></div>
+<div class="li"><div class="ico"><svg><use href="#i-phone"/></svg></div><div><h3>Books the call or hands over</h3><p>Fees and final decisions stay with people</p></div></div></div>
+<div class="box" style="width:780px;padding:0;position:relative;height:780px">
+<div class="mono" style="display:flex;justify-content:space-between;padding:24px 30px 0;font-size:19px"><span style="color:#8a857c">Instagram message / sample</span><span style="color:var(--or)">&#9679; Live</span></div>
+<div style="padding:12px 30px"><div class="bub u" style="margin-left:auto"><i>Customer</i>Hi! We want to redo our 3BHK in Pune. What does it cost?</div>
+<div class="bub a"><i>Aperture</i>Happy to help. Roughly what budget are you planning?</div>
+<div class="bub u" style="width:60%"><i>Customer</i>Around 12 lakh.</div>
+<div class="bub a"><i>Aperture</i>Great. Can our designer call you tomorrow at 4 PM?</div></div>
+<div style="position:absolute;left:30px;right:30px;bottom:70px;background:var(--or);color:var(--ink);padding:16px 24px;display:flex;gap:16px;align-items:center;font-weight:700;font-size:28px"><div class="ico" style="width:46px;height:46px;border-color:var(--ink);color:var(--ink)"><svg style="width:26px;height:26px"><use href="#i-check"/></svg></div>Saved to CRM / call booked</div>
+<div class="mono" style="position:absolute;left:30px;bottom:26px;font-size:17px;color:#8a857c">Sample conversation</div></div></div><div class="ft"><span>Aperture / Sample data</span><span>02</span></div></section>
+<section class="s"><div class="hd"><b>Aperture</b><span>CRM and lead funnels</span><span>aperturecm.in</span></div><div class="ey">02 / CRM and lead funnels</div>
+<h2 style="font-size:90px">Every enquiry<br><span class="hl">in one list.</span></h2>
+<p class="sub" style="margin-top:20px">Meta ads, DMs, forms and calls all land in one CRM, already sorted.</p>
+<div class="box" style="margin-top:34px;padding:0;overflow:hidden"><div class="win"><span class="dot"></span><span class="dot o"></span><span class="dot r"></span><span style="margin-left:14px">Your CRM / sample data</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:22px 30px 30px"><div><div class="mono" style="font-size:19px;font-weight:700;display:flex;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:12px"><span>Needs you</span><span class="or">1</span></div><div style="background:var(--or);border:3px solid var(--ink);padding:18px 20px;margin-top:18px"><div style="font-weight:800;font-size:28px">Kabir M.</div><div style="font-size:22px;margin-top:4px">Wants a person, Mumbai</div></div></div><div><div class="mono" style="font-size:19px;font-weight:700;display:flex;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:12px"><span>Active</span><span class="or">3</span></div><div style="background:#fff;border:3px solid var(--ink);padding:18px 20px;margin-top:18px"><div style="font-weight:800;font-size:28px">Dev M.</div><div style="font-size:22px;margin-top:4px">Budget met, Mumbai</div></div></div><div><div class="mono" style="font-size:19px;font-weight:700;display:flex;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:12px"><span>Nurtured</span><span class="or">2</span></div><div style="background:#fff;border:3px solid var(--ink);padding:18px 20px;margin-top:18px"><div style="font-weight:800;font-size:28px">Riya K.</div><div style="font-size:22px;margin-top:4px">Follow up in 2 weeks</div></div></div><div><div class="mono" style="font-size:19px;font-weight:700;display:flex;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:12px"><span>Not a fit</span><span class="or">1</span></div><div style="background:#fff;border:3px solid var(--ink);padding:18px 20px;margin-top:18px"><div style="font-weight:800;font-size:28px">Sana S.</div><div style="font-size:22px;margin-top:4px">Below minimum budget</div></div></div></div></div><div class="pl" style="margin-top:30px"><span>Qualify or disqualify on your budget bar</span><span>Daily enquiry counts</span><span>Follow-ups sent for you</span><span>Admin console, change rules live</span></div><div class="ft"><span>Aperture / Sample data</span><span>03</span></div></section>
+<section class="s"><div class="hd"><b>Aperture</b><span>AI voice calling</span><span>aperturecm.in</span></div><div style="display:flex;justify-content:space-between;gap:60px"><div style="width:900px"><div class="ey">03 / Voice agents</div>
+<h2 style="font-size:88px">An AI that<br><span class="hl">makes the calls.</span></h2>
+<p class="sub" style="margin-bottom:36px">Answers your phone and calls your leads. Hindi, English, Marathi, Bengali and more.</p>
+<div class="li"><div class="ico f"><svg><use href="#i-phone"/></svg></div><div><h3>Inbound, 24 by 7</h3><p>Picks up after hours, notes what the caller wants</p></div></div>
+<div class="li"><div class="ico f"><svg><use href="#i-send"/></svg></div><div><h3>Outbound lists</h3><p>Follow-ups, reminders, cold enquiries revived</p></div></div>
+<div class="li"><div class="ico f"><svg><use href="#i-users"/></svg></div><div><h3>Hands over when unsure</h3><p>Speaks only from facts you give it</p></div></div></div>
+<div class="box" style="width:760px;padding:36px 40px;margin-top:10px"><div class="mono" style="font-size:19px;color:var(--gray)">Real result / Tanu Locks, Kolkata</div>
+<div style="display:flex;gap:40px;align-items:flex-end;margin-top:60px;height:300px">
+<div style="text-align:center"><div class="bar" style="height:90px;background:#d9d3c8"><span>~20</span></div><div class="mono" style="font-size:18px;margin-top:18px">Before</div></div>
+<div style="text-align:center"><div class="bar" style="height:225px"><span>50</span></div><div class="mono" style="font-size:18px;margin-top:18px">With Aperture</div></div>
+<div style="font-size:28px;line-height:1.4;color:var(--gray);padding-bottom:50px">Calls answered a day. Amount closed up 62%.</div></div></div></div><div class="ft"><span>Aperture</span><span>04</span></div></section>
+<section class="s dark"><div class="hd"><b>Aperture</b><span>Call QA and Aperture Ops</span><span>aperturecm.in</span></div><div style="display:flex;justify-content:space-between;gap:60px"><div style="width:900px"><div class="ey">04 / Aperture Ops</div>
+<h2 style="font-size:84px">Every call<br><span class="or">checked and scored.</span></h2>
+<p class="sub" style="margin-bottom:36px">For BPOs and call centers. Not a small sample, the whole floor.</p>
+<div class="li"><div class="ico"><svg><use href="#i-bars"/></svg></div><div><h3>Scores every call</h3><p>Minutes after it ends, against your checklist</p></div></div>
+<div class="li"><div class="ico"><svg><use href="#i-eyeoff"/></svg></div><div><h3>Live floor view</h3><p>See who is on a call and how it is going</p></div></div>
+<div class="li"><div class="ico"><svg><use href="#i-check"/></svg></div><div><h3>Bonuses that calculate themselves</h3><p>Plus a login for your clients</p></div></div></div>
+<div class="box" style="width:740px;padding:36px 40px;margin-top:10px"><div class="mono" style="font-size:19px;color:#8a857c">Call score / sample</div>
+<div style="display:flex;align-items:center;gap:36px;margin:24px 0 26px"><div style="position:relative;width:190px;height:190px;flex:none"><svg viewBox="0 0 140 140" style="width:190px;height:190px"><circle cx="70" cy="70" r="58" fill="none" stroke="#F26A21" stroke-width="13"/><circle cx="70" cy="70" r="58" fill="none" stroke="#F2EEE7" stroke-width="13" stroke-dasharray="335 365" transform="rotate(-90 70 70)"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="big" style="font-size:66px">92</div><div class="mono" style="font-size:14px;color:#8a857c">Score</div></div></div><div style="font-size:26px;line-height:1.4;color:#bdb7ad">Greeting, offer, answer and compliance, all checked.</div></div>
+<div style="border-top:3px solid #F2EEE7"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #3a3731;padding:16px 0;font-size:26px"><span>Greeted the customer</span><b class="mono or">Pass</b></div><div style="display:flex;justify-content:space-between;border-bottom:2px solid #3a3731;padding:16px 0;font-size:26px"><span>Explained the offer</span><b class="mono or">Pass</b></div><div style="display:flex;justify-content:space-between;padding:16px 0;font-size:26px"><span>Followed compliance script</span><b class="mono or">Pass</b></div></div></div></div><div class="ft"><span>Aperture / Sample data</span><span>05</span></div></section>
+<section class="s"><div class="hd"><b>Aperture</b><span>Team assistant</span><span>aperturecm.in</span></div><div style="display:flex;justify-content:space-between;gap:60px"><div style="width:880px"><div class="ey">05 / Team assistant</div>
+<h2 style="font-size:88px">A helper that<br><span class="hl">chases tasks</span><br>for you.</h2>
+<p class="sub" style="margin-bottom:36px">Lives on Telegram. Running with a live agency.</p>
+<div class="li"><div class="ico f"><svg><use href="#i-send"/></svg></div><div><h3>Gives out the work</h3><p>To the right person, by working hours</p></div></div>
+<div class="li"><div class="ico f"><svg><use href="#i-clock"/></svg></div><div><h3>Checks in and warns</h3><p>You hear fast if something is late</p></div></div>
+<div class="li"><div class="ico f"><svg><use href="#i-check"/></svg></div><div><h3>Closes it on proof</h3><p>Done only when the team sends the file</p></div></div></div>
+<div class="box" style="width:760px;padding:0;height:760px;position:relative;background:var(--ink);color:#F2EEE7;box-shadow:10px 10px 0 var(--or)"><div class="mono" style="display:flex;justify-content:space-between;padding:24px 30px 0;font-size:19px"><span style="color:#8a857c">Telegram / sample</span><span style="color:var(--or)">&#9679; Live</span></div>
+<div style="padding:12px 30px"><div class="bub u"><i>You</i>Send the deck to the client by 6 PM.</div><div class="bub a"><i>Helper</i>Given to the design team. I will check in at 3 PM.</div><div class="bub u" style="width:60%"><i>Team member</i>Done. Sent the PDF.</div></div>
+<div style="position:absolute;left:30px;right:30px;bottom:70px;background:var(--or);color:var(--ink);padding:18px 24px;font-weight:700;font-size:28px">Task closed / proof checked</div>
+<div class="mono" style="position:absolute;left:30px;bottom:26px;font-size:17px;color:#8a857c">Sample conversation</div></div></div><div class="ft"><span>Aperture / Sample data</span><span>06</span></div></section>
+<section class="s dark"><div class="hd"><b>Aperture</b><span>Websites and brand</span><span>aperturecm.in</span></div><div class="ey">06 / Websites and brand</div><h2 style="font-size:92px">Your front door,<br><span class="or">built to convert.</span></h2>
+<div class="g" style="grid-template-columns:repeat(3,1fr);margin-top:52px"><div class="box c "><div class="ico f"><svg><use href="#i-doc"/></svg></div><h3>Company websites</h3><p>Fast, clean sites and landing pages. Static or WordPress, with SEO and location pages.</p><div class="pl"><span>Landing pages</span><span>SEO</span><span>Maintenance</span></div></div><div class="box c "><div class="ico f"><svg><use href="#i-layers"/></svg></div><h3>3D and scroll sites</h3><p>Cinematic scroll-driven pages, like the camera-flight home tour we are making for an interior studio in Hyderabad.</p><div class="pl"><span>Scroll 3D</span><span>Motion</span><span>WebGL</span></div></div><div class="box c "><div class="ico f"><svg><use href="#i-grid"/></svg></div><h3>Brand identity</h3><p>Logo, colours, type and a system your team can reuse, so everything looks like one company.</p><div class="pl"><span>Identity</span><span>Guidelines</span></div></div></div><div class="mono" style="margin-top:40px;font-size:22px;color:#bdb7ad">Recent: coaching institute site, microfinance brand and portal, interior design studios, trading platform UI.</div><div class="ft"><span>Aperture</span><span>07</span></div></section>
+<section class="s"><div class="hd"><b>Aperture</b><span>Apps and products</span><span>aperturecm.in</span></div><div class="ey">07 / Apps and products</div><h2 style="font-size:92px">Software we<br><span class="hl">write and own.</span></h2>
+<div class="g" style="grid-template-columns:repeat(4,1fr);margin-top:52px"><div class="box c "><div class="ico f"><svg><use href="#i-grid"/></svg></div><h3>Web apps and SaaS</h3><p>MVPs, dashboards and admin panels, from idea to launch.</p></div><div class="box c "><div class="ico f"><svg><use href="#i-users"/></svg></div><h3>Client portals</h3><p>A private login where your customers track orders, loans or progress.</p></div><div class="box c "><div class="ico f"><svg><use href="#i-send"/></svg></div><h3>Mobile apps</h3><p>iOS and Android apps with login, OTP by SMS and an admin side.</p></div><div class="box c "><div class="ico f"><svg><use href="#i-layers"/></svg></div><h3>Internal tools</h3><p>The spreadsheet-and-WhatsApp mess, replaced by one proper tool.</p></div></div><div class="box c" style="margin-top:34px;display:flex;gap:30px;align-items:center;padding:28px 34px"><div class="n" style="white-space:nowrap">Also</div><p style="font-size:26px;color:var(--ink);line-height:1.35">A 3D room design tool, so a client can see a finished room before it is built.</p></div><div class="ft"><span>Aperture</span><span>08</span></div></section>
+<section class="s dark"><div class="hd"><b>Aperture</b><span>Integrations</span><span>aperturecm.in</span></div><div class="ey">08 / Integrations and automation</div><h2 style="font-size:92px">Tools that<br><span class="or">talk to each other.</span></h2>
+<p class="sub">Stop doing by hand what a system should do for you.</p>
+<div class="st4" style="margin-top:52px">
+<div class="box c"><div class="n">Connect</div><h3>CRM, email, forms</h3><p>Leads routed and enriched, emails and follow-ups sent on their own.</p></div>
+<div class="box c"><div class="n">Messaging</div><h3>WhatsApp, SMS, Telegram</h3><p>Reminders, OTP and alerts on the channel people actually read.</p></div>
+<div class="box c"><div class="n">Data</div><h3>Sheets, databases, APIs</h3><p>One source of truth, daily reports, dashboards your team can read.</p></div>
+<div class="box c"><div class="n">Outreach</div><h3>Lead discovery</h3><p>Finding, scoring and contacting the right companies, with a human on every send.</p></div></div><div class="ft"><span>Aperture</span><span>09</span></div></section>
+<section class="s"><div class="hd"><b>Aperture</b><span>Who we work with</span><span>aperturecm.in</span></div><div class="ey">Who we work with</div><h2 style="font-size:92px">Businesses that<br><span class="hl">live on enquiries.</span></h2>
+<div class="g" style="grid-template-columns:repeat(4,1fr);margin-top:56px"><div class="box c" style="padding:30px"><div class="n">Agencies</div><h3 style="font-size:34px;margin:14px 0 8px">PR, influencer, marketing</h3><p style="font-size:23px">Brand enquiries answered, creators sorted, team on track.</p></div><div class="box c" style="padding:30px"><div class="n">Interiors</div><h3 style="font-size:34px;margin:14px 0 8px">Design studios</h3><p style="font-size:23px">DMs, calls and WhatsApp qualified before a designer calls.</p></div><div class="box c" style="padding:30px"><div class="n">Education</div><h3 style="font-size:34px;margin:14px 0 8px">Coaching institutes</h3><p style="font-size:23px">Student enquiries answered all day, same team.</p></div><div class="box c" style="padding:30px"><div class="n">Call centers</div><h3 style="font-size:34px;margin:14px 0 8px">BPOs</h3><p style="font-size:23px">Call QA, floor view, bonuses and client logins.</p></div><div class="box c" style="padding:30px"><div class="n">Manufacturing</div><h3 style="font-size:34px;margin:14px 0 8px">Makers and traders</h3><p style="font-size:23px">Inbound calls picked up, orders noted.</p></div><div class="box c" style="padding:30px"><div class="n">Finance</div><h3 style="font-size:34px;margin:14px 0 8px">Fintech and microfinance</h3><p style="font-size:23px">Portals, dashboards and loan tracking.</p></div><div class="box c" style="padding:30px"><div class="n">Real estate</div><h3 style="font-size:34px;margin:14px 0 8px">Builders and agents</h3><p style="font-size:23px">Ad enquiries qualified on budget.</p></div><div class="box c" style="padding:30px"><div class="n">Nonprofits</div><h3 style="font-size:34px;margin:14px 0 8px">Security and open source</h3><p style="font-size:23px">Chapter sites, event registration, docs.</p></div></div><div class="ft"><span>Aperture</span><span>10</span></div></section>
+<section class="s dark"><div class="hd"><b>Aperture</b><span>Proof</span><span>aperturecm.in</span></div><div class="ey">Real results</div><h2>Already working<br>for <span class="or">real businesses.</span></h2>
+<div class="g" style="grid-template-columns:repeat(3,1fr);margin-top:52px"><div class="box c"><div class="n">Glad U Came</div><div style="font-size:24px;color:#bdb7ad;margin-top:6px">PR agency, Mumbai</div><div class="big" style="font-size:92px;margin:24px 0 10px;color:#F2EEE7">11 sec</div><div style="font-size:28px;font-weight:700;line-height:1.3">Time to reply to a message</div><p style="margin-top:14px;font-size:23px">97% of chats handled with no mistakes, up from 35% on day one.</p></div><div class="box c"><div class="n">ROCCS' Accounts Academy</div><div style="font-size:24px;color:#bdb7ad;margin-top:6px">Coaching, Gurgaon</div><div class="big" style="font-size:92px;margin:24px 0 10px;color:#F2EEE7">+64%</div><div style="font-size:28px;font-weight:700;line-height:1.3">More students, same team</div><p style="margin-top:14px;font-size:23px">About 85 messages answered every day.</p></div><div class="box c"><div class="n">Tanu Locks</div><div style="font-size:24px;color:#bdb7ad;margin-top:6px">Lock maker, Kolkata</div><div class="big" style="font-size:92px;margin:24px 0 10px;color:#F2EEE7">+62%</div><div style="font-size:28px;font-weight:700;line-height:1.3">More sales closed</div><p style="margin-top:14px;font-size:23px">Calls answered went from about 20 to 50 a day.</p></div></div><div class="mono" style="position:absolute;left:104px;bottom:92px;font-size:18px;color:#8a857c">Glad U Came: live account, 30 Oct to 4 Nov 2026. Tanu Locks earlier figures are worked out from the 2.5x call volume.</div><div class="ft"><span>Aperture</span><span>11</span></div></section>
+<section class="s"><div class="hd"><b>Aperture</b><span>How we work</span><span>aperturecm.in</span></div><div class="ey">How we work</div><h2 style="font-size:92px">Simple steps.<br><span class="hl">No surprises.</span></h2>
+<div class="st4" style="margin-top:56px"><div class="box c"><div class="n">Step 1</div><h3>Free teardown</h3><p>Tell us the workflow. We send back what we would build, what it saves and what it costs.</p></div><div class="box c"><div class="n">Step 2</div><h3>Setup</h3><p>We build and connect it to your channels and tools. Usually about a week.</p></div><div class="box c"><div class="n">Step 3</div><h3>Go live</h3><p>It starts working on real messages, with your team watching the first days.</p></div><div class="box c"><div class="n">Step 4</div><h3>Monthly review</h3><p>We read the reports with you, fix what went wrong and keep improving.</p></div></div><div class="pl" style="margin-top:36px"><span>Both founders on every project</span><span>Reply within 48 hours</span><span>Setup fee agreed first</span></div><div class="ft"><span>Aperture</span><span>12</span></div></section><section class="s dark" style="padding:0"><div class="hd"><b>Aperture</b><span>Next step</span><span>aperturecm.in</span></div>
+  <div style="position:absolute;left:104px;top:170px;width:1500px"><div class="ey">Next step</div>
+  <h1 style="font-size:112px;line-height:1;color:#F2EEE7">TELL US WHAT<br>YOU WANT <span class="or">BUILT.</span></h1>
+  <p style="font-size:32px;line-height:1.4;color:#d8d2c8;margin-top:30px;width:900px">Describe the workflow or the project. We will send a free teardown: what we would build, what it would save, what it would cost.</p>
+  <div style="display:inline-block;background:var(--or);color:var(--ink);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:26px;letter-spacing:.12em;padding:20px 34px;margin-top:40px">GET YOUR FREE TEARDOWN &rarr; APERTURECM.IN</div></div>
+  <div style="position:absolute;right:104px;top:700px;text-align:right;font-size:28px;line-height:1.6;color:#d8d2c8"><b style="color:#fff">Atharva Singh</b> +91 99900 52074<br><b style="color:#fff">Sanidhya Shishodia</b> +91 93683 22072<br>aperturecmservice@gmail.com</div>
+  <div class="ft"><span>Aperture / Gurugram, India</span><span>13</span></div></section></body></html>
