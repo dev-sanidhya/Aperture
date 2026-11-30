@@ -808,3 +808,8 @@ Code: `crm/app/bot/` (Claude Agent SDK, same pattern as Maddie PA). Founders lin
 - Tested through the agent: booked a 15 min test call (only Sanidhya invited, Meet link, IST correct), then cancelled it. Render deploy 62294b7 live with the GOOGLE_* env.
 - If bookings ever fail with "Google sign-in failed", re-run `node --env-file=.env scripts/google-auth.js` in crm/app/bot and copy GOOGLE_REFRESH_TOKEN to Render.
 
+
+## 27. File import picks the lead tab (2026-11-30)
+- Meta_Ads_DM_CALL_LIST_2026-11-30.xlsx failed to import: the CRM only read the first tab ("Read me", notes) and never saw "Call list" (47 leads).
+- Fix 38b4dd1: pullFile now reads every visible tab and imports the one with the most rows carrying a phone number. Google Sheet links are unchanged (they import the tab in the link's gid).
+- Groq maps this sheet as Company / DM mobile / City / Website, score = Live Meta ads, status = Outcome ("Not called" -> new); all other columns go into extra_fields.
