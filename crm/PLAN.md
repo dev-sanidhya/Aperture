@@ -826,3 +826,8 @@ Code: `crm/app/bot/` (Claude Agent SDK, same pattern as Maddie PA). Founders lin
 - bot/src/sheetImport.js mirrors the CRM importer (lead-tab picker, header detection, cached sheet_layouts, Groq mapping fallback). DB: migration 20261201120000_bot_import_sheet (botw.import_sheet): founder who asked = imported_by, new leads assigned to the caller (Diksha) so they show on Today, existing leads keep stage/calls/notes/caller and only refresh details + list, tagged Telegram.
 - Tested: preview on the Meta Ads link (47 already in CRM, now in the founders' META Ads list), DB function in a rolled-back transaction (2 new, 1 updated, follow-up reminder), agent asks before writing. Render live 8703b79.
 - Ideas for more Jas features waiting for a decision: crm/JAS_IDEAS.md.
+
+## 30. Jas makes Excel, PDF reports and PDF decks (2026-12-01)
+- New tools (founders only): make_excel (read-only SQL, up to 6 sheets x 5000 rows, readable headers, IST times, autofilter), make_report_pdf (A4) and make_deck_pdf (16:9; cover, statement, bullets, stats, table, close). Files are collected per run and sent in the chat right after the text reply (sendDocument).
+- PDFs drawn with pdfkit in the Aperture deck theme (cream #F2EEE7 / ink / orange #F26A21, Archivo Black uppercase headlines with *highlight* blocks, JetBrains Mono labels, 3px borders with hard shadows, shutter mark). Fonts bundled in bot/assets/fonts (OFL). No headless browser, so it fits the free Render instance.
+- Tested via Jas: Interested/deck export (2 sheets, 36 + 11 rows), weekly calling report (3 pages), November pipeline review deck (9 slides). Samples in crm/jas-samples (not in git: real lead data). Render live bd24332.
