@@ -517,3 +517,8 @@ separate repo: https://github.com/dev-sanidhya/CRM. Full design doc:
 
 ## 2026-11-30: Services deck
 Built decks/services/ (Aperture_Services_Deck_v1.pdf, 14 pages, no pricing) covering all service lines. Client names and figures still need each client OK before it goes out.
+
+## 2026-12-05 Real estate deck
+- Built `decks/real-estate/` (12 pages, PDF + source/deck.html) from `decks/_template.html`, content taken from the live demo aperture-realestate-demo.vercel.app (5 parts: enquiry follow-up, site visits, loan documents, construction updates, weekly report).
+- All visuals are drawn mockups marked sample data. No pricing (none decided for real estate), no client names. Contact email taken from the demo (info@aperturecm.in).
+- Committed locally, not pushed (public repo, decks need approval first).
