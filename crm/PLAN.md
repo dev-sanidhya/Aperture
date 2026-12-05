@@ -858,3 +858,5 @@ Code: `crm/app/bot/` (Claude Agent SDK, same pattern as Maddie PA). Founders lin
 - Agent run limits raised: 80 turns, 10 min timeout. Markdown links shown as "text: url" on Telegram.
 - Test: 5 Gurugram interior studios found, checked and previewed in ~105 s, about $0.74 at API rates (covered by subscription). Live as b2202fd.
 - Memory model explained to the user: stateless per message; AGENT.md + clock + people/lists + last 16 chat messages; CRM and files fetched by tools on demand.
+
+- 2026-12-05: Jas switched from Opus 5.5 to Sonnet 5.5 (default in bot/src/agent.js; BOT_MODEL env still overrides). Simple question test: 8 s, about $0.08 at API rates.
