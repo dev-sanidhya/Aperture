@@ -522,3 +522,5 @@ Built decks/services/ (Aperture_Services_Deck_v1.pdf, 14 pages, no pricing) cove
 - Built `decks/real-estate/` (12 pages, PDF + source/deck.html) from `decks/_template.html`, content taken from the live demo aperture-realestate-demo.vercel.app (5 parts: enquiry follow-up, site visits, loan documents, construction updates, weekly report).
 - All visuals are drawn mockups marked sample data. No pricing (none decided for real estate), no client names. Contact email taken from the demo (info@aperturecm.in).
 - Committed locally, not pushed (public repo, decks need approval first).
+
+- (same day) v1 revised: Calendly button is now a real link, added Qualify leads and Inventory slides (6 parts, 13 pages), simpler wording. Not pushed.
