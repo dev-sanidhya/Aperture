@@ -897,3 +897,9 @@ Goal from Sanidhya: stop losing leads by neglect, see leads as flowcharts / time
 - Caller mode: BOT_CALLERS="Diksha:<code>" (Render + bot/.env, not in git). Diksha links in a private chat with /start <code>; ignored in groups; no /report. Her runs get read-only tools (CRM reads, lead_health, lead_journey, charts, files, scan_website, crm_check_leads, web search), no writes, no memory facts, no recall, run_sql blocked from botw.*, bot_messages, bot_state and system tables. Prompt block: address her by name, quick call help, refuse founder-only info, send changes to the CRM.
 - Broadcasts (daily update, review calendar notices) go to founders only.
 - Tested as Diksha: Global Tree call prep, refused revenue split + memory, sent the follow-up request to the CRM. Live as e304641.
+
+## 39. Ask Jas from the CRM + calmer UI (2026-12-07)
+- Diksha reaches Jas from the CRM: "Ask Jas" in her menu (callers only; opens t.me/ApertureAssistant_bot) and "Ask Jas about this lead" on every lead's Next step card (t.me/...?start=lead_<id>, which makes Jas brief the lead: what happened, what to do / say). First use needs her one-time /start code.
+- Jas replies are short by default (3-6 lines; caller chat max 5 lines).
+- UI simplified: lead page header = name + stage + one line (city · calls · website); the journey card is now one "Next step" headline, the cause underneath, a thin 7-segment bar and "Interested · step 3 of 7". Today rows: 2 short lines (when/state + "No answer · 5 calls", then the action or the note). Leads list rows: name + stage on one line, journey dots + one line (cause when action is needed, otherwise the next date).
+- Checked in the browser (mobile width). Live: CRM 6f18c01, bot 852ced1.
