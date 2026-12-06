@@ -881,3 +881,12 @@ Goal from Sanidhya: stop losing leads by neglect, see leads as flowcharts / time
 - CRM: Today shows "Don't lose these" between Deck and Try again, always expanded, red reason chip per lead; every lead page has a next-step banner (review time, missed follow-up, deck/interest going cold, nothing planned, next follow-up); new founder page /pipeline with the funnel flowchart (biggest drop callout) and slipping buckets with one action line each.
 - At launch Diksha's save section is 0 (her slipping leads are overdue, already in Due now, or review-stage for founders).
 - Not verified in the browser yet: the production login needs a founder to sign in in the browser pane (Claude does not type passwords). Build/types/lint pass.
+
+## 37. Every lead gets a journey, cause and hint (2026-12-07)
+- Sanidhya: the flowchart should not be only a top view; every lead needs its own position plus a suggested cause / hint.
+- Migration 20261207140000_lead_insights (applied, recorded): public.lead_insights view (security_invoker) for every lead: step 1-8 (Added..Won), state (active, stuck, closed, later, won, junk), cause, hint, tone, tip (ask team size). Same rules as Jas.
+- CRM: lead page JourneyCard (7-step flow with current dot, red X where a closed lead stopped, cause, Next hint, tip) replaces the next-step banner; leads list rows show journey dots + cause + hint and a new "Needs action" filter; Today rows show "Next: ..." when a lead needs action; Pipeline adds "Every lead, by where it stopped" (groups by step, needs-action first, red drop boxes link to the group and open it).
+- Jas: lead_journey tool (same causes/hints), lead timeline picture shows cause + Next.
+- Data at launch: 187 active, 136 closed, 18 stuck. 97 closed leads have no loss reason logged (hint: log why).
+- Jas memory: 10 facts suggested from the 210 past messages, waiting for founder approval (nothing saved).
+- Checked in the browser (signed in): lead page card, Needs action list, Pipeline groups. Live: CRM 5dc0e8b, bot cf37c0b.
