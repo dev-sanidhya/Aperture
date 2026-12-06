@@ -874,3 +874,10 @@ Goal from Sanidhya: stop losing leads by neglect, see leads as flowcharts / time
 - Live data at launch: 18 slipping (14 reviews with no outcome, 3 overdue, 1 no next step); 74 junk candidates (46 old losses, 15 DNC, 13 wrong numbers) not moved yet, waiting for a founder "clean up".
 - Not verified: CRM pages not clicked through in the browser (login expired); build, types and lint pass.
 - Live: bot f45af85 on Render, CRM f45af85 on Vercel.
+
+## 36. CRM lead tracking down to Diksha (2026-12-07)
+- Root cause found: get_queue only showed leads with a reminder or retry date; a lead tried or spoken to with nothing planned fell out of every Today section (invisible).
+- Migration 20261207130000_crm_lead_tracking (applied, recorded): get_queue adds section "save" ("Don't lose these": no_next_step, deck_cold, warm_cold, with why + days_silent), excludes junk; public.get_funnel (founders) and public.get_slipping (founders all, callers their own).
+- CRM: Today shows "Don't lose these" between Deck and Try again, always expanded, red reason chip per lead; every lead page has a next-step banner (review time, missed follow-up, deck/interest going cold, nothing planned, next follow-up); new founder page /pipeline with the funnel flowchart (biggest drop callout) and slipping buckets with one action line each.
+- At launch Diksha's save section is 0 (her slipping leads are overdue, already in Due now, or review-stage for founders).
+- Not verified in the browser yet: the production login needs a founder to sign in in the browser pane (Claude does not type passwords). Build/types/lint pass.
