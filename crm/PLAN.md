@@ -903,3 +903,12 @@ Goal from Sanidhya: stop losing leads by neglect, see leads as flowcharts / time
 - Jas replies are short by default (3-6 lines; caller chat max 5 lines).
 - UI simplified: lead page header = name + stage + one line (city · calls · website); the journey card is now one "Next step" headline, the cause underneath, a thin 7-segment bar and "Interested · step 3 of 7". Today rows: 2 short lines (when/state + "No answer · 5 calls", then the action or the note). Leads list rows: name + stage on one line, journey dots + one line (cause when action is needed, otherwise the next date).
 - Checked in the browser (mobile width). Live: CRM 6f18c01, bot 852ced1.
+
+## 40. Ask Jas inside the CRM (2026-12-07)
+- Sanidhya: Jas must answer inside the CRM, not open Telegram.
+- CRM page /ask ("Ask Jas" in everyone's menu; founders get a "Memory" link there, the separate Jas memory nav item was folded in). Chat UI: bubbles, "Jas is thinking", suggestion chips (caller vs founder), pictures inline, files downloadable. Lead pages' "Ask Jas about this lead" opens /ask?lead=<id> and auto-asks for a brief.
+- Flow: browser -> CRM route /api/jas (GET history, POST ask) and /api/jas/file/[id] -> bot /crm/* with the user's Supabase access token (refreshed if near expiry). Bot verifies the ES256 JWT locally with Supabase JWKS (the /auth/v1/user check returned 403 for valid CRM sessions), then reads name + role from profiles itself; the CRM never says who the user is. Answers run in the background; the page polls every 2 s.
+- Per-profile chat id 8e15 + uuid prefix in bot_messages; pictures/files in botw.chat_files (migration 20261207160000, applied). Founders run in founder mode, Diksha in caller mode. Replies in the CRM chat capped at ~6 short lines.
+- Render env added: SUPABASE_URL, SUPABASE_ANON_KEY (public values). Vercel MCP had no permission to set env vars, so the design needs none on Vercel (bot URL is a constant).
+- Incident: an edit dropped helper functions in crmChat.js and every /crm request crashed the bot (Telegram down ~10 min). Fixed in 3b617da and server.js now catches any CRM handler error.
+- Tested in the browser signed in: lead brief and objection question answered in the CRM. Live: bot 983e43b.
