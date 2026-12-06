@@ -860,3 +860,17 @@ Code: `crm/app/bot/` (Claude Agent SDK, same pattern as Maddie PA). Founders lin
 - Memory model explained to the user: stateless per message; AGENT.md + clock + people/lists + last 16 chat messages; CRM and files fetched by tools on demand.
 
 - 2026-12-05: Jas switched from Opus 5.5 to Sonnet 5.5 (default in bot/src/agent.js; BOT_MODEL env still overrides). Simple question test: 8 s, about $0.08 at API rates.
+
+## 35. Jas memory, leak radar, pictures, junk, advisor (2026-12-07)
+Goal from Sanidhya: stop losing leads by neglect, see leads as flowcharts / timelines, keep junk out of the normal CRM (still in KPIs), and make Jas a reasoning advisor. Token use must stay flat as memory grows.
+- Migration 20261207120000_jas_memory_and_lead_health (applied via SQL editor, recorded):
+  - botw.memory_facts (layer 1 pinned facts, capped 6000 chars), botw.chat_summaries (layer 2 rolling summary + reset point), bot_messages.tsv full-text (layer 3), botw.lead_research (layer 4), botw.agent_runs (tokens/cost per run).
+  - leads.junk_at/junk_reason/junk_closed, revisit_at/revisit_note; botw.set_junk, botw.set_revisit, public.set_lead_junk, public.list_memory_facts, public.edit_memory_fact.
+  - Views botw.lead_health (overdue, no_next_step, review_no_outcome, deck_going_cold, warm_going_cold, on_track + warmth) and botw.junk_candidates.
+- Bot: memory.js (remember, edit_memory, recall, find_research, save_research; Haiku 5.5 summary after replies; /reset no longer deletes, archive stays), charts.js (resvg PNGs: chart_lead_timeline, chart_leak_radar, chart_pipeline_flow, chart_custom; sent as Telegram photos), leadOps.js (lead_health, future_pitch, crm_clean_up preview/apply, crm_junk, crm_set_revisit).
+- Prompt cache fix: clock moved out of the system prompt; system = AGENT.md + people + pinned facts (stable). Recent window 6 messages + summary instead of 16. Effort high. Test: ~45-86K cache read vs 4-6 uncached input tokens per message, $0.06-0.12 per answer at API rates.
+- AGENT.md: Thinking and advising, Your memory, Stopping leads from slipping sections; daily update now short (<=15 lines + leak radar picture), Sunday adds pipeline flowchart, future pitches, clean-up count.
+- CRM: leads list hides junk everywhere, new tabs "Pitch later" and "Junk"; lead page has revisit date/note and Move to junk / Restore (founders); new founder page /jas to edit or forget Jas memory.
+- Live data at launch: 18 slipping (14 reviews with no outcome, 3 overdue, 1 no next step); 74 junk candidates (46 old losses, 15 DNC, 13 wrong numbers) not moved yet, waiting for a founder "clean up".
+- Not verified: CRM pages not clicked through in the browser (login expired); build, types and lint pass.
+- Live: bot f45af85 on Render, CRM f45af85 on Vercel.
