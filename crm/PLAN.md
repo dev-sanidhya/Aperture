@@ -890,3 +890,10 @@ Goal from Sanidhya: stop losing leads by neglect, see leads as flowcharts / time
 - Data at launch: 187 active, 136 closed, 18 stuck. 97 closed leads have no loss reason logged (hint: log why).
 - Jas memory: 10 facts suggested from the 210 past messages, waiting for founder approval (nothing saved).
 - Checked in the browser (signed in): lead page card, Needs action list, Pipeline groups. Live: CRM 5dc0e8b, bot cf37c0b.
+
+## 38. Memory facts saved, Diksha can ask Jas (2026-12-07)
+- Saved the 10 founder-approved facts from past chats into botw.memory_facts (27% of the space).
+- Jas memory page stays founders-only (nav, page redirect, RPC check). Everything else Diksha already sees is fine per Sanidhya (Telegram tags stay).
+- Caller mode: BOT_CALLERS="Diksha:<code>" (Render + bot/.env, not in git). Diksha links in a private chat with /start <code>; ignored in groups; no /report. Her runs get read-only tools (CRM reads, lead_health, lead_journey, charts, files, scan_website, crm_check_leads, web search), no writes, no memory facts, no recall, run_sql blocked from botw.*, bot_messages, bot_state and system tables. Prompt block: address her by name, quick call help, refuse founder-only info, send changes to the CRM.
+- Broadcasts (daily update, review calendar notices) go to founders only.
+- Tested as Diksha: Global Tree call prep, refused revenue split + memory, sent the follow-up request to the CRM. Live as e304641.
