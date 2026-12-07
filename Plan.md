@@ -524,3 +524,8 @@ Built decks/services/ (Aperture_Services_Deck_v1.pdf, 14 pages, no pricing) cove
 - Committed locally, not pushed (public repo, decks need approval first).
 
 - (same day) v1 revised: Calendly button is now a real link, added Qualify leads and Inventory slides (6 parts, 13 pages), simpler wording. Not pushed.
+
+## 2026-12-07: Cambridge Overseas demo (review call 3:30 pm IST)
+- Built `cambridge-overseas-demo/` (single-file interactive demo, run with launch config `cambridge-demo` on port 3013, or open index.html directly). Call prep in `cambridge-overseas-demo/CALL_BRIEF.md`.
+- Angles: owner refused retainers, so pitch is a one-time build they own; they posted a Study Visa Counselor job on 2 Dec ("inquiries, calling, follow-ups"); coaching (New Cambridge College) to visa handoff is the unique hook; parent updates in Hindi/Punjabi; deadline reliability.
+- Next: log call outcome in CRM, capture owner name and team size, send fixed-price one-time proposal if positive.
