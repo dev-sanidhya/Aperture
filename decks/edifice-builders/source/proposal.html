@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proposal for Edifice Builders | Aperture Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: letter; margin: 0.55in 0.6in 0.55in 0.6in; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Figtree", sans-serif; color: #141414; font-size: 10.5pt; line-height: 1.55; }
+  h1, h2, h3, .price, .brand { font-family: "Bricolage Grotesque", sans-serif; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 11pt; }
+  .brand svg { width: 24px; height: 24px; }
+  .prep { text-align: right; font-size: 8.5pt; color: #555; line-height: 1.5; }
+  h1 { font-size: 27pt; font-weight: 800; line-height: 1.12; letter-spacing: -0.5px; margin: 0 0 12px; max-width: 5.2in; }
+  .lede { color: #555; font-size: 11pt; max-width: 6.2in; margin: 0 0 24px; }
+  section { padding: 0 0.15in; }
+  h2 { font-size: 16pt; font-weight: 700; margin: 0 0 10px; letter-spacing: -0.2px; }
+  h3 { font-size: 11pt; font-weight: 600; margin: 0 0 8px; }
+  ul { margin: 0; padding-left: 16px; }
+  li { margin: 0 0 6px; font-size: 9.6pt; }
+  .gap { height: 18px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { border: 1px solid #ddd9d0; border-radius: 12px; padding: 13px 14px 12px; break-inside: avoid; }
+  .card.pick { border: 1.5px solid #f2b01e; box-shadow: 0 1px 4px rgba(242,176,30,0.25); }
+  .card .name { font-size: 10.5pt; font-weight: 500; margin: 0 0 6px; }
+  .price { font-size: 14.5pt; font-weight: 700; line-height: 1.3; margin: 0 0 6px; }
+  .sub { font-size: 8pt; color: #666; margin: 0 0 8px; }
+  .label { font-size: 8.5pt; font-weight: 600; margin: 0 0 7px; }
+  .card li { font-size: 8.6pt; margin-bottom: 4px; }
+  .note { font-size: 8pt; color: #555; margin: 10px 0 0; max-width: 5.4in; line-height: 1.6; }
+  .table-wrap { padding: 0 0.15in; margin-top: 26px; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+  th { font-weight: 500; color: #555; font-size: 8pt; text-align: right; padding: 4px 0 6px; border-bottom: 1px solid #e4e1da; }
+  th:first-child { text-align: left; }
+  td { padding: 8px 0; border-bottom: 1px solid #e4e1da; text-align: right; }
+  td:first-child { text-align: left; }
+  td.when { color: #444; }
+  tr.total td { border-top: 1.2px solid #222; border-bottom: none; font-weight: 600; }
+  .small { font-size: 7.8pt; color: #555; margin-top: 10px; }
+  .page-break { break-before: page; }
+  p { margin: 0 0 8px; }
+  .muted { color: #555; }
+  .tiny { font-size: 7.3pt; color: #444; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">
+    <svg viewBox="0 0 64 64" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="32" cy="32" r="29" stroke-width="3.2"/>
+      <g stroke-width="3.2">
+        <line x1="44" y1="32" x2="56.25" y2="46"/>
+        <line x1="38" y1="42.39" x2="32" y2="60"/>
+        <line x1="26" y1="42.39" x2="7.75" y2="46"/>
+        <line x1="20" y1="32" x2="7.75" y2="18"/>
+        <line x1="26" y1="21.61" x2="32" y2="4"/>
+        <line x1="38" y1="21.61" x2="56.25" y2="18"/>
+      </g>
+      <polygon points="44,32 38,42.39 26,42.39 20,32 26,21.61 38,21.61" stroke-width="3.2"/>
+    </svg>
+    Aperture Studio
+  </div>
+  <div class="prep">Prepared for Nikhil Thard,<br>Edifice Builders, 7 December 2026</div>
+</div>
+
+<h1>Proposal: enquiry handling and lead generation</h1>
+<p class="lede">We will build an assistant that answers enquiries for your two Indiranagar offices and three Yelahanka villas on WhatsApp, follows up, arranges visits with your security or caretaker, and passes serious enquiries to you. We will also bring in the enquiries through portal listings and ads.</p>
+
+<section>
+  <h2>What you get</h2>
+  <ul>
+    <li>Replies on WhatsApp with property details, photos, brochure and location, at any hour.</li>
+    <li>A few questions on each enquiry: team size, move-in date, budget, broker or direct for offices; purpose, timing and funding for villas.</li>
+    <li>Visits arranged with your security or caretaker, and reminders to the visitor.</li>
+    <li>Follow-up messages to people who go quiet. Automated calls are added once the WhatsApp assistant is live.</li>
+    <li>A WhatsApp message to you only when someone is serious, wants to discuss rent or price, or asks something we cannot answer. Negotiation and closing stay with you.</li>
+    <li>A short summary to you each evening.</li>
+    <li>Enquiries from property portals, Google, brokers and direct outreach to teams, all sent to the same assistant.</li>
+  </ul>
+
+  <div class="gap"></div>
+  <h2>Price</h2>
+  <h3>Automation setup: choose one</h3>
+  <div class="grid">
+    <div class="card pick">
+      <div class="name">Option 1: monthly</div>
+      <div class="price">₹28,000 a month</div>
+      <div class="label">Everything included</div>
+      <ul>
+        <li>The build, all AI, WhatsApp and call costs (up to 500 conversations and 300 call minutes a month, then at cost)</li>
+        <li>All fixes, changes and upgrades</li>
+        <li>A call with us every two weeks</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="name">Option 2: one time</div>
+      <div class="price">₹1,20,000, then ₹8,000 a month</div>
+      <div class="sub">Half before we start, half at go-live.</div>
+      <div class="label">What it covers</div>
+      <ul>
+        <li>The build, then bug fixes and small changes</li>
+        <li>You pay AI, WhatsApp and call costs directly, at actual cost</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="page-break"></div>
+
+<section>
+  <h3>Lead generation: a fixed fee, plus a success fee only when a deal is signed</h3>
+  <div class="grid">
+    <div class="card">
+      <div class="name">Offices: 60-day pilot</div>
+      <div class="price">₹2,00,000 for 60 days</div>
+      <div class="label">The goal</div>
+      <ul>
+        <li>30 qualified enquiries, enough for about 10 site visits and a first signed lease</li>
+        <li>Google Search ads, upgraded portal listings, brokers and direct outreach to teams, and our management</li>
+        <li>Success fee: half of one month's rent (about ₹1,57,500) for each office leased to a tenant we sourced, within 6 months of the introduction</li>
+        <li>Setup</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="name">Villas: when ready</div>
+      <div class="price">0.5% of the sale value</div>
+      <div class="label">The same model</div>
+      <ul>
+        <li>A fixed fee agreed once villa price, size and bedrooms are confirmed</li>
+        <li>Success fee: 0.5% of the sale value for each villa sold to a buyer we sourced</li>
+        <li>Setup</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">We start with the offices and add the villas when they are ready. Bangalore brokers usually charge 1 to 3 months' rent on a lease and 1 to 2% on a sale. Either works with Option 1 or Option 2. The ad budget is separate: about ₹1,20,000 over the 60 days (₹2,000 a day), paid by you directly to Google and the portals.</p>
+</section>
+
+<div class="table-wrap">
+  <h3>How the pilot fee is paid</h3>
+  <table>
+    <thead><tr><th>Payment</th><th>When</th><th>Amount</th></tr></thead>
+    <tbody>
+      <tr><td>25% on signing</td><td class="when">Day 1</td><td>₹50,000</td></tr>
+      <tr><td>25% at milestone 1</td><td class="when">Week 4 (10 qualified enquiries)</td><td>₹50,000</td></tr>
+      <tr><td>50% at the pilot readout</td><td class="when">Week 8</td><td>₹1,00,000</td></tr>
+      <tr class="total"><td>Pilot fee</td><td></td><td>₹2,00,000</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Plus applicable taxes. The ad budget is separate and goes straight to the platforms.</p>
+</div>
+
+<div class="gap"></div>
+<div class="gap"></div>
+<section>
+  <h2>How we start</h2>
+  <p style="max-width:5.6in">We start with the two offices and add the villas when you want. Before anything goes live we test with your own messages. We will agree the go-live date on our call.</p>
+</section>
+
+<div class="gap"></div>
+<section>
+  <div class="grid">
+    <div class="card">
+      <h3>We need from you</h3>
+      <ul>
+        <li>Photos, brochures and map pins for each property, plus a short walkthrough video and floor plans for the offices</li>
+        <li>Lease terms: deposit, lock-in, maintenance and fit-out</li>
+        <li>Villa price, size and bedrooms</li>
+        <li>Phone numbers for security and the caretaker</li>
+        <li>The visit times you want to offer</li>
+        <li>The portals you use now, what you pay and how enquiries reach you</li>
+        <li>Your terms for brokers who bring a tenant</li>
+        <li>An ad budget of about ₹1,20,000 for the 60 days, paid directly to Google and the portals</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Terms</h3>
+      <ul>
+        <li>Automation monthly items have a three-month minimum and are invoiced monthly in advance.</li>
+        <li>Ad accounts are opened in your name.</li>
+        <li>A qualified enquiry has a live need for 25 to 50 seats, a budget that fits ₹3.15 lakh a month, a move-in within 90 days and a working phone number.</li>
+        <li>Each week we report enquiries by source, cost per enquiry and visits booked. We do not promise a lease or a sale.</li>
+        <li>Automated calls start only after you have heard a recorded sample.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="gap"></div>
+<section>
+  <h2>To go ahead</h2>
+  <p class="muted">Tell us which option, and we will confirm the start of the office pilot.</p>
+  <p class="muted">info@aperturecm.in</p>
+  <p class="tiny">Property details are from your LinkedIn posts of 7 December 2026.</p>
+</section>
+
+</body>
+</html>

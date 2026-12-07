@@ -534,3 +534,10 @@ Built decks/services/ (Aperture_Services_Deck_v1.pdf, 14 pages, no pricing) cove
 - 10-slide PDF deck at `decks/cambridge-overseas/Aperture_Cambridge_Overseas_Deck_v1.pdf` (source `decks/cambridge-overseas/source/deck.html`), Aperture brutalist theme, mirrors the live demo.
 - Flow: cover, what we heard, six jobs, ad replies, coaching to visa, documents, application board, deadlines and parents, built once (no retainer), next step with demo link.
 - No pricing in the deck. All names are sample data. Committed locally only (public repo rule for decks).
+
+### 2026-12-07 - Edifice Builders proposal v2 (commercials from Sanjay Dubey pilot)
+- Rebuilt the Edifice proposal as HTML (`decks/edifice-builders/source/proposal.html`, same look and wording as the original PDF, which had no source in the repo) and rendered `decks/edifice-builders/Aperture_Edifice_Proposal_v2.pdf`. Copy also at `~/Downloads/Aperture-Studio-Proposal-v2.pdf`.
+- Automation options unchanged (28,000/month or 1,20,000 + 8,000/month).
+- Lead generation swapped from 40k/50k monthly retainers to the AIGTMChannel pilot terms: offices 2,00,000 for 60 days (25/25/50 on Day 1, Week 4 at 10 qualified enquiries, Week 8 readout), success fee half a month's rent (~1,57,500) per office leased within 6 months of introduction; villas same model when ready, success fee 0.5% of sale value. Ad budget ~1,20,000 over 60 days paid by the owner direct to Google and portals. Added qualified enquiry definition, lease terms, video/floor plans, broker terms to needs/terms.
+- Numbers passed through at cost: no Aperture margin on the pilot. AIGTMChannel/Sanjay not named in the client PDF.
+- Open: decide whether to add a margin on the pilot fee or success fee; confirm with Sanjay that the success fee is billed via Aperture. Committed locally, not pushed (pricing + client name, public repo).
