@@ -32,7 +32,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .hero{padding-top:36px;padding-bottom:34px}
 .hero>p{font-size:1.08rem;color:var(--soft);margin-top:14px}
 .hero>p.hint{margin-top:22px;font-weight:600;color:var(--ink)}
-.props{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.props{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}
 .prop{display:grid;grid-template-columns:72px 1fr;gap:12px;align-content:start;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px}
 .prop:hover{border-color:var(--ink)}
 .prop svg{width:72px;height:72px}
@@ -168,6 +168,21 @@ footer{margin-top:34px;font-size:.8rem;color:#8e897f;max-width:80ch}
   .day time{grid-column:1/-1}
   .day .more{padding-left:14px}
 }
+.bgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.bmain{background:var(--paper);color:var(--ink);border-radius:18px;padding:16px;overflow-x:auto}
+.bsub{font-size:.86rem;color:var(--soft);margin:2px 0 10px}
+.bmain table{width:100%;border-collapse:collapse;font-size:.86rem}
+.bmain th{text-align:left;font-size:.74rem;color:var(--soft);font-weight:600;padding:6px;border-bottom:1.5px solid var(--ink)}
+.bmain td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.bmain td small{display:block;color:var(--soft);font-size:.76rem}
+.st{display:inline-block;border-radius:8px;padding:3px 8px;font-size:.76rem;font-weight:600;background:var(--line)}
+.st.s2,.st.s3,.st.s4,.st.s5{background:var(--gold-bg);box-shadow:inset 0 0 0 1px var(--gold)}.st.s6{background:#d9fdd3}
+.nx{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:600}
+.bside .guard{margin-top:0;margin-bottom:12px}
+.dl{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:.84rem}
+.dl b{white-space:nowrap}.dl.hot b{color:#b25d00}
+.lr{display:flex;align-items:center;gap:8px;font-size:.84rem;margin:4px 0}.lr span{width:62px}.lr i{display:block;height:8px;background:var(--ink);border-radius:9px}
+@media (max-width:860px){.bgrid{grid-template-columns:1fr}.props{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -195,6 +210,10 @@ footer{margin-top:34px;font-size:.8rem;color:#8e897f;max-width:80ch}
       <svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="27" cy="24" r="9" fill="#f2a900" stroke="#121212" stroke-width="2"/><circle cx="52" cy="32" r="7" fill="#fff" stroke="#121212" stroke-width="2"/><g fill="none" stroke="#121212" stroke-width="2" stroke-linejoin="round"><path d="M10 64c0-11 8-19 17-19s17 8 17 19z"/><path d="M40 64c1-9 6-15 12-15s11 6 12 15z"/></g></svg>
       <div><b>Harman's father</b><span>Asks in Punjabi what is happening with his daughter's Canada file.</span><em>Answers in his language</em></div>
     </button>
+    <button class="prop" data-go="board">
+      <svg viewBox="0 0 76 76" aria-hidden="true"><rect x="10" y="14" width="16" height="22" fill="#f2a900"/><g fill="none" stroke="#121212" stroke-width="2"><rect x="8" y="12" width="60" height="52" rx="4"/><path d="M28 12v52M48 12v52M14 44h8M34 22h8M34 32h8M54 22h8"/></g></svg>
+      <div><b>Your team's board</b><span>Every student, every university, every counsellor in one place.</span><em>Tap a stage, the rest follows</em></div>
+    </button>
   </div>
 </div>
 
@@ -212,6 +231,7 @@ footer{margin-top:34px;font-size:.8rem;color:#8e897f;max-width:80ch}
         <button data-p="ad" aria-pressed="true">Student from an ad</button>
         <button data-p="file" aria-pressed="false">Arjun's UK file</button>
         <button data-p="parent" aria-pressed="false">Harman's father</button>
+        <button data-p="board" aria-pressed="false">Your team's board</button>
       </div>
       <div class="devtabs" role="tablist">
         <button role="tab" data-d="them" aria-selected="true">Their phone</button>
@@ -237,6 +257,16 @@ footer{margin-top:34px;font-size:.8rem;color:#8e897f;max-width:80ch}
             <form class="say" id="ownerSay" hidden><input id="ownerText" placeholder="Write to them yourself" autocomplete="off" maxlength="200" aria-label="Your message"><button>Send</button></form>
           </div>
           <div class="guard" id="guard"></div>
+        </div>
+      </div>
+      <div id="boardView" hidden>
+        <div class="bgrid">
+          <div class="bmain"><h3>Applications across universities</h3><p class="bsub">Tap "Next" as a counsellor would. Watch the parent update, the deadlines and the team load on the right.</p><div id="bTable"></div></div>
+          <div class="bside">
+            <div class="guard"><h4>Coming deadlines, all students</h4><div id="bDead"></div></div>
+            <div class="guard"><h4>Just sent</h4><div id="bLog"><div id="bEmpty" style="color:var(--soft)">Nothing yet. Move an application.</div></div></div>
+            <div class="guard"><h4>Team load (25 people, sample of 6 counsellors)</h4><div id="bLoad"></div></div>
+          </div>
         </div>
       </div>
       <p class="note">This demonstration runs only in your browser and recognises common questions. Nothing is sent to anyone. The real system is set up and tested on your students, countries and fees.</p>
@@ -609,6 +639,38 @@ function answerParent(t){
 }
 function saved(){S.saved++;const g=$("#guard");g.textContent="";g.appendChild(el("h4",null,"Calls your counsellors did not have to take"));const b=el("div");b.innerHTML=`<b style="font:750 2rem 'Bricolage Grotesque',sans-serif">${S.saved}</b> answered from Harman's file, in ${LANG[R.lang]}.`;g.appendChild(b)}
 
+/* ---------- team board ---------- */
+const STG=["Shortlisted","Applied","Offer received","Fees paid","CAS / LOA / CoE","Visa filed","Visa approved"];
+const PSTG={en:["shortlisted","application submitted","offer letter received","fee paid","CAS / LOA received","visa filed","VISA APPROVED"],hi:["शॉर्टलिस्ट","आवेदन जमा","ऑफर लेटर मिल गया","फीस जमा","CAS / LOA मिल गया","वीज़ा फाइल हुआ","वीज़ा मंज़ूर"],pa:["ਸ਼ਾਰਟਲਿਸਟ","ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ","ਆਫ਼ਰ ਲੈਟਰ ਮਿਲ ਗਿਆ","ਫੀਸ ਜਮ੍ਹਾਂ","CAS / LOA ਮਿਲ ਗਿਆ","ਵੀਜ਼ਾ ਫਾਈਲ ਹੋਇਆ","ਵੀਜ਼ਾ ਮਨਜ਼ੂਰ"]};
+const B0=()=>({apps:[
+ ["Harmanpreet Kaur","Jaswinder","Conestoga College","Canada","Simran",2],["Harmanpreet Kaur","Jaswinder","Humber College","Canada","Simran",1],
+ ["Arjun Sharma","Rakesh","Coventry University","UK","Aman",3],["Arjun Sharma","Rakesh","Univ. of Hertfordshire","UK","Aman",2],
+ ["Simranjeet Singh","Kulwinder","Deakin University","Australia","Priya",5],["Nandini Verma","Sunita","TU Chemnitz","Germany","Rohit",1],
+ ["Karan Mehta","Anil","Arizona State University","USA","Neha",1],["Karan Mehta","Anil","UT Dallas","USA","Neha",0],
+ ["Gurleen Kaur","Paramjit","Fanshawe College","Canada","Vikram",4],["Ishaan Bansal","Meena","Univ. of Windsor","Canada","Simran",0]
+ ].map(a=>({n:a[0],par:a[1],u:a[2],c:a[3],who:a[4],s:a[5]})),
+ dead:[["Coventry deposit · Arjun",3],["GIC payment · Gurleen",5],["Biometrics · Simranjeet",6],["Conestoga deposit · Harmanpreet",11]],
+ load:{Simran:34,Aman:29,Priya:31,Rohit:22,Neha:27,Vikram:25}});
+let B=B0();
+function drawBoard(){
+ $("#bTable").innerHTML="<table><tr><th>Student</th><th>University</th><th>Counsellor</th><th>Stage</th><th></th></tr>"+B.apps.map((a,i)=>`<tr><td><b>${a.n}</b><small>${a.c}</small></td><td>${a.u}</td><td>${a.who}</td><td><span class="st s${a.s}">${STG[a.s]}</span></td><td>${a.s<6?`<button class="nx" data-i="${i}">Next</button>`:"✓"}</td></tr>`).join("")+"</table>";
+ $$("#bTable .nx").forEach(b=>b.onclick=()=>moveApp(+b.dataset.i));
+ $("#bDead").innerHTML=B.dead.slice().sort((a,b)=>a[1]-b[1]).map(d=>`<div class="dl ${d[1]<=5?"hot":""}"><span>${d[0]}</span><b>${inDays(d[1])}</b></div>`).join("");
+ const mx=Math.max(...Object.values(B.load));
+ $("#bLoad").innerHTML=Object.entries(B.load).map(([k,v])=>`<div class="lr"><span>${k}</span><i style="width:${v/mx*70}%"></i>${v}</div>`).join("")+'<div style="font-size:.78rem;color:var(--soft);margin-top:6px">New enquiries go to whoever has the fewest open students.</div>';
+}
+function bLog(t,small){const g=$("#bLog");$("#bEmpty")?.remove();const m=el("div","gm");m.appendChild(el("small",null,small));m.appendChild(document.createTextNode(t));g.prepend(m)}
+function moveApp(i){
+ const a=B.apps[i];a.s++;
+ const greet={en:`Namaste ${a.par} ji. ${a.n.split(" ")[0]}, ${a.u}: `,hi:`नमस्ते ${a.par} जी। ${a.n.split(" ")[0]}, ${a.u}: `,pa:`ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${a.par} ਜੀ। ${a.n.split(" ")[0]}, ${a.u}: `}[R.lang];
+ bLog(greet+PSTG[R.lang][a.s],`WhatsApp to ${a.par} (parent), ${LANG[R.lang]}`);
+ if(a.s===2){B.dead.push([`${a.u} deposit · ${a.n.split(" ")[0]}`,14]);bLog(`Deposit deadline added for ${inDays(14)}. Reminders ${REM[R.rem]}.`,"Deadline set")}
+ if(a.s===5){B.dead.push([`Biometrics · ${a.n.split(" ")[0]}`,9]);bLog(`Biometrics reminder set for ${inDays(9)}.`,"Deadline set")}
+ if(a.s===6)bLog(`Congratulations sent to ${a.n.split(" ")[0]}, with your Google review link and a referral ask.`,"Visa approved");
+ bLog(`${a.who} moved ${a.n} · ${a.u} to ${STG[a.s]}`,"Logged for you");
+ drawBoard();
+}
+
 /* sending */
 function send(t){
  t=t.trim();if(!t)return;
@@ -626,8 +688,10 @@ function send(t){
  idle();
 }
 function choose(k){
- key=k;
  $$("#pick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===k));
+ const bd=k==="board";$("#boardView").hidden=!bd;$(".devices").hidden=bd;$(".devtabs").style.visibility=bd?"hidden":"";
+ if(bd){B=B0();drawBoard();$("#bLog").innerHTML='<div id="bEmpty" style="color:var(--soft)">Nothing yet. Move an application.</div>';return}
+ key=k;
  reset();
 }
 function reset(){
