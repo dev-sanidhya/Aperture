@@ -529,3 +529,8 @@ Built decks/services/ (Aperture_Services_Deck_v1.pdf, 14 pages, no pricing) cove
 - Built `cambridge-overseas-demo/` (single-file interactive demo, run with launch config `cambridge-demo` on port 3013, or open index.html directly). Call prep in `cambridge-overseas-demo/CALL_BRIEF.md`.
 - Angles: owner refused retainers, so pitch is a one-time build they own; they posted a Study Visa Counselor job on 2 Dec ("inquiries, calling, follow-ups"); coaching (New Cambridge College) to visa handoff is the unique hook; parent updates in Hindi/Punjabi; deadline reliability.
 - Next: log call outcome in CRM, capture owner name and team size, send fixed-price one-time proposal if positive.
+
+### 2026-12-07 - Cambridge Overseas deck
+- 10-slide PDF deck at `decks/cambridge-overseas/Aperture_Cambridge_Overseas_Deck_v1.pdf` (source `decks/cambridge-overseas/source/deck.html`), Aperture brutalist theme, mirrors the live demo.
+- Flow: cover, what we heard, six jobs, ad replies, coaching to visa, documents, application board, deadlines and parents, built once (no retainer), next step with demo link.
+- No pricing in the deck. All names are sample data. Committed locally only (public repo rule for decks).
