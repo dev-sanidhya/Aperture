@@ -1,689 +1,777 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Student Desk Demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Student desk for Cambridge Overseas | Aperture Studio</title>
+<meta property="og:title" content="Student enquiries, files and parent updates, handled for you">
+<meta property="og:description" content="A working demo prepared by Aperture Studio for Cambridge Overseas.">
+<link rel="icon" href="mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=Figtree:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --navy:#1b2a5e;--navy2:#24356f;--ink:#141a2e;--muted:#6b7390;--line:#e3e6ef;
-  --bg:#f4f6fb;--card:#fff;--orange:#f7941d;--orange2:#fff3e3;
-  --green:#18a058;--green2:#e6f6ec;--red:#d93b3b;--red2:#fde8e8;--amber:#c98200;--amber2:#fff6dc;
-  --wa:#e7ffdb;--wabg:#efeae2;
+:root{--paper:#f3f1ec;--ink:#121212;--soft:#5f5b53;--line:#ddd8cd;--gold:#f2a900;--gold-bg:#fff3d1;--dim:#bdb8ad;--panel:#201f1b}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 Figtree,"Noto Sans Devanagari","Noto Sans Gurmukhi",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,6vw,3.7rem);font-weight:750;max-width:18ch}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:750;margin-bottom:10px}
+h3{font-size:1.12rem;font-weight:600}
+p{max-width:64ch}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.brand img{width:32px;height:32px;object-fit:contain;filter:grayscale(1) brightness(1.15) contrast(1.6);mix-blend-mode:multiply}
+.for{color:var(--soft);font-size:.86rem;text-align:right;line-height:1.35}
+.hero{padding-top:36px;padding-bottom:34px}
+.hero>p{font-size:1.08rem;color:var(--soft);margin-top:14px}
+.hero>p.hint{margin-top:22px;font-weight:600;color:var(--ink)}
+.props{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.prop{display:grid;grid-template-columns:72px 1fr;gap:12px;align-content:start;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.prop:hover{border-color:var(--ink)}
+.prop svg{width:72px;height:72px}
+.prop b{display:block;font:600 1.02rem/1.2 "Bricolage Grotesque",sans-serif}
+.prop span{display:block;font-size:.87rem;color:var(--soft);margin-top:4px}
+.prop em{display:block;font-style:normal;font-weight:600;font-size:.9rem;margin-top:6px}
+
+.stage{background:var(--ink);color:var(--paper);padding:28px 0 40px}
+.modes{display:flex;gap:4px;background:var(--panel);border-radius:14px;padding:4px;max-width:560px}
+.modes button{flex:1;border:0;background:none;color:var(--paper);border-radius:11px;padding:10px 6px;font-weight:600;font-size:.92rem}
+.modes button[aria-selected="true"]{background:var(--paper);color:var(--ink)}
+.lead{color:var(--dim);margin:14px 0 16px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills button{border:1.5px solid #4a473f;background:transparent;color:var(--paper);border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:500}
+.pills button[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.devtabs{display:none}
+.devices{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:18px;align-items:start;max-width:880px}
+.dev{min-width:0}
+.dev>h3{font-size:.98rem;margin-bottom:8px}
+.phone{position:relative;border-radius:28px;overflow:hidden;border:6px solid #2b2924;background:#efe7dd;color:#111;display:flex;flex-direction:column;height:620px}
+.bar{background:#075e54;color:#fff;padding:11px 14px;font-weight:600;font-size:.94rem;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0}
+.bar small{display:block;font-weight:400;opacity:.82;font-size:.74rem}
+.bar button{border:1px solid rgba(255,255,255,.6);background:none;color:#fff;border-radius:999px;padding:5px 10px;font-size:.76rem;font-weight:600;white-space:nowrap}
+.feed{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:7px}
+.m{max-width:86%;padding:7px 11px;border-radius:10px;font-size:.89rem;line-height:1.4;background:#fff;align-self:flex-start;box-shadow:0 1px 0 rgba(0,0,0,.12);animation:pop .2s ease-out;overflow-wrap:anywhere;flex-shrink:0;white-space:pre-line}
+.m.me{align-self:flex-end;background:#d9fdd3}
+.m.owner{background:var(--gold-bg);border:1px solid var(--gold)}
+.m small{display:block;font-size:.72rem;color:#6a655c;font-weight:600}
+.m.files{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:86%}
+.m.file{align-self:flex-end;background:#d9fdd3;font-size:.82rem}
+.tile{border:1px dashed #9a948a;border-radius:7px;padding:10px 6px;text-align:center;font-size:.75rem;color:#555}
+.typing{color:#777;font-style:italic}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 6px;background:#f0f0f0;flex-shrink:0;scrollbar-width:thin;min-height:47px}
+.chips button{flex-shrink:0;border:1px solid #075e54;background:#fff;color:#075e54;border-radius:999px;padding:5px 12px;font-size:.83rem;font-weight:600}
+.say{display:flex;gap:6px;padding:4px 10px 10px;background:#f0f0f0;flex-shrink:0}
+.say input{flex:1;min-width:0;border:1px solid #ccc;border-radius:999px;padding:8px 13px;font-size:16px;background:#fff;color:#111}
+.say button{border:0;background:#075e54;color:#fff;border-radius:999px;padding:0 16px;font-weight:600;font-size:.86rem}
+.toast{position:absolute;left:8px;right:8px;top:60px;background:#111;color:#fff;border-radius:12px;padding:10px 12px;font-size:.85rem;border:0;border-left:5px solid var(--gold);text-align:left;z-index:3;display:none}
+.card{background:#fff;border-radius:12px;padding:11px 12px;font-size:.88rem;box-shadow:0 1px 0 rgba(0,0,0,.12);animation:pop .22s ease-out;flex-shrink:0;overflow-wrap:anywhere;white-space:pre-line}
+.card.hot{background:var(--gold-bg);border:1.5px solid var(--gold)}
+.card h4{font-size:.9rem;margin-bottom:5px}
+.row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.row input{flex:1;min-width:110px;border:1px solid #bbb;border-radius:8px;padding:7px 9px;font-size:16px;background:#fff}
+.act{border:1.5px solid #111;background:#111;color:#fff;border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:600}
+.act.line{background:transparent;color:#111}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.85rem;white-space:normal}
+dt{color:var(--soft)}dd{font-weight:600;text-align:right}
+.tally{display:flex;gap:18px;background:#fff;border-bottom:1px solid #ddd5c8;padding:7px 14px;font-size:.77rem;color:var(--soft);flex-shrink:0}
+.tally b{font-size:1.1rem;color:#111;margin-right:4px}
+.guard{margin-top:12px;background:var(--paper);color:var(--ink);border-radius:16px;padding:13px 15px;font-size:.9rem}
+.guard h4{font-size:.86rem;margin-bottom:4px}
+.guard .gm{background:#d9fdd3;border-radius:10px;padding:8px 10px;margin-top:7px;font-size:.86rem;white-space:pre-line;animation:pop .2s ease-out}
+.guard .gm small{display:block;color:var(--soft);font-size:.72rem;font-weight:600}
+.note{font-size:.8rem;color:#9b968a;margin-top:16px;max-width:80ch}
+@keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.daybar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin:6px 0 16px}
+.big{border:0;background:var(--gold);color:#111;border-radius:999px;padding:11px 22px;font-weight:600;text-decoration:none;display:inline-block}
+.count{font-size:.9rem;color:var(--dim)}
+.count b{font:750 1.9rem "Bricolage Grotesque",sans-serif;color:var(--paper);margin-right:6px}
+.count.g b{color:var(--gold)}
+.day{display:flex;flex-direction:column;gap:8px;max-width:880px}
+.day details{background:var(--paper);color:var(--ink);border-radius:14px;animation:pop .25s ease-out}
+.day details.you{background:var(--gold-bg);box-shadow:inset 0 0 0 2px var(--gold)}
+.day summary{display:grid;grid-template-columns:92px 1fr auto;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
+.day summary::-webkit-details-marker{display:none}
+.day time{font-weight:600;font-size:.84rem}
+.day summary small{display:block;color:var(--soft);font-size:.8rem}
+.tag{font-size:.77rem;font-weight:600;border-radius:8px;padding:4px 9px;background:var(--line);white-space:nowrap}
+.you .tag{background:var(--gold)}
+.day .more{padding:0 14px 13px 118px;font-size:.9rem}
+.summary{max-width:440px;background:#d9fdd3;color:#111;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:.92rem}
+.summary b{display:block}
+
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:880px}
+.rule{background:var(--paper);color:var(--ink);border-radius:18px;padding:18px;min-width:0}
+.rule h3{margin-bottom:4px}
+.rule>p{font-size:.86rem;color:var(--soft);margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:.86rem;font-weight:500}
+.opts button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rule label{display:block;font-size:.85rem;font-weight:600;margin-top:8px}
+.rule input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px;background:#fff;margin-top:3px;font-weight:400}
+.ruleacts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:16px}
+.ruleacts a.plain{color:var(--paper);font-weight:500}
+
+section.block{padding-top:62px}
+.asks{margin-top:18px;border-top:1.5px solid var(--ink)}
+.asks details{border-bottom:1px solid var(--line)}
+.asks summary{display:flex;justify-content:space-between;gap:14px;padding:15px 0;cursor:pointer;list-style:none;font:600 1.08rem "Bricolage Grotesque",sans-serif}
+.asks summary::-webkit-details-marker{display:none}
+.asks summary::after{content:"+";font:500 1.4rem/1 Figtree,sans-serif}
+.asks details[open] summary::after{content:"-"}
+.asks p{padding:0 0 16px;color:var(--soft)}
+.callbox{background:#fff;border-radius:20px;padding:16px 18px;margin-top:18px;max-width:640px}
+.cl{padding:7px 0;font-size:.96rem;animation:pop .2s ease-out}
+.cl b{display:block;font-size:.78rem;color:var(--soft)}
+.cl.them{text-align:right}
+.callopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;border-top:1px solid var(--line);padding-top:12px}
+.callopts button{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:8px 14px;font-weight:600;font-size:.88rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.box{background:#fff;border-radius:18px;padding:20px}
+.box ul{margin:10px 0 0 18px}.box li{margin-bottom:7px}
+.once{margin-top:14px;background:var(--gold-bg);border:1.5px solid var(--gold);border-radius:18px;padding:18px 20px}
+.once b{font:600 1.1rem "Bricolage Grotesque",sans-serif;display:block;margin-bottom:4px}
+.close{margin-top:62px;background:var(--ink);color:var(--paper);padding:48px 0 36px}
+.close p{color:var(--dim)}
+.close .big{margin-top:18px}
+footer{margin-top:34px;font-size:.8rem;color:#8e897f;max-width:80ch}
+
+@media (min-width:1040px){
+  .devices{max-width:none;grid-template-columns:370px minmax(0,1fr);gap:22px}
+  #dev-you{display:grid;grid-template-columns:370px minmax(0,1fr);column-gap:22px;align-items:start}
+  #dev-you>h3{grid-column:1/-1}
+  #dev-you .guard{margin-top:0}
 }
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{font-family:Inter,"Noto Sans Devanagari","Noto Sans Gurmukhi",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
-button{font:inherit;cursor:pointer}
-.app{display:grid;grid-template-columns:220px 1fr 300px;grid-template-rows:56px 1fr;height:100vh}
-header{grid-column:1/-1;background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:0 18px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
-.logo .mark{width:30px;height:30px;border-radius:7px;background:var(--orange);display:grid;place-items:center;font-size:16px}
-.logo small{display:block;font-weight:500;font-size:11px;opacity:.75;letter-spacing:0}
-header .sp{flex:1}
-.chip{font-size:11px;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.12)}
-.clock{font-variant-numeric:tabular-nums;font-size:12px;opacity:.85}
-.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;border-radius:8px;font-weight:600;font-size:13px}
-.btn:hover{border-color:#c5cbe0}
-.btn.pri{background:var(--orange);border-color:var(--orange);color:#fff}
-.btn.pri:hover{filter:brightness(.95)}
-.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
-.btn.sm{padding:5px 9px;font-size:12px}
-.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
-nav{background:#fff;border-right:1px solid var(--line);padding:14px 10px;overflow:auto}
-nav .item{display:flex;gap:10px;align-items:center;padding:10px 10px;border-radius:9px;color:var(--ink);cursor:pointer;margin-bottom:2px;font-weight:500}
-nav .item:hover{background:var(--bg)}
-nav .item.on{background:var(--navy);color:#fff}
-nav .num{width:22px;height:22px;border-radius:6px;background:var(--bg);color:var(--muted);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
-nav .item.on .num{background:var(--orange);color:#fff}
-nav .badge{margin-left:auto;background:var(--orange);color:#fff;font-size:10px;border-radius:99px;padding:1px 6px;font-weight:700}
-nav .sec{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:14px 10px 6px}
-main{overflow:auto;padding:22px 26px 40px}
-aside{background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-aside h3{margin:0;padding:14px 16px;font-size:13px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--green2)}
-#log{flex:1;overflow:auto;padding:10px 12px}
-.lg{border-left:3px solid var(--orange);background:var(--bg);border-radius:6px;padding:8px 10px;margin-bottom:8px;font-size:12px;animation:pop .35s ease}
-.lg.g{border-color:var(--green)}.lg.b{border-color:var(--navy)}.lg.r{border-color:var(--red)}
-.lg .t{color:var(--muted);font-size:10.5px;margin-bottom:2px}
-@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-h1{font-size:22px;margin:0 0 4px}
-.sub{color:var(--muted);margin:0 0 18px;max-width:760px;line-height:1.5}
-.row{display:flex;gap:16px;flex-wrap:wrap}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.card h4{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
-.view{display:none}.view.on{display:block;animation:pop .3s ease}
-.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--muted)}
-.tag.g{background:var(--green2);color:var(--green)}.tag.r{background:var(--red2);color:var(--red)}.tag.a{background:var(--amber2);color:var(--amber)}.tag.o{background:var(--orange2);color:#b5600a}.tag.n{background:#e8ecf8;color:var(--navy)}
-/* phone */
-.phone{width:330px;height:600px;border-radius:34px;background:#111;padding:10px;flex:none;box-shadow:0 20px 40px rgba(20,26,46,.18)}
-.screen{background:var(--wabg);height:100%;border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
-.wahead{background:#075e54;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
-.wahead .av{width:32px;height:32px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800}
-.wahead b{display:block;font-size:13px}.wahead span{font-size:11px;opacity:.8}
-.chat{flex:1;overflow:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px}
-.msg{max-width:84%;padding:7px 9px;border-radius:9px;font-size:12.5px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .3s ease;white-space:pre-line}
-.msg.in{background:#fff;align-self:flex-start}
-.msg.out{background:var(--wa);align-self:flex-end}
-.msg .tm{display:block;text-align:right;font-size:9.5px;color:#7b8a8b;margin-top:2px}
-.qr{display:flex;flex-wrap:wrap;gap:5px;padding:6px 10px 10px;background:var(--wabg)}
-.qr button{border:1px solid #c9d6d2;background:#fff;color:#075e54;border-radius:16px;padding:6px 10px;font-size:12px;font-weight:600}
-.qr button:hover{background:#f0fff8}
-.adcard{background:#fff;border-radius:10px;overflow:hidden;align-self:center;width:92%;font-size:12px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
-.adcard .img{height:92px;background:linear-gradient(135deg,var(--navy),#3c56a8);color:#fff;padding:12px;font-weight:800;font-size:15px;line-height:1.2}
-.adcard .img small{display:block;font-weight:500;font-size:11px;opacity:.85;margin-top:4px}
-.adcard .cta{padding:8px 10px;display:flex;justify-content:space-between;align-items:center}
-.adcard .cta span{background:#e4e6eb;padding:5px 9px;border-radius:6px;font-weight:700}
-.typing{align-self:flex-start;background:#fff;border-radius:9px;padding:8px 12px;font-size:12px;color:var(--muted)}
-/* lead card */
-.kv{display:grid;grid-template-columns:130px 1fr;gap:7px 10px;font-size:13px}
-.kv .k{color:var(--muted)}
-.kv .v{font-weight:600}
-.kv .v.empty{color:#c0c5d6;font-weight:400}
-.kv .v.flash{animation:fl 1s ease}
-@keyframes fl{0%{background:var(--orange2)}100%{background:transparent}}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
-td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
-tr.hit td{background:var(--green2);transition:background .5s}
-input.score{width:62px;padding:6px;border:1px solid var(--line);border-radius:6px;font:inherit;font-weight:700;text-align:center}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.pill{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-weight:600;font-size:12.5px;cursor:pointer}
-.pill.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .5s}
-.doc{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.doc .ic{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-weight:800;flex:none}
-.doc .ic.ok{background:var(--green2);color:var(--green)}.doc .ic.pending{background:var(--bg);color:var(--muted)}.doc .ic.bad{background:var(--red2);color:var(--red)}
-.doc .nm{flex:1}.doc .nm small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
-.doc .nm small.r{color:var(--red)}
-/* kanban */
-.board{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto}
-.col{background:#eaedf5;border-radius:10px;padding:8px;min-height:300px}
-.col h5{margin:2px 4px 8px;font-size:11.5px;display:flex;justify-content:space-between;color:var(--navy)}
-.kc{background:#fff;border-radius:8px;padding:9px;margin-bottom:8px;border:1px solid var(--line);font-size:12px;animation:pop .3s ease}
-.kc b{display:block;font-size:12.5px}
-.kc .u{color:var(--muted);margin:2px 0 6px}
-.kc .ft{display:flex;justify-content:space-between;align-items:center;gap:4px}
-.kc button{border:0;background:var(--orange2);color:#b5600a;border-radius:6px;padding:3px 7px;font-weight:700;font-size:11px}
-.kc.approved{border-color:var(--green);background:#f6fff9}
-/* deadlines */
-.dl{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
-.dl .d{width:58px;text-align:center;flex:none}
-.dl .d b{display:block;font-size:20px;line-height:1}
-.dl .d span{font-size:10.5px;color:var(--muted);text-transform:uppercase}
-.dl .m{flex:1}
-.dl .m small{color:var(--muted)}
-.rem{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
-.kpi b{font-size:26px;display:block;margin-top:4px}
-.kpi span{font-size:11.5px;color:var(--muted)}
-.kpi em{font-style:normal;font-size:11px;color:var(--green);font-weight:600}
-.fun{display:flex;align-items:center;gap:10px;margin:8px 0}
-.fun .l{width:150px;font-size:12.5px}
-.fun .b{flex:1;height:22px;background:var(--bg);border-radius:6px;overflow:hidden}
-.fun .b i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),#4560b8);border-radius:6px;transition:width .6s}
-.fun .n{width:44px;text-align:right;font-weight:700}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;font-weight:600;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:50;animation:pop .3s ease}
-.modal{position:fixed;inset:0;background:rgba(20,26,46,.45);display:grid;place-items:center;z-index:40}
-.modal .box{background:#fff;border-radius:14px;padding:18px;width:380px}
-.wa-preview{background:var(--wabg);border-radius:10px;padding:12px;margin:10px 0}
-.close-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
-.own li{margin:6px 0;line-height:1.45}
-.step{display:flex;gap:12px;margin:10px 0}
-.step .w{background:var(--navy);color:#fff;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;height:fit-content;white-space:nowrap}
-.rng{display:flex;align-items:center;gap:10px;margin:10px 0}
-.rng label{width:210px;font-size:12.5px}
-.rng input{flex:1;accent-color:var(--orange)}
-.rng output{width:80px;text-align:right;font-weight:700}
-.big{font-size:30px;font-weight:800;color:var(--navy)}
-.hint{font-size:12px;color:var(--muted);background:var(--orange2);border-radius:8px;padding:8px 10px;margin-top:10px;line-height:1.45}
-.rule{font-size:12px;background:#e8ecf8;color:var(--navy);border-radius:8px;padding:9px 11px;line-height:1.5}
-.seg{display:inline-flex;background:var(--bg);border-radius:8px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;padding:5px 10px;border-radius:6px;font-weight:600;font-size:12px}
-.seg button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1)}
-@media (max-width:1200px){.app{grid-template-columns:200px 1fr}aside{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.close-grid{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .props{grid-template-columns:1fr;gap:8px}
+  .prop{grid-template-columns:54px 1fr;padding:12px}
+  .prop svg{width:54px;height:54px}
+  .devtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+  .devtabs button{border:0;border-radius:10px;background:#26241f;color:var(--paper);padding:10px 4px;font-weight:600;font-size:.9rem}
+  .devtabs button[aria-selected="true"]{background:var(--paper);color:var(--ink)}
+  .devtabs i{font-style:normal;background:var(--gold);color:#111;border-radius:999px;padding:0 7px;margin-left:6px;font-size:.78rem}
+  .devices{grid-template-columns:minmax(0,1fr);margin-top:10px}
+  .dev{display:none}.dev.show{display:block}.dev>h3{display:none}
+  .phone{height:min(600px,76vh);min-height:480px}
+  .pills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .pills button{flex-shrink:0;font-size:.84rem;padding:8px 12px}
+  .toast.on{display:block;animation:pop .25s ease-out}
+  .rules,.two{grid-template-columns:1fr}
+  .day summary{grid-template-columns:1fr auto;gap:4px 10px}
+  .day time{grid-column:1/-1}
+  .day .more{padding-left:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="app">
-<header>
-  <div class="logo"><div class="mark">C</div><div>CAMBRIDGE OVERSEAS<small>Student Desk · Sector 17D, Chandigarh</small></div></div>
-  <span class="chip">Demo · sample data</span>
-  <div class="sp"></div>
-  <span class="clock" id="clock"></span>
-  <button class="btn ghost sm" onclick="resetAll()">Reset demo</button>
-  <span class="chip">Built by Aperture</span>
+
+<header class="wrap">
+  <div class="brand"><img src="mark.png" alt="">Aperture Studio</div>
+  <div class="for">Prepared for<br>Cambridge Overseas, Chandigarh</div>
 </header>
 
-<nav id="nav"></nav>
+<div class="wrap hero">
+  <h1>Student enquiries, files and parent updates, handled for you</h1>
+  <p>Your Meta ads open a chat with "Send message". Here an assistant answers those students at any hour, collects their documents, keeps parents updated and brings your counsellors in only when they are needed.</p>
+  <p class="hint">Pick one and message it as a student or parent would.</p>
+  <div class="props">
+    <button class="prop" data-go="ad">
+      <svg viewBox="0 0 76 76" aria-hidden="true"><rect x="12" y="16" width="52" height="34" rx="6" fill="#f2a900"/><g fill="none" stroke="#121212" stroke-width="2" stroke-linejoin="round"><path d="M12 22a6 6 0 0 1 6-6h40a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H30l-12 10v-10h0a6 6 0 0 1-6-6z"/><path d="M24 30h28M24 38h18"/></g></svg>
+      <div><b>A student from your Meta ad</b><span>Messages at 11:42 pm about Canada. No counsellor is online.</span><em>Answers, qualifies, books a call</em></div>
+    </button>
+    <button class="prop" data-go="file">
+      <svg viewBox="0 0 76 76" aria-hidden="true"><rect x="22" y="28" width="34" height="10" fill="#f2a900"/><g fill="none" stroke="#121212" stroke-width="2" stroke-linejoin="round"><path d="M16 8h32l12 12v48H16z"/><path d="M48 8v12h12"/><path d="M24 48h28M24 56h20"/><path d="M26 33l4 4 8-8"/></g></svg>
+      <div><b>Arjun's UK file</b><span>MSc Data Science, Coventry, January intake. Documents still coming in.</span><em>Collects, checks, reminds</em></div>
+    </button>
+    <button class="prop" data-go="parent">
+      <svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="27" cy="24" r="9" fill="#f2a900" stroke="#121212" stroke-width="2"/><circle cx="52" cy="32" r="7" fill="#fff" stroke="#121212" stroke-width="2"/><g fill="none" stroke="#121212" stroke-width="2" stroke-linejoin="round"><path d="M10 64c0-11 8-19 17-19s17 8 17 19z"/><path d="M40 64c1-9 6-15 12-15s11 6 12 15z"/></g></svg>
+      <div><b>Harman's father</b><span>Asks in Punjabi what is happening with his daughter's Canada file.</span><em>Answers in his language</em></div>
+    </button>
+  </div>
+</div>
 
-<main>
-  <!-- 1 INBOX -->
-  <section class="view" id="v-inbox">
-    <h1>Every Meta ad enquiry answered in seconds, even at midnight</h1>
-    <p class="sub">Someone taps "Send message" on your ad. The system replies on WhatsApp, asks the questions your counsellor would ask, scores the lead, assigns the counsellor with the lightest load and books the callback. Click the answers yourself.</p>
-    <div class="row">
-      <div class="phone"><div class="screen">
-        <div class="wahead"><div class="av">C</div><div><b>Cambridge Overseas</b><span id="waStatus">online</span></div></div>
-        <div class="chat" id="chat"></div>
-        <div class="qr" id="qr"></div>
-      </div></div>
-      <div style="flex:1;min-width:320px;display:flex;flex-direction:column;gap:16px">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-            <h4 style="margin:0">Lead card (fills itself)</h4><span id="leadScore" class="tag">Waiting</span>
-          </div>
-          <div class="kv" id="leadKv"></div>
-          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-            <button class="btn pri" onclick="startChat('night')">▶ New ad enquiry at 11:42 pm</button>
-            <button class="btn" onclick="startChat('day')">▶ Enquiry at 2:15 pm</button>
-          </div>
-        </div>
-        <div class="card">
-          <h4>If the student goes quiet</h4>
-          <div class="rule">No reply after 2 hours → gentle nudge · Next day → counsellor's intro voice note · Day 3 → "Free IELTS demo class this Saturday" · Day 7 → moved to "Cold", owner sees it in the weekly report. Nobody has to remember.</div>
-          <div class="hint">Today your ad enquiries land in the inbox and wait for whoever is free. Your new counsellor job post lists "inquiries, calling, follow-ups". This does the first reply and the chasing, so counsellors only take warm calls.</div>
-        </div>
-      </div>
+<div class="stage" id="stage">
+  <div class="wrap">
+    <div class="modes" role="tablist">
+      <button role="tab" data-mode="chat" aria-selected="true">Message it</button>
+      <button role="tab" data-mode="day" aria-selected="false">Watch a day</button>
+      <button role="tab" data-mode="rules" aria-selected="false">Set your rules</button>
     </div>
-  </section>
 
-  <!-- 2 COACHING HANDOFF -->
-  <section class="view" id="v-coach">
-    <h1>IELTS and PTE students turn into visa files on their own</h1>
-    <p class="sub">New Cambridge College trains the students. Cambridge Overseas files their visas. When a coaching student reaches their target band in a mock, a study-abroad file opens, a counsellor is assigned and the student and parent get a message. Type a mock score to try it.</p>
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <h4 style="margin:0">Batch: IELTS Academic · Morning · Sector 17</h4>
-        <button class="btn pri sm" onclick="mockDay()">Enter this week's mock scores</button>
+    <div data-view="chat">
+      <p class="lead">Type anything or tap a suggestion. When it does not know something it asks your counsellor, and remembers the answer.</p>
+      <div class="pills" id="pick">
+        <button data-p="ad" aria-pressed="true">Student from an ad</button>
+        <button data-p="file" aria-pressed="false">Arjun's UK file</button>
+        <button data-p="parent" aria-pressed="false">Harman's father</button>
       </div>
-      <table><thead><tr><th>Student</th><th>Test</th><th>Target</th><th>Last mock</th><th>Wants to go</th><th>Status</th></tr></thead><tbody id="coachBody"></tbody></table>
-      <div class="hint">How many of your coaching students also take your visa services today? Most institutes don't track it. This turns the coaching batch into your cheapest lead source.</div>
-    </div>
-  </section>
-
-  <!-- 3 DOCUMENTS -->
-  <section class="view" id="v-docs">
-    <h1>Documents collected on WhatsApp and checked before filing</h1>
-    <p class="sub">Each student gets the checklist for their country. They send photos or PDFs on WhatsApp, the file is saved to their folder and basic checks run on it. Missing items are chased automatically.</p>
-    <div class="pills" id="stuPills"></div>
-    <div class="row">
-      <div class="card" style="flex:1.4;min-width:380px">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <h4 style="margin:0" id="docTitle"></h4><span id="docPct" class="tag"></span>
-        </div>
-        <div class="bar" style="margin:10px 0 4px"><i id="docBar"></i></div>
-        <div id="docList"></div>
+      <div class="devtabs" role="tablist">
+        <button role="tab" data-d="them" aria-selected="true">Their phone</button>
+        <button role="tab" data-d="you" aria-selected="false">Your team<i id="badge" hidden>0</i></button>
       </div>
-      <div style="flex:1;min-width:280px;display:flex;flex-direction:column;gap:16px">
-        <div class="card">
-          <h4>Actions</h4>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <button class="btn pri" onclick="uploadNext()">📎 Student sends next document</button>
-            <button class="btn" onclick="chaseDocs()">Send reminder for missing documents</button>
+      <div class="devices">
+        <div class="dev show" id="dev-them">
+          <h3 id="themTitle">The student</h3>
+          <div class="phone">
+            <div class="bar"><div>Cambridge Overseas<small>Automated assistant, sample chat</small></div><button id="restart">Start again</button></div>
+            <button class="toast" id="toast"></button>
+            <div class="feed" id="chat" aria-live="polite"></div>
+            <div class="chips" id="chips"></div>
+            <form class="say" id="say"><input id="text" placeholder="Type a message" autocomplete="off" maxlength="200" aria-label="Message"><button>Send</button></form>
           </div>
         </div>
-        <div class="card">
-          <h4>Checks that run on every upload</h4>
-          <div class="rule" id="docRules"></div>
+        <div class="dev" id="dev-you">
+          <h3>Your team</h3>
+          <div class="phone">
+            <div class="bar"><div>Your assistant<small>Messages to Simran, your counsellor</small></div><button id="take">Take over chat</button></div>
+            <div class="tally"><span><b id="nAuto">0</b>handled for you</span><span><b id="nYou">0</b>needing you</span></div>
+            <div class="feed" id="mine" aria-live="polite"></div>
+            <form class="say" id="ownerSay" hidden><input id="ownerText" placeholder="Write to them yourself" autocomplete="off" maxlength="200" aria-label="Your message"><button>Send</button></form>
+          </div>
+          <div class="guard" id="guard"></div>
         </div>
       </div>
+      <p class="note">This demonstration runs only in your browser and recognises common questions. Nothing is sent to anyone. The real system is set up and tested on your students, countries and fees.</p>
     </div>
-  </section>
 
-  <!-- 4 APPLICATIONS -->
-  <section class="view" id="v-apps">
-    <h1>Every application, every university, one board</h1>
-    <p class="sub">Click "Next ›" to move an application. Each move updates the parent in their language, sets the next deadline and logs who did what. Watch the activity panel on the right.</p>
-    <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
-      <span style="font-size:12px;color:var(--muted)">Counsellor</span>
-      <select id="cFilter" onchange="renderApps()" style="padding:6px 8px;border-radius:7px;border:1px solid var(--line);font:inherit"></select>
-    </div>
-    <div class="board" id="board"></div>
-  </section>
-
-  <!-- 5 DEADLINES -->
-  <section class="view" id="v-dead">
-    <h1>Fees and deadlines nobody can miss</h1>
-    <p class="sub">Deposit dates, CAS and LOA dates, GIC, biometrics, intake start. Reminders go to the student and the parent at 14, 7 and 2 days, and the counsellor gets an alert if it is still open the day before.</p>
-    <div class="row">
-      <div class="card" style="flex:1.5;min-width:400px">
-        <div style="display:flex;justify-content:space-between;align-items:center"><h4 style="margin:0">Coming up</h4><button class="btn pri sm" onclick="runReminders()">Run tonight's 8 pm reminder job</button></div>
-        <div id="dlList"></div>
+    <div data-view="day" hidden>
+      <p class="lead">A made-up day across your office, to show how messages are sorted. It is not a forecast. Tap a line to read what happened.</p>
+      <div class="daybar">
+        <button class="big" id="playDay">Run the day</button>
+        <span class="count"><b id="cAll">0</b>handled</span>
+        <span class="count g"><b id="cYou">0</b>need your team</span>
       </div>
-      <div class="card" style="flex:1;min-width:260px">
-        <h4>Why this matters</h4>
-        <div class="rule">With 25 people and hundreds of files, one missed deposit date means a lost seat, a refund argument and a bad review. With Canada capping new permits for 2026 and refusals high, a late or incomplete file costs the student a whole intake.</div>
-      </div>
+      <div class="day" id="day"></div>
+      <div class="summary" id="summary" hidden></div>
     </div>
-  </section>
 
-  <!-- 6 PARENTS -->
-  <section class="view" id="v-parents">
-    <h1>Parents stay updated without calling the office</h1>
-    <p class="sub">Every stage change sends the parent a short WhatsApp in English, Hindi or Punjabi. If they reply "status" at any time, they get the latest update instantly. Fewer calls to counsellors, more trust from the person paying.</p>
-    <div class="row">
-      <div class="phone"><div class="screen">
-        <div class="wahead"><div class="av">C</div><div><b>Cambridge Overseas</b><span id="parentName">Parent updates</span></div></div>
-        <div class="chat" id="pchat"></div>
-        <div class="qr"><button onclick="parentAsk()">Parent types: status?</button></div>
-      </div></div>
-      <div class="card" style="flex:1;min-width:300px">
-        <h4>Parent</h4>
-        <div class="pills" id="parPills"></div>
-        <h4 style="margin-top:14px">Language</h4>
-        <div class="seg" id="langSeg"></div>
-        <div class="hint" style="margin-top:16px">Go to <b>Applications</b>, move this student's card and come back. The new message is already here.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7 OWNER -->
-  <section class="view" id="v-owner">
-    <h1>Owner view: the whole office on one screen</h1>
-    <p class="sub">What came in from the ads, how fast it was answered, which files are stuck and which counsellor is overloaded. Numbers in this screen move as you use the demo.</p>
-    <div class="kpis" id="kpis"></div>
-    <div class="row">
-      <div class="card" style="flex:1;min-width:340px"><h4>Funnel this month</h4><div id="funnel"></div></div>
-      <div class="card" style="flex:1;min-width:340px"><h4>Counsellors</h4><table><thead><tr><th>Name</th><th>Active</th><th>Docs pending</th><th>Due this week</th></tr></thead><tbody id="cTable"></tbody></table></div>
-    </div>
-    <div class="card" style="margin-top:16px"><h4>After a visa is approved</h4><div class="rule">The student gets a congratulations message, a Google review link and a referral line ("know a friend planning for 2027?"). Your 5.0 rating keeps growing without anyone asking manually.</div></div>
-  </section>
-
-  <!-- 8 CLOSE -->
-  <section class="view" id="v-close">
-    <h1>Built once. Yours to keep. No monthly retainer.</h1>
-    <p class="sub">You told us you want a system set up once, not an ongoing retainer. So that is how this is priced.</p>
-    <div class="close-grid">
-      <div class="card">
-        <h4>What you own</h4>
-        <ul class="own">
-          <li>Runs on <b>your</b> WhatsApp Business number and <b>your</b> Google account. Your data never sits with us.</li>
-          <li>WhatsApp lead replies for your Meta ads, coaching to visa handoff, document collection, application board, fee and deadline reminders, parent updates, owner view.</li>
-          <li>Checklists and message templates written for your countries and in English, Hindi and Punjabi.</li>
-          <li>Training for your team and a written guide, so it never depends on one person.</li>
-          <li>One fixed price, agreed before we start. Only running cost: what Meta charges per WhatsApp message, paid directly to Meta.</li>
-        </ul>
-        <h4 style="margin-top:16px">Three weeks to live</h4>
-        <div class="step"><span class="w">Week 1</span><div>We sit with your visa desk and coaching team, map how a student moves today, collect your checklists.</div></div>
-        <div class="step"><span class="w">Week 2</span><div>Build and test on your number with a few real students.</div></div>
-        <div class="step"><span class="w">Week 3</span><div>Train the team, go live, 30 days of fixes included.</div></div>
-      </div>
-      <div class="card">
-        <h4>What it is worth to you</h4>
-        <div class="rng"><label>Ad enquiries per month</label><input type="range" min="100" max="1500" step="50" value="400" id="r1"><output id="o1"></output></div>
-        <div class="rng"><label>Enquiries that become students today</label><input type="range" min="1" max="10" step="0.5" value="3" id="r2"><output id="o2"></output></div>
-        <div class="rng"><label>Extra conversion from instant reply and follow-up</label><input type="range" min="0.5" max="4" step="0.5" value="1.5" id="r3"><output id="o3"></output></div>
-        <div class="rng"><label>Average earning per student (fee + commission)</label><input type="range" min="20000" max="200000" step="5000" value="60000" id="r4"><output id="o4"></output></div>
-        <div class="rng"><label>Staff hours per day spent chasing</label><input type="range" min="5" max="60" step="1" value="20" id="r5"><output id="o5"></output></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
-          <div class="kpi"><span>Extra students per month</span><b id="x1"></b></div>
-          <div class="kpi"><span>Extra revenue per year</span><b id="x2"></b></div>
-          <div class="kpi"><span>Staff hours freed per month</span><b id="x3"></b></div>
-          <div class="kpi"><span>Same as hiring</span><b id="x4"></b></div>
+    <div data-view="rules" hidden>
+      <p class="lead">Change these and the chat and the sample day follow them. They stay in this browser.</p>
+      <div class="rules">
+        <div class="rule"><h3>Questions before a call</h3><p>Asked to every ad enquiry before a counsellor calls.</p><div class="opts" id="rAsk"></div></div>
+        <div class="rule"><h3>Call-back times</h3><p>Only these are offered to students.</p><div class="opts" id="rSlots"></div></div>
+        <div class="rule"><h3>Students without IELTS or PTE</h3><p>What the assistant does.</p><div class="opts" id="rTest"></div></div>
+        <div class="rule"><h3>Parent updates</h3><p>The language parents get updates in.</p><div class="opts" id="rLang"></div></div>
+        <div class="rule"><h3>Deadline reminders</h3><p>Sent to the student and the parent.</p><div class="opts" id="rRem"></div></div>
+        <div class="rule"><h3>Your fees</h3><p>If blank, it asks your counsellor when a student asks.</p>
+          <label>Visa and admission service fee<input data-r="fee" placeholder="Your fee"></label>
+          <label>IELTS / PTE batch fee<input data-r="ielts" placeholder="Your batch fee"></label>
         </div>
-        <div class="hint">Your own numbers go in these sliders. The counsellor role you posted on 2 Dec pays ₹25,000 to ₹35,000 a month, every month. This is paid once.</div>
+      </div>
+      <div class="ruleacts">
+        <button class="big" id="useRules">Try the chat with these</button>
+        <a class="plain" id="mailRules" href="mailto:info@aperturecm.in">Email these settings to Aperture</a>
       </div>
     </div>
-  </section>
-</main>
+  </div>
+</div>
 
-<aside>
-  <h3><span class="dot"></span>What the system just did</h3>
-  <div id="log"></div>
-</aside>
+<section class="wrap block">
+  <h2>What we discussed, and what we will build</h2>
+  <div class="asks">
+    <details open><summary>Reply to every ad enquiry</summary><p>Students who tap "Send message" on your Meta ads get a reply in seconds, day or night. The assistant asks your questions on course, IELTS, intake and budget, then books a call with the counsellor who has the fewest students. Each enquiry is marked with the ad it came from, so you see which spend works.</p></details>
+    <details><summary>Turn coaching students into visa files</summary><p>When a New Cambridge College student reaches their target band in a mock test, a study abroad file opens and a counsellor is assigned. Students who enquire without a score are offered a demo class.</p></details>
+    <details><summary>Collect documents</summary><p>Each student gets the checklist for their country. They send photos and PDFs on WhatsApp, each one is saved to their folder and checked (a 28-day bank statement for the UK, a passport valid long enough), and missing ones are chased until they arrive.</p></details>
+    <details><summary>Track applications across universities</summary><p>One sheet with every student, every university and every stage, from shortlist to visa approved. A counsellor changes a stage in one tap and the rest follows.</p></details>
+    <details><summary>Fee and deadline reminders</summary><p>Deposits, CAS and LOA dates, GIC, biometrics. The student and the parent are reminded before each one, and the counsellor is told if it is still open the day before.</p></details>
+    <details><summary>Keep parents updated</summary><p>A short WhatsApp to the parent at every stage, in English, Hindi or Punjabi. If they ask for the status, they get it straight away instead of calling your office.</p></details>
+    <details><summary>Keep it simple for your team</summary><p>No new software to learn. What a counsellor needs to do arrives on their WhatsApp, and you get a summary each evening.</p></details>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>The follow-up call</h2>
+  <p>If a student from an ad stops replying, the system can ring them. Choose what they say and see where the call goes.</p>
+  <div class="callbox"><div id="callLines"></div><div class="callopts" id="callOpts"></div></div>
+</section>
+
+<section class="wrap block">
+  <h2>How we would start</h2>
+  <p>Ad enquiries and document collection first, since that is where your counsellors spend the most time. Parent updates and the coaching handoff follow once your team is comfortable.</p>
+  <div class="two">
+    <div class="box"><h3>What we need from you</h3><ul><li>Your document checklist for each country</li><li>Your fees and IELTS / PTE batch timings</li><li>Your counsellors' names and numbers</li><li>The questions you want asked before a call</li><li>How you track applications today</li></ul></div>
+    <div class="box"><h3>What we set up</h3><ul><li>The WhatsApp assistant on your business number</li><li>Document collection and checks into your Google Drive</li><li>The application sheet, reminders and parent updates</li><li>An evening summary for you</li><li>A trial with your own test messages before it goes live</li></ul></div>
+  </div>
+  <div class="once"><b>Set up once. Yours to keep.</b>One fixed price agreed before we start, no monthly retainer. It runs on your WhatsApp number and your Google account, so the data stays with you. The only running cost is what Meta charges per WhatsApp message, paid to Meta directly. Training for your team and 30 days of fixes after go-live are included.</div>
+</section>
+
+<div class="close">
+  <div class="wrap">
+    <h2>Tell us what to change</h2>
+    <p>If the questions, replies or reminders should be different for your office, send us a note and we will update this.</p>
+    <a class="big" href="mailto:info@aperturecm.in?subject=Cambridge%20Overseas%20student%20desk">Email Aperture Studio</a>
+    <footer>Office details are taken from your website, so please correct anything that is out of date. Students, parents, universities, dates and conversations here are samples. Items in [square brackets] are details we need from you.</footer>
+  </div>
 </div>
 
 <script>
-/* ---------- data ---------- */
-const VIEWS=[
- {id:'inbox',name:'Ad enquiries',sec:'Leads'},
- {id:'coach',name:'Coaching to visa',sec:'Leads'},
- {id:'docs',name:'Documents',sec:'Student files'},
- {id:'apps',name:'Applications',sec:'Student files'},
- {id:'dead',name:'Fees & deadlines',sec:'Student files'},
- {id:'parents',name:'Parent updates',sec:'Student files'},
- {id:'owner',name:'Owner view',sec:'Owner'},
- {id:'close',name:'How we set it up',sec:'Owner'}
-];
-const COUNSELLORS=['Simran','Aman','Priya','Rohit','Neha','Vikram'];
-const STAGES=['Shortlisted','Applied','Offer received','Fees paid','CAS / LOA / CoE','Visa filed','Visa approved'];
-const CHECKLIST={
- Canada:['Passport','10th & 12th marksheets','Degree transcripts','IELTS / PTE scorecard','Statement of purpose','Letter of acceptance (LOA)','Provincial attestation letter (PAL)','GIC certificate','Tuition fee receipt','Upfront medical','Sponsor ITR (3 years)','Education loan / funds proof'],
- UK:['Passport','10th & 12th marksheets','Degree transcripts','IELTS / PTE scorecard','Statement of purpose','2 recommendation letters','CAS','Bank statement (28 days)','TB test certificate','Tuition deposit receipt'],
- Australia:['Passport','10th & 12th marksheets','Degree transcripts','PTE / IELTS scorecard','Genuine Student statement','CoE','OSHC health cover','Funds proof','Sponsor ITR (3 years)','Work experience letters'],
- Germany:['Passport','APS certificate','Degree transcripts','IELTS scorecard','Motivation letter','Admission letter','Blocked account confirmation','Health insurance'],
- USA:['Passport','Degree transcripts','GRE / IELTS scores','Statement of purpose','I-20','SEVIS fee receipt','DS-160 confirmation','Funds proof']
-};
-const CHECKS={
- Canada:'Passport valid 6+ months after intake · IELTS no older than 2 years and meets 6.0 each band · GIC matches current IRCC amount · PAL present (needed unless master\'s / PhD at a public institution) · sponsor ITR names match passport.',
- UK:'Passport valid for the course · bank statement covers 28 full days and is under 31 days old · funds cover tuition balance + London / outside London living cost · TB test from an approved clinic · CAS number format.',
- Australia:'Passport validity · PTE / IELTS meets course minimum · Genuine Student answers complete · OSHC covers full visa period · funds cover 12 months.',
- Germany:'APS certificate present · blocked account amount matches current requirement · insurance starts before travel date.',
- USA:'I-20 details match passport · SEVIS fee paid · DS-160 barcode present · funds cover I-20 amount.'
-};
-const T0=new Date('2026-12-07T15:30:00+05:30');
-const day=n=>{const d=new Date(T0);d.setDate(d.getDate()+n);return d};
-const fmt=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const phone=()=>matchMedia("(max-width:860px)").matches;
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const inDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return WD[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()]};
 
-function seed(){
- return {
-  students:[
-   {id:'s1',name:'Harmanpreet Kaur',country:'Canada',course:'PG Diploma, Business',intake:'Sep 2027',c:'Simran',parent:'Jaswinder Singh',rel:'Father',lang:'pa',
-    docs:[1,1,1,1,1,0,0,0,0,0,0,1],bad:{},apps:[{u:'Conestoga College',p:'Global Business Mgmt',s:2},{u:'Humber College',p:'International Marketing',s:1},{u:'University of Windsor',p:'MBA',s:0}]},
-   {id:'s2',name:'Arjun Sharma',country:'UK',course:'MSc Data Science',intake:'Jan 2027',c:'Aman',parent:'Rakesh Sharma',rel:'Father',lang:'hi',
-    docs:[1,1,1,1,1,1,0,0,0,1],bad:{7:'Statement covers only 19 days. UK needs 28 days of funds.'},apps:[{u:'Coventry University',p:'MSc Data Science',s:3},{u:'University of Hertfordshire',p:'MSc Data Science',s:2}]},
-   {id:'s3',name:'Simranjeet Singh',country:'Australia',course:'Bachelor of IT',intake:'Feb 2027',c:'Priya',parent:'Kulwinder Kaur',rel:'Mother',lang:'pa',
-    docs:[1,1,0,1,1,1,0,1,1,0],bad:{},apps:[{u:'Deakin University',p:'Bachelor of IT',s:5},{u:'Swinburne University',p:'Bachelor of CS',s:2}]},
-   {id:'s4',name:'Nandini Verma',country:'Germany',course:'MS Mechanical',intake:'Apr 2027',c:'Rohit',parent:'Sunita Verma',rel:'Mother',lang:'hi',
-    docs:[1,0,1,1,1,0,0,0],bad:{},apps:[{u:'TU Chemnitz',p:'MS Automotive Engg',s:1},{u:'RWTH Aachen',p:'MS Mechanical',s:0}]},
-   {id:'s5',name:'Karan Mehta',country:'USA',course:'MS Computer Science',intake:'Aug 2027',c:'Neha',parent:'Anil Mehta',rel:'Father',lang:'en',
-    docs:[1,1,1,1,0,0,0,0],bad:{},apps:[{u:'Arizona State University',p:'MS CS',s:1},{u:'UT Dallas',p:'MS CS',s:0}]},
-   {id:'s6',name:'Gurleen Kaur',country:'Canada',course:'Diploma, Health Care',intake:'May 2027',c:'Vikram',parent:'Paramjit Singh',rel:'Father',lang:'pa',
-    docs:[1,1,0,1,1,1,1,1,1,0,1,1],bad:{0:'Passport expires Mar 2027, before the course ends. Renewal needed before filing.'},apps:[{u:'Fanshawe College',p:'Personal Support Worker',s:4}]}
-  ],
-  deadlines:[
-   {sid:'s2',what:'Tuition deposit, Coventry University',amt:'£4,000',due:day(3),sent:['T-14','T-7']},
-   {sid:'s6',what:'GIC payment before visa filing',amt:'CAD 22,895',due:day(5),sent:['T-14','T-7']},
-   {sid:'s3',what:'Biometrics appointment, VFS Chandigarh',amt:'',due:day(6),sent:['T-14','T-7']},
-   {sid:'s1',what:'Deposit, Conestoga College offer',amt:'CAD 2,000',due:day(11),sent:['T-14']},
-   {sid:'s5',what:'Application deadline, Arizona State',amt:'',due:day(18),sent:[]},
-   {sid:'s4',what:'APS interview slot',amt:'',due:day(24),sent:[]}
-  ],
-  coach:[
-   {n:'Ishaan Bansal',t:'IELTS',tg:7.0,m:6.5,to:'Canada',done:false},
-   {n:'Mehak Arora',t:'IELTS',tg:6.5,m:6.0,to:'UK',done:false},
-   {n:'Taranjot Singh',t:'PTE',tg:65,m:61,to:'Australia',done:false},
-   {n:'Ritika Goyal',t:'IELTS',tg:7.5,m:7.0,to:'Not decided',done:false},
-   {n:'Sahil Chopra',t:'PTE',tg:58,m:52,to:'Canada',done:false},
-   {n:'Ananya Thakur',t:'IELTS',tg:6.5,m:5.5,to:'Germany',done:false}
-  ],
-  parentMsgs:{},
-  stats:{enq:146,replied:146,quals:88,calls:61,files:34,offers:19,visas:9,newLeads:0,handoffs:0,reminders:0}
- };
-}
-let S=seed();
-let curView='inbox',curStu='s2',curPar='s1',lang=null;
+const SLOTS=["Weekdays 10 am","Weekdays 1 pm","Weekdays 5 pm","Saturday 11 am"];
+const ASKS={course:"Course",test:"IELTS / PTE",intake:"Intake",budget:"Budget",city:"City"};
+const TEST={demo:"Offer a free demo class",note:"Only note it"};
+const LANG={en:"English",hi:"Hindi",pa:"Punjabi"};
+const REM={a:"14, 7 and 2 days before",b:"7 and 2 days before",c:"3 days and 1 day before"};
+const R=Object.assign({ask:["course","test","intake","budget"],slots:["Weekdays 10 am","Weekdays 5 pm","Saturday 11 am"],test:"demo",lang:"pa",rem:"a",fee:"",ielts:""},store.get("cam-rules",{}));
+const learned=Object.assign({ad:{},file:{},parent:{}},store.get("cam-learned",{}));
+const firstRem=()=>({a:"2 days",b:"2 days",c:"1 day"})[R.rem];
 
-/* ---------- helpers ---------- */
-const $=id=>document.getElementById(id);
-const stu=id=>S.students.find(s=>s.id===id);
-const now=()=>new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
-function log(html,cls=''){const d=document.createElement('div');d.className='lg '+cls;d.innerHTML=`<div class="t">${now()}</div>${html}`;$('log').prepend(d);}
-function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
-function modal(title,body){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box"><b>${title}</b>${body}<div style="text-align:right"><button class="btn navy sm">Close</button></div></div>`;m.onclick=e=>{if(e.target===m||e.target.tagName==='BUTTON')m.remove()};document.body.appendChild(m);}
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-const loadOf=c=>S.students.filter(s=>s.c===c).length;
-
-/* ---------- nav ---------- */
-function renderNav(){
- let h='',sec='';
- VIEWS.forEach((v,i)=>{
-  if(v.sec!==sec){sec=v.sec;h+=`<div class="sec">${sec}</div>`}
-  let badge='';
-  if(v.id==='dead'){const n=S.deadlines.filter(d=>(d.due-T0)/864e5<7).length;if(n)badge=`<span class="badge">${n}</span>`}
-  if(v.id==='docs'){const n=S.students.reduce((a,s)=>a+s.docs.filter(x=>!x).length+Object.keys(s.bad).length,0);badge=`<span class="badge">${n}</span>`}
-  h+=`<div class="item ${curView===v.id?'on':''}" onclick="go('${v.id}')"><span class="num">${i+1}</span>${v.name}${badge}</div>`;
- });
- $('nav').innerHTML=h;
-}
-function go(id){curView=id;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));renderNav();render();}
-function render(){
- ({inbox:renderLead,coach:renderCoach,docs:renderDocs,apps:renderApps,dead:renderDead,parents:renderParents,owner:renderOwner,close:renderROI})[curView]();
-}
-
-/* ---------- 1 inbox chat ---------- */
-let L={},chatBusy=false;
-const LEADF=[['name','Name'],['src','Source'],['country','Country'],['edu','Last completed'],['test','IELTS / PTE'],['intake','Intake'],['budget','Budget per year'],['call','Callback slot'],['c','Counsellor']];
-function renderLead(){
- $('leadKv').innerHTML=LEADF.map(([k,l])=>`<div class="k">${l}</div><div class="v ${L[k]?'':'empty'}" id="lf-${k}">${L[k]||'waiting...'}</div>`).join('');
- const sc=$('leadScore');
- if(L.score){sc.textContent=L.score;sc.className='tag '+(L.score.startsWith('Hot')?'r':L.score.startsWith('Warm')?'a':'n')}else{sc.textContent='Waiting';sc.className='tag'}
-}
-function setL(k,v){L[k]=v;renderLead();const e=$('lf-'+k);if(e){e.classList.add('flash')}}
-function addMsg(text,dir,t){const c=$('chat');const m=document.createElement('div');m.className='msg '+dir;m.innerHTML=text+`<span class="tm">${t||L.time||''}</span>`;c.appendChild(m);c.scrollTop=c.scrollHeight;}
-async function bot(text){const c=$('chat');const ty=document.createElement('div');ty.className='typing';ty.textContent='typing...';c.appendChild(ty);c.scrollTop=c.scrollHeight;await sleep(700);ty.remove();addMsg(text,'out');}
-function ask(opts,cb){$('qr').innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{$('qr').innerHTML='';addMsg(o,'in');cb(o)};$('qr').appendChild(b)});}
-async function startChat(mode){
- if(chatBusy)return;chatBusy=true;
- L={time:mode==='night'?'11:42 pm':'2:15 pm',night:mode==='night'};renderLead();
- $('chat').innerHTML='';$('qr').innerHTML='';
- const name=mode==='night'?'Gurpreet Singh':'Muskan Jindal';
- const ad=document.createElement('div');ad.className='adcard';
- ad.innerHTML=`<div class="img">Study in Canada, UK, Australia<small>2027 intakes open · Free counselling · Sector 17 Chandigarh</small></div><div class="cta"><small>Sponsored · Cambridge Overseas</small><span>Send message</span></div>`;
- $('chat').appendChild(ad);
- await sleep(500);addMsg('Hi, I want to know more about this','in');
- setL('name',name);setL('src','Meta ad · "Study in Canada, UK, Australia"');
- log(`New enquiry from <b>Meta ad</b>: ${name}${L.night?' (office closed)':''}`,'b');
- await sleep(300);
- await bot(`Hi ${name.split(' ')[0]}! 👋 Thanks for messaging Cambridge Overseas, Sector 17.\nI'll ask 5 quick questions so the right counsellor calls you.\n\nWhich country are you planning for?`);
- log('Replied in <b>3 seconds</b>','g');
- ask(['Canada','UK','Australia','Germany','USA','Not sure'],async c=>{
-  setL('country',c);
-  await bot('What have you completed most recently?');
-  ask(['12th','Graduation','Master\'s','Diploma'],async e=>{
-   setL('edu',e);
-   await bot('Have you taken IELTS or PTE?');
-   ask(['Yes, have score','Not yet','Exam booked'],async t=>{
-    setL('test',t);
-    if(t==='Not yet'){
-     await bot('No problem. Our sister institute New Cambridge College (same building) runs IELTS and PTE batches. Want a free demo class this Saturday?');
-     await new Promise(res=>ask(['Yes, book it','Later'],async a=>{if(a.startsWith('Yes')){setL('test','Not yet · demo class booked Sat 11 am');log('Free IELTS demo class booked for Saturday. <b>Coaching team notified</b>','g')}res()}));
-    }
-    await bot('Which intake are you aiming for?');
-    ask(['May 2027','Sep 2027','Jan 2028'],async i=>{
-     setL('intake',i);
-     await bot('Rough budget per year for fees + living?');
-     ask(['Under ₹15 lakh','₹15 to 25 lakh','₹25 lakh+'],async b=>{
-      setL('budget',b);
-      await bot('Last one: best time for a call?');
-      ask([L.night?'Tomorrow 10 to 12':'Today 4 to 6','Tomorrow 12 to 3','Tomorrow 3 to 6'],async cl=>{
-       setL('call',cl);
-       const c2=COUNSELLORS.slice().sort((a,b)=>loadOf(a)-loadOf(b))[0];
-       setL('c',c2+' (lightest load)');
-       let score='Warm';
-       if((b!=='Under ₹15 lakh')&&!t.startsWith('Not')&&i!=='Jan 2028')score='Hot: ready to file';
-       else if(t.startsWith('Not'))score='Warm: coaching first';
-       setL('score',score);
-       await bot(`Done ${name.split(' ')[0]}! ✅\n${c2} from our ${L.country} desk will call you ${cl.toLowerCase()}.\n\nHere is your ${L.country==='Not sure'?'starter':L.country} document checklist so you can keep things ready 👇\ncambridgeoverseas.com/checklist`);
-       log(`Lead scored <b>${score}</b>, assigned to <b>${c2}</b> (lowest active load)`,'b');
-       log(`Callback task created: ${cl}. Reminder to ${c2} 15 min before`);
-       log(`Checklist sent. Follow-ups scheduled: +2 h, +1 day, +3 days if no reply`);
-       S.stats.enq++;S.stats.replied++;S.stats.quals++;S.stats.newLeads++;
-       toast(L.night?'Answered at 11:42 pm. No counsellor was online.':'Answered in 3 seconds');
-       chatBusy=false;renderNav();
-      });
-     });
-    });
-   });
-  });
- });
-}
-
-/* ---------- 2 coaching ---------- */
-function renderCoach(){
- $('coachBody').innerHTML=S.coach.map((r,i)=>{
-  const hit=r.m>=r.tg;
-  return `<tr class="${r.done?'hit':''}"><td><b>${r.n}</b></td><td>${r.t}</td><td>${r.tg}</td>
-  <td><input class="score" value="${r.m}" onchange="setScore(${i},this.value)"></td><td>${r.to}</td>
-  <td>${r.done?'<span class="tag g">Visa file opened</span>':hit?'<span class="tag g">Target hit</span>':`<span class="tag">${(r.tg-r.m).toFixed(r.t==='PTE'?0:1)} to go</span>`}</td></tr>`}).join('');
-}
-function setScore(i,v){const r=S.coach[i];r.m=parseFloat(v)||r.m;checkCoach(i);renderCoach();}
-function checkCoach(i){
- const r=S.coach[i];if(r.done||r.m<r.tg)return;
- r.done=true;S.stats.handoffs++;S.stats.files++;
- const c=COUNSELLORS.slice().sort((a,b)=>loadOf(a)-loadOf(b))[0];
- log(`<b>${r.n}</b> scored ${r.m} in ${r.t} mock (target ${r.tg}). Study-abroad file opened for <b>${r.to}</b>, assigned to ${c}`,'g');
- log(`WhatsApp to ${r.n.split(' ')[0]}: "Congrats on ${r.m}! Ready to shortlist universities? ${c} will call you tomorrow."`);
- log(`Parent informed. Real exam booking reminder set`);
- toast(`${r.n} → visa file opened automatically`);
-}
-function mockDay(){
- S.coach.forEach((r,i)=>{if(r.done)return;const step=r.t==='PTE'?[2,3,4,6][Math.floor(Math.random()*4)]:[0,0.5,0.5,1][Math.floor(Math.random()*4)];r.m=+(r.m+step).toFixed(1);checkCoach(i)});
- renderCoach();
-}
-
-/* ---------- 3 docs ---------- */
-function renderDocs(){
- $('stuPills').innerHTML=S.students.map(s=>`<span class="pill ${s.id===curStu?'on':''}" onclick="curStu='${s.id}';renderDocs()">${s.name} · ${s.country}</span>`).join('');
- const s=stu(curStu),list=CHECKLIST[s.country];
- const ok=s.docs.filter((x,i)=>x&&!s.bad[i]).length;
- $('docTitle').textContent=`${s.name} · ${s.course} · ${s.intake}`;
- $('docPct').textContent=`${ok} of ${list.length} ready`;$('docPct').className='tag '+(ok===list.length?'g':'o');
- $('docBar').style.width=(ok/list.length*100)+'%';
- $('docList').innerHTML=list.map((d,i)=>{
-  const st=s.bad[i]?'bad':s.docs[i]?'ok':'pending';
-  const sub=st==='bad'?`<small class="r">⚠ ${s.bad[i]} Student asked to re-send.</small>`:st==='ok'?'<small>Received on WhatsApp · saved to Drive / '+s.name+'</small>':'<small>Waiting · reminder every 48 h</small>';
-  return `<div class="doc"><div class="ic ${st}">${st==='ok'?'✓':st==='bad'?'!':'·'}</div><div class="nm">${d}${sub}</div>${st!=='ok'?`<button class="btn sm" onclick="fixDoc(${i})">${st==='bad'?'Re-sent':'Received'}</button>`:''}</div>`}).join('');
- $('docRules').innerHTML=CHECKS[s.country];
-}
-function fixDoc(i){
- const s=stu(curStu),d=CHECKLIST[s.country][i];
- if(s.bad[i]){delete s.bad[i];log(`${s.name}: corrected <b>${d}</b> received and passed checks`,'g')}
- else{
-  // demo: a funds or passport upload can fail checks once
-  if(/Bank statement|Funds proof|funds/i.test(d)&&!s._failed){s._failed=1;s.docs[i]=1;s.bad[i]='Statement is older than 31 days. A fresh one is needed.';log(`${s.name}: <b>${d}</b> received but <b>failed check</b>. Student asked to re-send with reason`,'r');}
-  else{s.docs[i]=1;log(`${s.name}: <b>${d}</b> received on WhatsApp, saved and checked`,'g')}
- }
- const left=s.docs.filter(x=>!x).length+Object.keys(s.bad).length;
- if(!left){log(`${s.name}: file complete. ${s.c} notified: ready to file`,'b');toast('File complete. Counsellor notified.')}
- renderDocs();renderNav();
-}
-function uploadNext(){const s=stu(curStu);let i=s.docs.findIndex(x=>!x);if(i<0)i=+Object.keys(s.bad)[0];if(isNaN(i)||i<0){toast('This file is already complete');return}fixDoc(i);}
-function chaseDocs(){
- const s=stu(curStu),list=CHECKLIST[s.country];
- const miss=list.filter((d,i)=>!s.docs[i]||s.bad[i]);
- if(!miss.length){toast('Nothing missing');return}
- const msg=`Hi ${s.name.split(' ')[0]}, this is Cambridge Overseas 🙂\nFor your ${s.country} ${s.intake} file we still need:\n${miss.map(m=>'• '+m).join('\n')}\n\nJust send a clear photo or PDF here.`;
- modal('WhatsApp sent to '+s.name,`<div class="wa-preview"><div class="msg out" style="max-width:100%">${msg}<span class="tm">${now()}</span></div></div><div style="font-size:12px;color:var(--muted)">Parent copied. If nothing comes in 3 reminders, ${s.c} gets a task to call.</div>`);
- log(`Reminder sent to ${s.name} for <b>${miss.length} missing</b> documents. Parent copied`);
- S.stats.reminders++;
-}
-
-/* ---------- 4 applications ---------- */
+/* parent messages in three languages */
 const PT={
- en:{st:['shortlisted','application submitted','offer letter received 🎉','tuition fee paid','CAS / LOA / CoE received','visa application filed','VISA APPROVED 🎉🎉'],next:['We will apply this week','Decision usually in 2 to 4 weeks','Deposit due in 14 days. We will remind you','Visa documents next','Visa file being prepared','Decision usually in 3 to 6 weeks','Pre-departure session next week'],hi:(p,s)=>`Namaste ${p} ji,\nUpdate for ${s}:`,nx:'Next step'},
- hi:{st:['शॉर्टलिस्ट हो गया','आवेदन जमा हो गया','ऑफर लेटर मिल गया 🎉','फीस जमा हो गई','CAS / LOA / CoE मिल गया','वीज़ा फाइल हो गया','वीज़ा मंज़ूर हो गया 🎉🎉'],next:['इस हफ्ते आवेदन करेंगे','फैसला 2 से 4 हफ्ते में','14 दिन में डिपॉज़िट, हम याद दिलाएंगे','अब वीज़ा के डॉक्यूमेंट','वीज़ा फाइल तैयार हो रही है','फैसला 3 से 6 हफ्ते में','अगले हफ्ते प्री-डिपार्चर सेशन'],hi:(p,s)=>`नमस्ते ${p} जी,\n${s} का अपडेट:`,nx:'अगला कदम'},
- pa:{st:['ਸ਼ਾਰਟਲਿਸਟ ਹੋ ਗਿਆ','ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ ਹੋ ਗਈ','ਆਫ਼ਰ ਲੈਟਰ ਮਿਲ ਗਿਆ 🎉','ਫੀਸ ਜਮ੍ਹਾਂ ਹੋ ਗਈ','CAS / LOA / CoE ਮਿਲ ਗਿਆ','ਵੀਜ਼ਾ ਫਾਈਲ ਹੋ ਗਿਆ','ਵੀਜ਼ਾ ਮਨਜ਼ੂਰ ਹੋ ਗਿਆ 🎉🎉'],next:['ਇਸ ਹਫ਼ਤੇ ਅਰਜ਼ੀ ਦੇਵਾਂਗੇ','ਫ਼ੈਸਲਾ 2 ਤੋਂ 4 ਹਫ਼ਤਿਆਂ ਵਿੱਚ','14 ਦਿਨਾਂ ਵਿੱਚ ਡਿਪਾਜ਼ਿਟ, ਅਸੀਂ ਯਾਦ ਕਰਾਵਾਂਗੇ','ਹੁਣ ਵੀਜ਼ਾ ਦੇ ਕਾਗਜ਼','ਵੀਜ਼ਾ ਫਾਈਲ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ','ਫ਼ੈਸਲਾ 3 ਤੋਂ 6 ਹਫ਼ਤਿਆਂ ਵਿੱਚ','ਅਗਲੇ ਹਫ਼ਤੇ ਪ੍ਰੀ-ਡਿਪਾਰਚਰ ਸੈਸ਼ਨ'],hi:(p,s)=>`ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${p} ਜੀ,\n${s} ਦੀ ਅਪਡੇਟ:`,nx:'ਅਗਲਾ ਕਦਮ'}
+ en:{bankOk:"Namaste Rakesh ji. Arjun's bank statement is checked and approved for his UK visa file.",
+     tbOk:"Arjun's TB test certificate is received. His file is now complete except the CAS from Coventry.",
+     dep:d=>`Reminder: Arjun's £4,000 deposit to Coventry University is due on ${d}. We will remind you again ${firstRem()} before.`,
+     greet:"Namaste ji! Ask anything about Harman: status, fees, visa or documents.",
+     status:d=>`Harman's latest update:\n• Conestoga College: offer letter received\n• Humber College: applied, decision in 2 to 4 weeks\nNext step: CAD 2,000 deposit to Conestoga by ${d}.`,
+     fees:d=>`The CAD 2,000 deposit to Conestoga is due by ${d}. After that, the first-year fee and GIC are needed before the visa file. Your counsellor will send exact amounts.`,
+     visa:"The visa is filed once the deposit, GIC and medical are done. A decision usually comes 4 to 8 weeks after filing.",
+     docs:"2 documents are still pending from Harman: GIC certificate and medical.",
+     talk:"I have told Simran. She will call you today.",
+     ask:"I will check with the counsellor and reply to you here."},
+ hi:{bankOk:"नमस्ते राकेश जी। अर्जुन का बैंक स्टेटमेंट चेक हो गया है और UK वीज़ा फाइल के लिए सही है।",
+     tbOk:"अर्जुन का TB टेस्ट सर्टिफिकेट मिल गया है। Coventry से CAS के अलावा फाइल पूरी है।",
+     dep:d=>`याद दिला रहे हैं: Coventry University को अर्जुन का £4,000 डिपॉज़िट ${d} तक देना है।`,
+     greet:"नमस्ते जी! हरमन के बारे में कुछ भी पूछिए: स्टेटस, फीस, वीज़ा या डॉक्यूमेंट।",
+     status:d=>`हरमन का ताज़ा अपडेट:\n• Conestoga College: ऑफर लेटर मिल गया\n• Humber College: आवेदन जमा, फैसला 2 से 4 हफ्ते में\nअगला कदम: ${d} तक Conestoga को CAD 2,000 डिपॉज़िट।`,
+     fees:d=>`Conestoga को CAD 2,000 डिपॉज़िट ${d} तक देना है। उसके बाद वीज़ा फाइल से पहले पहले साल की फीस और GIC। सही रकम काउंसलर भेजेंगे।`,
+     visa:"डिपॉज़िट, GIC और मेडिकल के बाद वीज़ा फाइल होगा। फाइल होने के बाद फैसला आमतौर पर 4 से 8 हफ्ते में आता है।",
+     docs:"हरमन के 2 डॉक्यूमेंट बाकी हैं: GIC सर्टिफिकेट और मेडिकल।",
+     talk:"हमने सिमरन जी को बता दिया है, वे आज आपको कॉल करेंगी।",
+     ask:"हम काउंसलर से पूछकर आपको यहीं बताते हैं।"},
+ pa:{bankOk:"ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਰਾਕੇਸ਼ ਜੀ। ਅਰਜੁਨ ਦੀ ਬੈਂਕ ਸਟੇਟਮੈਂਟ ਚੈੱਕ ਹੋ ਗਈ ਹੈ ਅਤੇ UK ਵੀਜ਼ਾ ਫਾਈਲ ਲਈ ਠੀਕ ਹੈ।",
+     tbOk:"ਅਰਜੁਨ ਦਾ TB ਟੈਸਟ ਸਰਟੀਫ਼ਿਕੇਟ ਮਿਲ ਗਿਆ ਹੈ। Coventry ਤੋਂ CAS ਤੋਂ ਇਲਾਵਾ ਫਾਈਲ ਪੂਰੀ ਹੈ।",
+     dep:d=>`ਯਾਦ ਕਰਵਾ ਰਹੇ ਹਾਂ: Coventry University ਨੂੰ ਅਰਜੁਨ ਦਾ £4,000 ਡਿਪਾਜ਼ਿਟ ${d} ਤੱਕ ਦੇਣਾ ਹੈ।`,
+     greet:"ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਜੀ! ਹਰਮਨ ਬਾਰੇ ਕੁਝ ਵੀ ਪੁੱਛੋ: ਸਟੇਟਸ, ਫੀਸ, ਵੀਜ਼ਾ ਜਾਂ ਕਾਗਜ਼।",
+     status:d=>`ਹਰਮਨ ਦੀ ਤਾਜ਼ਾ ਅਪਡੇਟ:\n• Conestoga College: ਆਫ਼ਰ ਲੈਟਰ ਮਿਲ ਗਿਆ\n• Humber College: ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ, ਫ਼ੈਸਲਾ 2 ਤੋਂ 4 ਹਫ਼ਤਿਆਂ ਵਿੱਚ\nਅਗਲਾ ਕਦਮ: ${d} ਤੱਕ Conestoga ਨੂੰ CAD 2,000 ਡਿਪਾਜ਼ਿਟ।`,
+     fees:d=>`Conestoga ਨੂੰ CAD 2,000 ਡਿਪਾਜ਼ਿਟ ${d} ਤੱਕ ਦੇਣਾ ਹੈ। ਉਸ ਤੋਂ ਬਾਅਦ ਵੀਜ਼ਾ ਫਾਈਲ ਤੋਂ ਪਹਿਲਾਂ ਪਹਿਲੇ ਸਾਲ ਦੀ ਫੀਸ ਅਤੇ GIC। ਸਹੀ ਰਕਮ ਕਾਊਂਸਲਰ ਭੇਜਣਗੇ।`,
+     visa:"ਡਿਪਾਜ਼ਿਟ, GIC ਅਤੇ ਮੈਡੀਕਲ ਤੋਂ ਬਾਅਦ ਵੀਜ਼ਾ ਫਾਈਲ ਹੋਵੇਗਾ। ਫਾਈਲ ਹੋਣ ਤੋਂ ਬਾਅਦ ਫ਼ੈਸਲਾ ਆਮ ਤੌਰ 'ਤੇ 4 ਤੋਂ 8 ਹਫ਼ਤਿਆਂ ਵਿੱਚ ਆਉਂਦਾ ਹੈ।",
+     docs:"ਹਰਮਨ ਦੇ 2 ਕਾਗਜ਼ ਬਾਕੀ ਹਨ: GIC ਸਰਟੀਫ਼ਿਕੇਟ ਅਤੇ ਮੈਡੀਕਲ।",
+     talk:"ਅਸੀਂ ਸਿਮਰਨ ਜੀ ਨੂੰ ਦੱਸ ਦਿੱਤਾ ਹੈ, ਉਹ ਅੱਜ ਤੁਹਾਨੂੰ ਕਾਲ ਕਰਨਗੇ।",
+     ask:"ਅਸੀਂ ਕਾਊਂਸਲਰ ਤੋਂ ਪੁੱਛ ਕੇ ਤੁਹਾਨੂੰ ਇੱਥੇ ਹੀ ਦੱਸਦੇ ਹਾਂ।"}
 };
-function parentText(s,app,lg){const t=PT[lg];return `${t.hi(s.parent.split(' ')[0],s.name.split(' ')[0])}\n${app.u}: <b>${t.st[app.s]}</b>\n${t.nx}: ${t.next[app.s]}\n- Cambridge Overseas, Sector 17`;}
-function pushParent(s,app){(S.parentMsgs[s.id]=S.parentMsgs[s.id]||[]).push({u:app.u,s:app.s,t:now()});}
-function renderApps(){
- const f=$('cFilter');if(!f.options.length){f.innerHTML='<option value="">All counsellors</option>'+COUNSELLORS.map(c=>`<option>${c}</option>`).join('')}
- const cf=f.value;
- $('board').innerHTML=STAGES.map((st,si)=>{
-  const cards=[];S.students.forEach(s=>{if(cf&&s.c!==cf)return;s.apps.forEach((a,ai)=>{if(a.s===si)cards.push({s,a,ai})})});
-  return `<div class="col"><h5>${st}<span>${cards.length}</span></h5>${cards.map(({s,a,ai})=>`<div class="kc ${si===6?'approved':''}"><b>${s.name}</b><div class="u">${a.u}<br>${a.p}</div><div class="ft"><span class="tag n">${s.c}</span>${si<6?`<button onclick="advance('${s.id}',${ai})">Next ›</button>`:'<span class="tag g">Done</span>'}</div></div>`).join('')}</div>`}).join('');
-}
-function advance(sid,ai){
- const s=stu(sid),a=s.apps[ai];a.s++;
- log(`${s.c} moved <b>${s.name}</b> · ${a.u} → <b>${STAGES[a.s]}</b>`,'b');
- pushParent(s,a);
- const lname={en:'English',hi:'Hindi',pa:'Punjabi'}[s.lang];
- log(`WhatsApp update sent to ${s.rel.toLowerCase()} ${s.parent} in <b>${lname}</b>`,'g');
- if(a.s===2){S.stats.offers++;S.deadlines.push({sid,what:`Deposit, ${a.u} offer`,amt:'',due:day(14),sent:[]});log(`Deadline added: deposit due ${fmt(day(14))}. Reminders set for T-14, T-7, T-2`)}
- if(a.s===3){log('Fee receipt saved to student file. Visa checklist unlocked')}
- if(a.s===5){S.deadlines.push({sid,what:'Biometrics appointment, VFS',amt:'',due:day(9),sent:[]});log(`Biometrics reminder set for ${fmt(day(9))}`)}
- if(a.s===6){S.stats.visas++;log(`🎉 Visa approved. Google review link and referral message sent to ${s.name.split(' ')[0]}`,'g');toast(`${s.name}: visa approved. Parent, review and referral messages sent.`)}
- else toast(`Parent updated in ${lname}`);
- curPar=sid;renderApps();renderNav();
-}
+const pt=()=>PT[R.lang];
 
-/* ---------- 5 deadlines ---------- */
-function renderDead(){
- const ds=S.deadlines.slice().sort((a,b)=>a.due-b.due);
- $('dlList').innerHTML=ds.map(d=>{
-  const s=stu(d.sid),left=Math.round((d.due-T0)/864e5);
-  const cls=left<=5?'r':left<=12?'a':'g';
-  const all=['T-14','T-7','T-2'];
-  return `<div class="dl"><div class="d"><b>${d.due.getDate()}</b><span>${d.due.toLocaleDateString('en-IN',{month:'short'})}</span></div>
-  <div class="m"><b>${d.what}</b>${d.amt?` · ${d.amt}`:''}<br><small>${s.name} · ${s.c} · parent ${s.parent}</small>
-  <div class="rem">${all.map(r=>d.sent.includes(r)?`<span class="tag g">${r} sent ✓</span>`:`<span class="tag">${r} scheduled</span>`).join('')}</div></div>
-  <span class="tag ${cls}">${left} days left</span></div>`}).join('');
+const P={
+ ad:{name:"Student from an ad",who:"Gurpreet (sample)",them:"The student",ph:"Ask about studying abroad",
+  opener:"Hi, I saw your ad. I want to study in Canada.",
+  hello:"Hi Gurpreet! Thanks for messaging Cambridge Overseas, Sector 17. I can answer your questions here at any hour, and set up a call with a counsellor."},
+ file:{name:"Arjun's UK file",who:"Arjun Sharma (sample)",them:"Arjun, the student",ph:"Message about your file",
+  opener:"Hi, which documents are still pending for my UK file?",
+  hello:"Hi Arjun. Your Coventry University file (MSc Data Science, January intake) is 7 of 10 done. Still needed:\n• Bank statement covering 28 days\n• TB test certificate\n• CAS (we are waiting on Coventry)\nJust send them here as a photo or PDF."},
+ parent:{name:"Harman's father",who:"Jaswinder Singh (sample)",them:"The parent",ph:"Type as the parent",
+  opener:"Sat Sri Akal ji, Harman da status ki hai?"}
+};
+
+let key="ad",S,run=0,queue=Promise.resolve();
+const fresh=()=>({lead:{},asked:[],flow:null,booked:false,taken:false,stopped:false,auto:0,you:0,unread:0,waiting:{},bank:0,tb:0,saved:0});
+
+/* screens */
+function push(feed,node){const f=$(feed);f.appendChild(node);f.scrollTop=f.scrollHeight}
+function msg(text,cls,label){const d=el("div","m"+(cls?" "+cls:""));if(label)d.appendChild(el("small",null,label));d.appendChild(document.createTextNode(text));push("#chat",d)}
+function bot(text,after){
+ const id=run;
+ queue=queue.then(()=>new Promise(res=>{
+  if(id!==run)return res();
+  const t=el("div","m typing","typing...");push("#chat",t);
+  setTimeout(()=>{t.remove();if(id===run){msg(text);S.auto++;tally();after&&after()}res()},450);
+ }));
 }
-function runReminders(){
- let n=0;
- S.deadlines.forEach(d=>{const left=Math.round((d.due-T0)/864e5);const s=stu(d.sid);
-  [['T-14',14],['T-7',7],['T-2',2]].forEach(([k,v])=>{if(left<=v&&!d.sent.includes(k)){d.sent.push(k);n++;log(`${k} reminder: <b>${d.what}</b> → ${s.name} + ${s.parent}`)}});
-  if(left<=5){log(`⚠ ${d.what} due in ${left} days and still open. Task created for <b>${s.c}</b>`,'r')}
+function then(fn){const id=run;queue=queue.then(()=>{if(id===run)fn()})}
+function tally(){$("#nAuto").textContent=S.auto;$("#nYou").textContent=S.you}
+function chips(list){const c=$("#chips");c.textContent="";list.forEach(t=>{const b=el("button",null,t);b.type="button";b.onclick=()=>send(t);c.appendChild(b)});c.scrollLeft=0;const f=$("#chat");f.scrollTop=f.scrollHeight}
+function suggestions(){
+ if(key==="ad")return S.booked?["Where is your office?","Do you do IELTS coaching?","What is your fee?"]:["Book a call with a counsellor","What are the fees in Canada?","Is the visa guaranteed?","My visa was refused before","Do you do IELTS coaching?","What is your fee?","Can my wife come with me?"];
+ if(key==="file")return [!S.bank||S.bank===1?"Sending my bank statement":null,!S.tb?"Sending my TB test certificate":null,"When is my deposit due?","Has my CAS come?","Can I pay the deposit next week?","What is still pending?"].filter(Boolean);
+ return ["Harman da status ki hai?","Fees kinni baaki hai?","Visa kad tak aauga?","Documents poore ho gaye?","Hostel da ki hoya?","Counsellor naal gal karni hai"];
+}
+function idle(){then(()=>{if(!S.flow&&!S.taken)chips(suggestions())})}
+function badge(){const b=$("#badge");b.hidden=!S.unread;b.textContent=S.unread}
+function hideToast(){$("#toast").classList.remove("on")}
+function needYou(){S.you++;tally()}
+function notify(text){
+ if(phone()&&!$("#dev-you").classList.contains("show")){
+  S.unread++;badge();
+  const t=$("#toast");t.textContent="Your team: "+text+" Tap to open.";t.classList.add("on");
+ }
+}
+function card(title,hot){const c=el("div","card"+(hot?" hot":""));c.appendChild(el("h4",null,title));return c}
+function note(title,text,hot){const c=card(title,hot);c.appendChild(el("div",null,text));push("#mine",c)}
+function alertYou(title,text,toast){needYou();note(title,text,true);leadCard();notify(toast)}
+function leadCard(){
+ const old=$("#leadcard");if(old)old.remove();
+ const base=key==="ad"?{Source:"Meta ad: Study in Canada",Name:P.ad.who,Country:"Canada"}
+  :key==="file"?{Student:P.file.who,File:"UK, Coventry, MSc Data Science",Documents:`${7+(S.bank===2?1:0)+(S.tb?1:0)} of 10`,Parent:"Rakesh Sharma, father"}
+  :{Parent:P.parent.who,Student:"Harmanpreet Kaur",File:"Canada, Conestoga offer",Language:LANG[R.lang]};
+ const c=card(S.booked?"Ready for a counsellor call":key==="ad"?"What we know so far":"Student file",S.booked);c.id="leadcard";
+ const dl=el("dl"),rows=Object.assign(base,S.lead);
+ if(S.asked.length)rows["Asked about"]=S.asked.slice(-4).join(", ");
+ Object.entries(rows).forEach(([a,b])=>{dl.appendChild(el("dt",null,a));dl.appendChild(el("dd",null,b))});
+ c.appendChild(dl);push("#mine",c);
+}
+function topic(t){if(!S.asked.includes(t))S.asked.push(t)}
+
+/* a question the assistant cannot answer goes to the counsellor */
+function askOwner(id,label,question,wait){
+ const known=id!=="other"&&learned[key][id];
+ const line=v=>id==="other"?v:label+": "+v;
+ if(known){bot(line(known));return}
+ if(S.waiting[id]){bot(key==="parent"?pt().ask:"I have already asked the counsellor about that and will reply when I hear back.");return}
+ S.waiting[id]=1;
+ bot(wait||"I do not have that detail. I will check with your counsellor and come back to you here.",()=>{
+  needYou();
+  const c=card("A question only you can answer",true);
+  c.appendChild(el("div",null,`${P[key].who}: "${question}"`));
+  const row=el("form","row"),inp=el("input"),ok=el("button","act","Send answer");
+  inp.placeholder="Type your answer";inp.maxLength=200;inp.setAttribute("aria-label","Your answer: "+label);
+  row.append(inp,ok);c.appendChild(row);
+  row.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;
+   if(id!=="other"){learned[key][id]=v;store.set("cam-learned",learned)}
+   delete S.waiting[id];row.remove();c.classList.remove("hot");
+   c.appendChild(el("div",null,"You said: "+v));
+   c.appendChild(el("div",null,id==="other"?"Sent to them.":"Sent to them. I will use this answer from now on."));
+   bot((key==="parent"?"":"I checked with the counsellor. ")+line(v));idle();
+   if(phone())setTimeout(()=>showDev("them"),900);
+  };
+  push("#mine",c);notify("a question only you can answer.");
  });
- S.stats.reminders+=n;
- toast(n?`${n} reminders sent. Counsellors alerted on urgent ones.`:'All reminders already sent. Urgent items escalated.');
- renderDead();
 }
 
-/* ---------- 6 parents ---------- */
-function renderParents(){
- const s=stu(curPar);if(!lang)lang=s.lang;
- $('parPills').innerHTML=S.students.map(x=>`<span class="pill ${x.id===curPar?'on':''}" onclick="curPar='${x.id}';lang=null;renderParents()">${x.parent} <small style="opacity:.7">(${x.name.split(' ')[0]})</small></span>`).join('');
- $('langSeg').innerHTML=[['en','English'],['hi','हिंदी'],['pa','ਪੰਜਾਬੀ']].map(([k,l])=>`<button class="${lang===k?'on':''}" onclick="lang='${k}';renderParents()">${l}</button>`).join('');
- $('parentName').textContent=`to ${s.parent} (${s.rel})`;
- // base history: latest stage of each app, then pushed messages
- const base=s.apps.filter(a=>a.s>0).map(a=>({u:a.u,s:Math.max(1,a.s-(S.parentMsgs[s.id]||[]).filter(m=>m.u===a.u).length),t:'Mon'}));
- const msgs=base.concat(S.parentMsgs[s.id]||[]);
- $('pchat').innerHTML=msgs.map(m=>`<div class="msg out">${parentText(s,{u:m.u,s:m.s},lang)}<span class="tm">${m.t}</span></div>`).join('')+(s._asked?s._asked.map(a=>a).join(''):'');
- $('pchat').scrollTop=1e5;
+/* ---------- the ad enquiry ---------- */
+function answerAd(t){
+ const out=[],has=re=>re.test(t);
+ const say=(label,text,after)=>out.push(()=>{topic(label);bot(text,after)});
+ const ask=(id,label)=>out.push(()=>{topic(label.toLowerCase());askOwner(id,label,t)});
+ if(has(/(refus|reject|denied)/i))return [refused];
+ if(has(/(discount|negotia|reduc|less fee|lower|come down|cheaper|kam)/i))return [haggle];
+ if(has(/(guarantee|sure shot|100 ?%|pakka)/i))say("guarantee","No one can honestly guarantee a visa. What we do is make sure your file is complete and correct before it is filed, which is what gets most refusals avoided.");
+ if(has(/(your fee|service fee|consultancy fee|charges|how much do you charge|counselling fee)/i))R.fee?say("our fee","Our visa and admission service fee: "+R.fee+"."):ask("fee","Service fee");
+ else if(has(/(fee|cost|tuition|expens|how much)/i)&&!has(/ielts|pte/i))say("fees in Canada","Most Canadian colleges are about CAD 15,000 to 20,000 a year in tuition, plus a GIC for living costs. Your counsellor will give exact fees for the colleges that fit you.");
+ if(has(/(ielts|pte|coaching|english test|band)/i))say("IELTS coaching","Yes. New Cambridge College, in the same building, runs IELTS and PTE batches in the morning, evening and at weekends."+(R.ielts?" Batch fee: "+R.ielts+".":""),()=>{if(R.test==="demo"&&!S.lead.Demo){S.flow={step:"demo"};chips(["Book a free demo class","Not now"])}});
+ if(has(/(scholarship)/i))say("scholarships","Some colleges and universities give merit scholarships. Your counsellor will check which ones you qualify for.");
+ if(has(/(wife|husband|spouse|dependant|dependent|family)/i))ask("spouse","Spouse visa");
+ if(has(/(gap|break in study)/i))ask("gap","Study gap");
+ if(has(/(\bpr\b|work permit|post.?study|job|work after)/i))say("work after study","Work rights after study depend on the country and the course. Your counsellor will explain what applies to you.");
+ if(has(/(loan|bank)/i))say("education loan","Yes, most of our students take an education loan. Your counsellor can connect you with banks.");
+ if(has(/(where|office|address|location|visit you|come to)/i))say("office","SCO 80-81-82, Top Floor, near Deepak Radios, Sector 17D, Chandigarh. [Location pin]");
+ if(has(/(call|counsellor|counselor|talk|speak|book|appointment|meet)/i))out.push(startCall);
+ return out;
 }
-function parentAsk(){
- const s=stu(curPar);s._asked=s._asked||[];
- const latest=s.apps.slice().sort((a,b)=>b.s-a.s);
- const q={en:'status?',hi:'स्टेटस?',pa:'ਸਟੇਟਸ?'}[lang];
- const body=latest.map(a=>`• ${a.u}: <b>${PT[lang].st[a.s]}</b>`).join('\n');
- const head={en:`Latest for ${s.name.split(' ')[0]}:`,hi:`${s.name.split(' ')[0]} का ताज़ा अपडेट:`,pa:`${s.name.split(' ')[0]} ਦੀ ਤਾਜ਼ਾ ਅਪਡੇਟ:`}[lang];
- s._asked.push(`<div class="msg in">${q}<span class="tm">${now()}</span></div>`,`<div class="msg out">${head}\n${body}<span class="tm">${now()}</span></div>`);
- log(`${s.parent} asked for status. Answered instantly, <b>no call to ${s.c}</b>`,'g');
- renderParents();
+function questions(){
+ const q={course:["Course","What would you like to study?",["Diploma after 12th","Bachelor's","Master's"]],
+  test:["IELTS / PTE","Have you taken IELTS or PTE?",["Yes, 6.5 bands","Not yet","Exam is booked"]],
+  intake:["Intake","Which intake are you aiming for?",["Sep 2027","Jan 2028","Not sure yet"]],
+  budget:["Budget","Rough budget per year for fees and living?",["Under ₹15 lakh","₹15 to 25 lakh","₹25 lakh or more"]],
+  city:["City","Which city are you in?",["Chandigarh","Mohali","Ludhiana"]]};
+ return Object.keys(ASKS).filter(k=>R.ask.includes(k)).map(k=>q[k]);
 }
+function dated(pattern){
+ const [day,...time]=pattern.split(" "),d=new Date();
+ do d.setDate(d.getDate()+1);
+ while(day==="Weekdays"?(d.getDay()===0||d.getDay()===6):d.getDay()!==6);
+ return WD[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()]+", "+time.join(" ");
+}
+const offers=()=>R.slots.map(dated);
+function startCall(){
+ if(S.booked){bot(`Your call is booked for ${S.lead.Call}. Simran will call you then.`);return}
+ topic("a counsellor call");next();
+}
+function next(){
+ const q=questions().find(q=>!S.lead[q[0]]);
+ if(q){S.flow={step:"q",q};bot(q[1],()=>chips(q[2]));return}
+ if(!R.slots.length){S.flow=null;handover();return}
+ S.flow={step:"slot"};bot("When should our counsellor call you?",()=>chips(offers()));
+}
+function repeatQuestion(){
+ const f=S.flow;if(!f)return;
+ if(f.step==="q")bot(f.q[1],()=>chips(f.q[2]));
+ else if(f.step==="slot")bot("Which time suits you for the call?",()=>chips(offers()));
+}
+function flowReply(t){
+ const f=S.flow;
+ if(f.step==="demo"){
+  S.flow=null;
+  if(/^(book|yes|ok|haan|ha)\b/i.test(t)){S.lead.Demo="Saturday 11 am, New Cambridge College";bot("Booked: free demo class this Saturday at 11 am, same building, Sector 17D.",()=>{note("Demo class booked","Coaching team told. If they join a batch, their visa file opens when they reach their target band.");leadCard()});}
+  else bot("No problem.");
+  then(()=>{if(S.resume){S.resume=false;next()}});
+  return true;
+ }
+ if((/\?\s*$/.test(t)||/^(is|are|do|does|can|what|how|where|which)\b/i.test(t)))return false;
+ if(f.step==="slot"){
+  const s=offers().find(x=>x.toLowerCase()===t.toLowerCase())||(/(\d|monday|tuesday|wednesday|thursday|friday|saturday|sunday|morning|evening|tomorrow|today)/i.test(t)?t:null);
+  if(!s)return false;book(s);return true;
+ }
+ const label=f.q[0];
+ S.lead[label]=t;
+ if(label==="IELTS / PTE"&&/not yet|no\b/i.test(t)&&R.test==="demo"){
+  S.flow={step:"demo"};S.resume=true;
+  bot("No problem. Our sister institute New Cambridge College, in the same building, runs IELTS and PTE batches. Would you like a free demo class this Saturday?",()=>chips(["Book a free demo class","Not now"]));
+  then(leadCard);return true;
+ }
+ then(leadCard);next();return true;
+}
+function book(slot){
+ S.flow=null;S.lead.Call=slot;S.booked=true;
+ const strong=!/not yet/i.test(S.lead["IELTS / PTE"]||"")&&!/under/i.test(S.lead.Budget||"");
+ S.lead.Score=strong?"Hot: ready to apply":"Warm: needs preparation";
+ bot(`Done. Simran from our Canada desk will call you on ${slot}. Meanwhile, here is the Canada document checklist so you can start getting things ready. [Checklist link]`,()=>{
+  alertYou("Call booked",`${P.ad.who}, ${slot}. Assigned to Simran, who has the fewest open students. Everything they said is in the card below.`,"a student booked a call.");
+  guardCall(slot);
+ });
+}
+function guardCall(slot){
+ const g=$("#guard");g.textContent="";
+ g.appendChild(el("h4",null,"Simran's tasks"));
+ if(!slot){g.appendChild(el("div",null,"Nothing yet. A call appears here when a student books one."));return}
+ g.appendChild(el("div",null,`Call ${P.ad.who} on ${slot}. Canada, ${S.lead.Course||"course not asked"}, ${S.lead["IELTS / PTE"]||"test not asked"}.`));
+ const row=el("div","row"),yes=el("button","act","Called, file opened"),no=el("button","act line","Did not pick up");
+ yes.onclick=()=>{row.remove();g.appendChild(el("b",null,"Done. Student file opened with the Canada checklist."));note("File opened","Simran spoke to them. Document collection has started.");leadCard()};
+ no.onclick=()=>{row.remove();g.appendChild(el("b",null,"Not reached. The assistant is following up."));S.booked=false;delete S.lead.Call;
+  note("Call missed",`I messaged ${P.ad.who} for another time.`);leadCard();
+  S.flow={step:"slot"};bot("Simran tried to call you but could not get through. Which of these times works instead?",()=>chips(offers()));
+  if(phone())setTimeout(()=>showDev("them"),900);
+ };
+ row.append(yes,no);g.appendChild(row);
+}
+function refused(){
+ S.lead.History="Visa refused before";topic("a past refusal");
+ bot("Thank you for telling us. Many of our students come to us after a refusal. Please send a photo of the refusal letter here, and a senior counsellor will look at the reasons before your call.",()=>alertYou("Previous visa refusal","Ask for the refusal letter and give this to a senior counsellor.","a student with a past refusal."));
+}
+function haggle(){S.lead.Fee="Wants to discuss";topic("fee");bot("The fee is decided by the office. I will tell them you want to discuss it.",()=>alertYou("Wants to discuss the fee","I did not offer any discount. Take over the chat, or call them.","they want to discuss the fee."))}
+function handover(){bot("I will ask a counsellor to call you.",()=>alertYou("They want to speak to someone","Take over the chat, or call them.","they want to speak to someone."))}
 
-/* ---------- 7 owner ---------- */
-function renderOwner(){
- const st=S.stats;
- const docsPending=S.students.reduce((a,s)=>a+s.docs.filter(x=>!x).length+Object.keys(s.bad).length,0);
- const urgent=S.deadlines.filter(d=>(d.due-T0)/864e5<=7).length;
- $('kpis').innerHTML=[
-  ['Ad enquiries this month',st.enq,'100% replied'],
-  ['Median first reply','4 sec','was 2 to 3 hours'],
-  ['Replied after office hours','38%','would have waited till morning'],
-  ['From coaching to visa',12+st.handoffs,'auto handoffs this month'],
-  ['Active student files',S.students.length+28,''],
-  ['Documents pending',docsPending+41,'chased automatically'],
-  ['Deadlines in 7 days',urgent+3,'all with reminders'],
-  ['Visas approved',st.visas,'review requests sent: '+st.visas]
- ].map(([l,v,e])=>`<div class="kpi"><span>${l}</span><b>${v}</b><em>${e}</em></div>`).join('');
- const f=[['Ad enquiries',st.enq],['Qualified on WhatsApp',st.quals],['Counsellor call done',st.calls],['File opened',st.files],['Offer received',st.offers],['Visa approved',st.visas]];
- $('funnel').innerHTML=f.map(([l,n])=>`<div class="fun"><div class="l">${l}</div><div class="b"><i style="width:${n/f[0][1]*100}%"></i></div><div class="n">${n}</div></div>`).join('');
- $('cTable').innerHTML=COUNSELLORS.map(c=>{const ss=S.students.filter(s=>s.c===c);const dp=ss.reduce((a,s)=>a+s.docs.filter(x=>!x).length,0);const dw=S.deadlines.filter(d=>stu(d.sid).c===c&&(d.due-T0)/864e5<=7).length;
-  return `<tr><td><b>${c}</b></td><td>${ss.length*5+3}</td><td>${dp}</td><td>${dw?`<span class="tag ${dw>1?'r':'a'}">${dw}</span>`:'0'}</td></tr>`}).join('');
+/* ---------- Arjun's file ---------- */
+function answerFile(t){
+ const out=[],has=re=>re.test(t);
+ const d=inDays(3);
+ if(has(/(bank|statement|funds)/i)&&has(/(send|sending|here|attach|upload)/i))out.push(bankUpload);
+ else if(has(/(\btb\b|tuberculosis|chest)/i)&&has(/(send|sending|here|attach|upload)/i))out.push(tbUpload);
+ if(has(/(deposit|fee|pay)/i)){
+  if(has(/(later|next week|extend|delay|more time|can i pay)/i))out.push(()=>{topic("delaying the deposit");bot(`The deposit date is set by Coventry, not by us. I have asked your counsellor whether more time is possible. Until then, please plan for ${d}.`,()=>alertYou("Wants to delay the Coventry deposit",`Arjun asked to pay after ${d}. Call him or the father.`,"Arjun wants to delay his deposit."))});
+  else out.push(()=>{topic("the deposit");bot(`Your £4,000 tuition deposit to Coventry University is due on ${d}. You and your father will get reminders ${REM[R.rem]}.`,()=>parentMsg(pt().dep(d)))});
+ }
+ if(has(/\bcas\b/i))out.push(()=>{topic("CAS");askOwner("cas","CAS",t,"Coventry issues the CAS after the deposit and documents are in. I will check the exact status with your counsellor.")});
+ if(has(/(pending|left|remaining|missing|what else|which documents)/i))out.push(pendingList);
+ if(has(/(visa|biometric|vfs)/i))out.push(()=>{topic("visa filing");bot("We file the visa once the CAS comes. The biometrics slot at VFS Chandigarh will be booked straight after, and you will get a reminder.")});
+ return out;
 }
-
-/* ---------- 8 ROI ---------- */
-function renderROI(){
- const v=id=>+$(id).value;
- const enq=v('r1'),base=v('r2'),lift=v('r3'),fee=v('r4'),hrs=v('r5');
- $('o1').textContent=enq;$('o2').textContent=base+'%';$('o3').textContent='+'+lift+'%';$('o4').textContent=inr(fee);$('o5').textContent=hrs+' h';
- const extra=enq*lift/100;
- $('x1').textContent=extra.toFixed(1);
- $('x2').textContent=extra*fee*12>=1e7?'₹'+(extra*fee*12/1e7).toFixed(2)+' Cr':'₹'+(extra*fee*12/1e5).toFixed(1)+' L';
- const freed=hrs*0.6*26;
- $('x3').textContent=Math.round(freed)+' h';
- $('x4').textContent=(freed/208).toFixed(1)+' counsellors';
+function pendingList(){
+ const left=[S.bank===2?null:"Bank statement covering 28 days",S.tb?null:"TB test certificate","CAS (we are waiting on Coventry)"].filter(Boolean);
+ bot("Still needed:\n"+left.map(x=>"• "+x).join("\n"));
 }
-['r1','r2','r3','r4','r5'].forEach(id=>document.addEventListener('input',e=>{if(e.target.id===id)renderROI()}));
+function fileMsg(name){const d=el("div","m file","📄 "+name);push("#chat",d)}
+function bankUpload(){
+ fileMsg(S.bank===1?"bank_statement_28days.pdf":"bank_statement.pdf");
+ if(S.bank===0){
+  S.bank=1;
+  bot("Thank you. I checked it: it covers 19 days. For the UK, the money must be held for 28 days in a row, and the statement must be under 31 days old. Please send one that covers 28 days.",()=>{note("Bank statement sent back","Covered 19 days. Asked for 28 days. Nothing for you to do.");leadCard()});
+ }else if(S.bank===1){
+  S.bank=2;
+  bot("Received and checked: 28 days covered, enough for the tuition balance and living costs. Saved to your file. ✓",()=>{note("Bank statement approved","Saved to Drive / Arjun Sharma / UK.");leadCard();parentMsg(pt().bankOk);done()});
+ }else bot("We already have your bank statement. Thank you.");
+}
+function tbUpload(){
+ fileMsg("tb_test_certificate.jpg");
+ if(S.tb){bot("We already have this. Thank you.");return}
+ S.tb=1;
+ bot("Received and checked: issued by an approved clinic. Saved to your file. ✓",()=>{note("TB certificate approved","Saved to Drive / Arjun Sharma / UK.");leadCard();parentMsg(pt().tbOk);done()});
+}
+function done(){
+ if(S.bank===2&&S.tb){bot("All your documents are in. The only thing left is the CAS from Coventry. We will tell you the moment it arrives.",()=>alertYou("Arjun's file is ready","All 9 documents are in and checked. Waiting only on the CAS.","Arjun's file is complete."))}
+}
+function parentMsg(text){
+ const g=$("#guard"),m=el("div","gm");m.appendChild(el("small",null,"WhatsApp to Rakesh Sharma, "+LANG[R.lang]));m.appendChild(document.createTextNode(text));g.appendChild(m);S.auto++;tally();
+}
+function guardParent(){const g=$("#guard");g.textContent="";g.appendChild(el("h4",null,"Arjun's father's phone"));g.appendChild(el("div",null,"Updates arrive here as Arjun's file moves. Change the language under Set your rules."))}
 
-/* ---------- misc ---------- */
-function resetAll(){S=seed();L={};chatBusy=false;$('chat').innerHTML='';$('qr').innerHTML='';$('log').innerHTML='';lang=null;curPar='s1';log('Demo reset. Sample data loaded','b');go(curView);idleChat();}
-function idleChat(){$('chat').innerHTML='<div class="typing" style="align-self:center;text-align:center">Press "New ad enquiry" to see a student message your ad</div>';}
-setInterval(()=>{$('clock').textContent=new Date().toLocaleString('en-IN',{weekday:'short',hour:'2-digit',minute:'2-digit'})},1000);
-document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const n=parseInt(e.key);if(n>=1&&n<=VIEWS.length)go(VIEWS[n-1].id)});
-log('System running on WhatsApp Business · 6 counsellors online','b');
-log('Overnight: 9 ad enquiries answered between 9 pm and 8 am','g');
-log('8 pm job: 14 fee and document reminders sent yesterday');
-idleChat();go('inbox');
+/* ---------- Harman's father ---------- */
+function answerParent(t){
+ const out=[],has=re=>re.test(t),d=inDays(11),L=pt();
+ const say=(label,text)=>out.push(()=>{topic(label);bot(text,()=>saved())});
+ if(has(/(status|update|ki haal|kee haal|ki hoya|kithe)/i)&&!has(/hostel/i))say("status",L.status(d));
+ if(has(/(fee|fees|paise|payment|deposit|kinni|kitni)/i))say("fees",L.fees(d));
+ if(has(/visa/i))say("visa",L.visa);
+ if(has(/(document|kaagaz|kagaz|papers|poore)/i))say("documents",L.docs);
+ if(has(/(counsellor|counselor|gal|baat|call|phone|milna)/i))out.push(()=>{topic("a call");bot(L.talk,()=>alertYou("Parent wants a call","Jaswinder Singh (Harman's father) wants to speak to you.","a parent wants a call."))});
+ return out;
+}
+function saved(){S.saved++;const g=$("#guard");g.textContent="";g.appendChild(el("h4",null,"Calls your counsellors did not have to take"));const b=el("div");b.innerHTML=`<b style="font:750 2rem 'Bricolage Grotesque',sans-serif">${S.saved}</b> answered from Harman's file, in ${LANG[R.lang]}.`;g.appendChild(b)}
+
+/* sending */
+function send(t){
+ t=t.trim();if(!t)return;
+ msg(t,"me");chips([]);hideToast();
+ if(S.taken){note("They wrote",t);return}
+ if(S.stopped){bot("You asked us to stop, so there will be no more messages.");return}
+ if(/^stop\b|not interested|do ?n[o']?t (message|contact|call)/i.test(t)){S.stopped=true;S.flow=null;bot("Understood. You will not get any more messages from us.",()=>note("Asked not to be contacted","No more messages or calls will go to them."));return}
+ if(S.flow&&flowReply(t)){idle();return}
+ const flow=S.flow,acts=(key==="ad"?answerAd:key==="file"?answerFile:answerParent)(t);
+ if(acts.length){acts.slice(0,3).forEach(a=>a());then(leadCard)}
+ else if(/^(hi|hello|hey|namaste|sat sri akal|ssa)\b/i.test(t))bot(key==="parent"?pt().greet:key==="ad"?"Hello! Ask me anything about studying abroad, or ask for a call with a counsellor.":"Hello Arjun. Send your documents here, or ask about your file.");
+ else if(/^(thanks|thank you|ok|okay|great|sure|theek|vadiya)\b/i.test(t))bot(key==="ad"?"Would you like a call with a counsellor? Just ask.":"You are welcome.");
+ else askOwner("other","From the counsellor",t,key==="parent"?pt().ask:undefined);
+ then(()=>{if(flow&&S.flow===flow)repeatQuestion()});
+ idle();
+}
+function choose(k){
+ key=k;
+ $$("#pick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===k));
+ reset();
+}
+function reset(){
+ run++;queue=Promise.resolve();S=fresh();
+ const p=P[key];
+ $("#chat").textContent="";$("#mine").textContent="";hideToast();
+ $("#ownerSay").hidden=true;$("#take").textContent="Take over chat";
+ $("#themTitle").textContent=p.them;$("#text").placeholder=p.ph;
+ $("#mine").appendChild(el("div","card","I message your counsellor here only when something needs a person, and send you a summary each evening."));
+ tally();badge();showDev("them");chips([]);
+ if(key==="ad")guardCall(null);else if(key==="file")guardParent();else{const g=$("#guard");g.textContent="";g.appendChild(el("h4",null,"Calls your counsellors did not have to take"));g.appendChild(el("div",null,"0 so far. Each answer the parent gets here is a call your office does not take."))}
+ msg(p.opener,"me");
+ if(key==="ad"){bot(p.hello);then(leadCard);startCall()}
+ else if(key==="file"){bot(p.hello);then(leadCard);idle()}
+ else{answerParent(p.opener).forEach(a=>a());then(leadCard);idle()}
+}
+function showDev(d){
+ $$(".dev").forEach(x=>x.classList.toggle("show",x.id==="dev-"+d));
+ $$(".devtabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.d===d));
+ if(d==="you"){S.unread=0;hideToast();badge()}
+ const f=$(d==="you"?"#mine":"#chat");f.scrollTop=f.scrollHeight;
+}
+$("#say").onsubmit=e=>{e.preventDefault();const i=$("#text");send(i.value);i.value=""};
+$("#restart").onclick=reset;
+$("#toast").onclick=()=>showDev("you");
+$$(".devtabs button").forEach(b=>b.onclick=()=>showDev(b.dataset.d));
+$("#take").onclick=()=>{
+ S.taken=!S.taken;
+ $("#ownerSay").hidden=!S.taken;
+ $("#take").textContent=S.taken?"Hand back":"Take over chat";
+ if(S.taken){run++;queue=Promise.resolve();$$("#chat .typing").forEach(x=>x.remove());S.flow=null;chips([])}
+ else chips(suggestions());
+ note(S.taken?"You are in the chat":"Handed back",S.taken?"The assistant has stopped replying. Write below.":"The assistant is replying again.");
+};
+$("#ownerSay").onsubmit=e=>{e.preventDefault();const i=$("#ownerText"),v=i.value.trim();if(!v)return;msg(v,"owner","Simran, Cambridge Overseas");note("You wrote",v);i.value=""};
+$$("#pick button").forEach(b=>b.onclick=()=>choose(b.dataset.p));
+
+/* modes */
+function mode(m){
+ $$(".modes button").forEach(b=>b.setAttribute("aria-selected",b.dataset.mode===m));
+ $$("[data-view]").forEach(v=>v.hidden=v.dataset.view!==m);
+ if(m==="day")drawDay(false);
+}
+$$(".modes button").forEach(b=>b.onclick=()=>mode(b.dataset.mode));
+$$("[data-go]").forEach(b=>b.onclick=()=>{mode("chat");choose(b.dataset.go);$("#stage").scrollIntoView()});
+
+/* a sample day */
+function events(){
+ const slot=offers()[0]||"a time you choose";
+ const demo=R.test==="demo"?["Demo class booked","No IELTS yet. Booked a free demo class at New Cambridge College for Saturday.",false]:["Noted","No IELTS yet. Noted on the enquiry for your counsellor.",false];
+ return [
+  ["12:10 am","Meta ad","Student asks about Canada, IELTS 6.5, Sep 2027","Call booked",`Asked your questions and booked a call with Simran for ${slot}.`,true],
+  ["7:40 am","Meta ad","Student with no IELTS asks about the UK",demo[0],demo[1],demo[2]],
+  ["9:15 am","Coaching batch","Ishaan scores 7.0 in an IELTS mock, target 7.0","Visa file opened","Target reached. A Canada file was opened and a counsellor assigned. His mother was told.",true],
+  ["10:30 am","WhatsApp","Arjun sends a bank statement","Sent back","It covered 19 days. Asked for 28 days before the file goes in.",false],
+  ["12:20 pm","Parent",`Harman's father asks for her status in ${LANG[R.lang]}`,"Answered","Sent the latest from her file. No call to the office.",false],
+  ["2:45 pm","Meta ad","Student says a visa was refused before","Needs you","Asked for the refusal letter and passed the case to a senior counsellor.",true],
+  ["5:00 pm","Deadline","Coventry deposit due in 3 days","Reminded",`Reminded Arjun and his father (${REM[R.rem]}). Counsellor told it is still open.`,false],
+  ["6:30 pm","Applications","Simranjeet's Australia visa is approved","Review asked","Congratulated him and his parents, sent your Google review link and asked if friends are planning for 2027.",false],
+  ["9:50 pm","Meta ad","Asks about fees and scholarships","Answered","Answered both and offered a counsellor call.",false]
+ ];
+}
+let dayRun=0;
+function drawDay(animate){
+ const id=++dayRun,box=$("#day"),sum=$("#summary");
+ box.textContent="";sum.hidden=true;$("#cAll").textContent=0;$("#cYou").textContent=0;
+ $("#playDay").textContent=animate?"Run again":"Run the day";
+ if(!animate)return;
+ const list=events();let all=0,you=0;
+ const add=i=>{
+  if(id!==dayRun)return;
+  if(i>=list.length){
+   sum.textContent="";
+   sum.append(el("b",null,"Your evening message"),document.createTextNode(`${all} messages handled. ${you} need your team: the booked calls, the new visa file and the student with a past refusal.`));
+   sum.hidden=false;return;
+  }
+  const [time,src,what,tag,more,mine]=list[i];
+  const d=el("details",mine?"you":""),s=el("summary"),mid=el("span",null,what);
+  mid.appendChild(el("small",null,src));
+  s.append(el("time",null,time),mid,el("span","tag",tag));
+  d.append(s,el("div","more",more));box.appendChild(d);
+  all++;if(mine)you++;
+  $("#cAll").textContent=all;$("#cYou").textContent=you;
+  setTimeout(()=>add(i+1),650);
+ };
+ add(0);
+}
+$("#playDay").onclick=()=>drawDay(true);
+
+/* rules */
+function saveRules(){
+ store.set("cam-rules",R);
+ const body=["Questions before a call: "+(R.ask.map(k=>ASKS[k]).join(", ")||"none"),"Call-back times: "+(R.slots.join(", ")||"none"),"Students without IELTS: "+TEST[R.test],"Parent language: "+LANG[R.lang],"Reminders: "+REM[R.rem],"Service fee: "+R.fee,"IELTS / PTE batch fee: "+R.ielts].join("\n");
+ $("#mailRules").href="mailto:info@aperturecm.in?subject="+encodeURIComponent("Cambridge Overseas settings")+"&body="+encodeURIComponent(body);
+}
+function opts(id,map,prop,multi){
+ const box=$(id);box.textContent="";
+ Object.entries(map).forEach(([k,label])=>{
+  const b=el("button",null,label);b.type="button";
+  const on=multi?R[prop].includes(k):R[prop]===k;
+  b.setAttribute("aria-pressed",on);
+  b.onclick=()=>{
+   if(multi){R[prop]=on?R[prop].filter(x=>x!==k):[...R[prop],k];if(prop==="slots")R.slots.sort((a,c)=>SLOTS.indexOf(a)-SLOTS.indexOf(c))}
+   else R[prop]=k;
+   saveRules();opts(id,map,prop,multi);
+  };
+  box.appendChild(b);
+ });
+}
+opts("#rAsk",ASKS,"ask",true);
+opts("#rSlots",Object.fromEntries(SLOTS.map(s=>[s,s])),"slots",true);
+opts("#rTest",TEST,"test",false);
+opts("#rLang",LANG,"lang",false);
+opts("#rRem",REM,"rem",false);
+$$("[data-r]").forEach(i=>{i.value=R[i.dataset.r];i.maxLength=60;i.oninput=()=>{R[i.dataset.r]=i.value.trim();saveRules()}});
+saveRules();
+$("#useRules").onclick=()=>{mode("chat");reset();$("#stage").scrollIntoView()};
+
+/* the follow-up call, as text */
+const CALLS={
+ start:["Hello, this is the assistant from Cambridge Overseas, Sector 17. You messaged us about studying in Canada. Do you have a minute?",[["Yes, tell me","still"],["I am busy now","busy"],["Not interested","bye"]]],
+ still:["Are you still planning to study abroad this year?",[["Yes, for September","test"],["Maybe next year","later"],["What will it cost?","cost"]]],
+ cost:["Most Canadian colleges are about CAD 15,000 to 20,000 a year, plus living costs. A counsellor can work out the exact amount for you. Shall I book a call?",[["Yes","slot"],["That is too much for us","budget"]]],
+ budget:["Understood. Some countries cost less, like Germany. I will ask a counsellor to call you with options in your budget.",[]],
+ test:["Have you taken IELTS or PTE yet?",[["Yes","slot"],["Not yet","demo"]]],
+ demo:["Our sister institute New Cambridge College runs IELTS batches in the same building. Would you like a free demo class on Saturday?",[["Yes, book it","booked"],["No, thanks","slot"]]],
+ slot:["Would you like the counsellor to call you on a weekday morning or Saturday?",[["Saturday","booked"],["A weekday morning","booked"]]],
+ booked:["Done. You will get a confirmation on WhatsApp now, and a reminder before.",[]],
+ busy:["No problem. I will send the details on WhatsApp, and you can reply when it suits you.",[]],
+ later:["Understood. I will not keep calling. I will send one message later to check.",[]],
+ bye:["Understood. We will not contact you again. Thank you.",[]]
+};
+function callLine(who,text,them){const d=el("div","cl"+(them?" them":""));d.appendChild(el("b",null,who));d.appendChild(document.createTextNode(text));$("#callLines").appendChild(d)}
+function callStep(k){
+ const [line,choices]=CALLS[k];callLine("Assistant",line);
+ const box=$("#callOpts");box.textContent="";
+ (choices.length?choices:[["Start the call again",null]]).forEach(([label,to])=>{
+  const b=el("button",null,label);b.type="button";
+  b.onclick=()=>{if(!to){$("#callLines").textContent="";callStep("start");return}callLine("Gurpreet (sample)",label,true);callStep(to)};
+  box.appendChild(b);
+ });
+}
+callStep("start");
+reset();
 </script>
 </body>
 </html>
