@@ -543,3 +543,10 @@ Built decks/services/ (Aperture_Services_Deck_v1.pdf, 14 pages, no pricing) cove
 - Open: decide whether to add a margin on the pilot fee or success fee; confirm with Sanjay that the success fee is billed via Aperture. Committed locally, not pushed (pricing + client name, public repo).
 - (same day, later) Sanidhya rejected the commercial swap. Reset to the original proposal word for word (₹40k/₹50k monthly lead gen, price split table, original needs and terms) and only added a success fee bullet to each lead gen card: offices half a month's rent (~1,57,500) per lease within 6 months of introduction; villas 0.5% of sale value. No pilot fee, payment schedule or ad budget changes. Committed locally, not pushed.
 - (same day, later) Added broker comparison to the success fee bullets: offices 'Bangalore brokers usually charge 1 to 3 months' rent', villas 'against the usual 1 to 2% brokerage'. Not pushed.
+
+### 2026-12-08 - Problem-led BPO and real estate decks
+- Both decks rebuilt in one format: cover, 5 problems, 5 blockers ("why it stays broken"), solution map (each fix tied to a problem), one slide per fix with a drawn mockup, before and after, pilot or next step. 12 slides each, same brutalist theme.
+- BPO: `decks/aperture-ops/Aperture_Ops_Pitch_Deck_v3.pdf` (source `decks/aperture-ops/source/deck.html`, first time this deck has source). Fixes: regional AI calling (Hindi, English, Marathi, Bengali), QA on every call, live agent assist (from the BPO-Demo realtime-assist pipeline), performance pay, client portal. Pilot: 5 to 6 seats, 1 regional language.
+- Real estate: `decks/real-estate/Aperture_Real_Estate_Deck_v2.pdf` (source `decks/real-estate/source/deck_v2.html`), based on aperture-realestate-demo.vercel.app. Fixes: reply in a minute, rank every buyer, visit reminders, loan documents and construction updates, Monday report. Inventory slide from v1 dropped (not in the demo). v1 kept.
+- All figures are sample data, no pricing, no client names. Committed locally, not pushed (deck rule for the public repo).
+- Next: Sanidhya to review; decide whether to push.
