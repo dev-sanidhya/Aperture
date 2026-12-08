@@ -559,5 +559,5 @@ Built decks/services/ (Aperture_Services_Deck_v1.pdf, 14 pages, no pricing) cove
 
 ### 2026-12-08 - CA, architect and solar ROI decks
 - From a partner call transcript: three prospects (CA firm, architect/interior office, solar company) need a note on problem solved, time saved and price before a meeting next week. Built three 7-page PDFs in `decks/ca-architect-solar/` (generator `source/build.py`, theme reused from the solar deck): cover, problem, what it does, sample chat plus booking panel, ROI in rupees, why not an off-the-shelf CRM, price and 20 minute custom demo.
-- Pricing: call said "starts around 30K a month, all inclusive". I proposed 30K (CA), 35K (architect), 40K (solar), plus GST. ROI inputs are my illustrative assumptions (CA 4.6x, architect 3.6x, solar 2.5x) and are labelled so; replace with the prospects' real numbers.
+- Pricing: call said "starts around 30K a month, all inclusive". I proposed 30K (CA), 35K (architect), 40K (solar), no GST line. ROI inputs are my illustrative assumptions (CA 4.6x, architect 3.6x, solar 2.5x) and are labelled so; replace with the prospects' real numbers.
 - Open: video demo the partner asked for is not made. Committed locally, not pushed (public repo rule).

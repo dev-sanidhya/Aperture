@@ -90,7 +90,7 @@ def build(d):
     s.append(f'''<section class="s dark">{hd("Pricing and next step")}<div class="ey">Pricing and next step</div>
 <h2 style="font-size:84px">One price. <span class="or">All inclusive.</span></h2>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:56px">
-<div class="box" style="padding:48px"><div class="mono" style="font-size:18px;color:#bdb7ad">Starting at, per month</div><div class="big or" style="font-size:130px;margin:16px 0 8px">&#8377;{d["fee"]}</div><p style="font-size:24px;color:#bdb7ad">Plus GST. Final price depends on your enquiry volume and channels.</p>
+<div class="box" style="padding:48px"><div class="mono" style="font-size:18px;color:#bdb7ad">Starting at, per month</div><div class="big or" style="font-size:130px;margin:16px 0 8px">&#8377;{d["fee"]}</div><p style="font-size:24px;color:#bdb7ad">Final price depends on your enquiry volume and channels.</p>
 <div style="margin-top:34px"><div class="row"><span>WhatsApp and messaging costs</span><b>Included</b></div><div class="row"><span>AI and API costs</span><b>Included</b></div><div class="row"><span>Platform and hosting</span><b>Included</b></div></div></div>
 <div><div class="li"><div class="ico f">{ico("phone")}</div><div><h3>20 minute custom demo</h3><p>Your own workflow, shown live. No generic slides.</p></div></div>
 <div class="li"><div class="ico f">{ico("cal")}</div><div><h3>Built around your office</h3><p>Your hours, your people, your channels.</p></div></div>
