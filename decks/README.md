@@ -4,12 +4,12 @@ All pitch decks live here, one folder per deck. PDFs are the deliverable, `sourc
 
 | Folder | Audience | Latest PDF | Date |
 | --- | --- | --- | --- |
-| `aperture-ops/` | BPOs and call centers (Aperture Ops platform): 5 problems, 5 blockers, then regional AI calling, QA on every call, live agent assist, performance pay, client portal, pilot | `Aperture_Ops_Pitch_Deck_v3.pdf` (12 pages, problem-led, source in `source/deck.html`) | 2026-12-08 |
+| `aperture-ops/` | BPOs and call centers (Aperture Ops platform): 5 problems, 5 blockers, then regional AI calling, QA on every call, live agent assist, performance pay, client portal, pilot | `Aperture_BPO_Deck.pdf` (12 pages, problem-led, source in `source/deck.html`) | 2026-12-08 |
 | `influencer-agencies/` | Influencer marketing and management agencies (Glad U Came system) | `Aperture_Influencer_Agencies_Deck_v1.pdf` | 2026-11-17 |
 | `client-results/` (source only) | Any prospect: social media automation results (Glad U Came, ROCCS), calling add-on (Tanu Locks) | `Aperture_Client_Results.pdf` (in decks/) | 2026-11-25 |
 | `unified-system/` | Any prospect: the full Aperture system (Instagram agent, CRM, team assistant, AI calling, call QA, rewards, client portal) with client proof and pricing | `Aperture_Proposal.pdf` (10 pages, plain language) | 2026-11-27 |
 | `services/` | Any prospect: everything Aperture does (chat agents, CRM, voice, call QA, team assistant, websites, apps, integrations) | `Aperture_Services_Deck_v1.pdf` (14 pages, no pricing) | 2026-11-30 |
-| `real-estate/` | Real estate developers (WhatsApp follow-up for housing projects, based on the live demo at aperture-realestate-demo.vercel.app) | `Aperture_Real_Estate_Deck_v2.pdf` (12 pages, problem-led: 5 problems, 5 blockers, 5 fixes; source `source/deck_v2.html`). v1 kept | 2026-12-08 |
+| `real-estate/` | Real estate developers (WhatsApp follow-up for housing projects, based on the live demo at aperture-realestate-demo.vercel.app) | `Aperture_Real_Estate_Deck.pdf` (12 pages, problem-led: 5 problems, 5 blockers, 5 fixes; source `source/deck_v2.html`). v1 kept | 2026-12-08 |
 | `cambridge-overseas/` | Cambridge Overseas, Chandigarh (study visa + IELTS coaching): ad replies, coaching to visa handoff, documents, application board, deadlines, parent updates, one-time build. Based on cambridge-overseas-demo.vercel.app | `Aperture_Cambridge_Overseas_Deck_v1.pdf` (10 pages, no pricing, sample data) | 2026-12-07 |
 | `edifice-builders/` | Edifice Builders, Bangalore (Nikhil Thard): WhatsApp enquiry assistant plus lead generation with success fee | `Aperture_Edifice_Proposal_v2.pdf` (3 pages, original pricing plus success fee) | 2026-12-07 |
 
