@@ -912,3 +912,7 @@ Goal from Sanidhya: stop losing leads by neglect, see leads as flowcharts / time
 - Render env added: SUPABASE_URL, SUPABASE_ANON_KEY (public values). Vercel MCP had no permission to set env vars, so the design needs none on Vercel (bot URL is a constant).
 - Incident: an edit dropped helper functions in crmChat.js and every /crm request crashed the bot (Telegram down ~10 min). Fixed in 3b617da and server.js now catches any CRM handler error.
 - Tested in the browser signed in: lead brief and objection question answered in the CRM. Live: bot 983e43b.
+
+## 41. Jas back to original replies (2026-12-08)
+- Daily and Sunday updates restored to the original full text format (pre-#35), text only. "Short by default" rule removed; CRM chat cap kept only for Diksha.
+- Pictures only when a founder asks or mentions one (chart, flowchart, timeline, picture...); never in updates. Tested: "which leads are we losing" = text only, "show me the pipeline flowchart" = picture.
