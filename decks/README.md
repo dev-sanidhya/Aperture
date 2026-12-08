@@ -12,6 +12,7 @@ All pitch decks live here, one folder per deck. PDFs are the deliverable, `sourc
 | `real-estate/` | Real estate developers (WhatsApp follow-up for housing projects, based on the live demo at aperture-realestate-demo.vercel.app) | `Aperture_Real_Estate_Deck.pdf` (12 pages, problem-led: 5 problems, 5 blockers, 5 fixes; source `source/deck_v2.html`). v1 kept | 2026-12-08 |
 | `cambridge-overseas/` | Cambridge Overseas, Chandigarh (study visa + IELTS coaching): ad replies, coaching to visa handoff, documents, application board, deadlines, parent updates, one-time build. Based on cambridge-overseas-demo.vercel.app | `Aperture_Cambridge_Overseas_Deck_v1.pdf` (10 pages, no pricing, sample data) | 2026-12-07 |
 | `edifice-builders/` | Edifice Builders, Bangalore (Nikhil Thard): WhatsApp enquiry assistant plus lead generation with success fee | `Aperture_Edifice_Proposal_v2.pdf` (3 pages, original pricing plus success fee) | 2026-12-07 |
+| `indore-solar/` | Indore Solar Energy Solution Pvt Ltd (rooftop solar, PM Surya Ghar, Indore): 9-step rooftop journey, 5 problems, 5 blockers, WhatsApp reply and qualify, surveys, documents, internal job board, customer updates and after-sales, Meta automation add-on | `Aperture_Indore_Solar_Deck.pdf` (12 pages, no pricing, sample data plus 3 sourced market figures) | 2026-12-08 |
 
 ## Conventions
 - Folder name: lowercase audience slug. File name: `Aperture_<Audience>_Deck_v<N>.pdf`. Bump the version instead of overwriting.

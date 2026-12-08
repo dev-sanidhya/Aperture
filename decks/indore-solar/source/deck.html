@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Aperture for Indore Solar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@page{size:1920px 1080px;margin:0}
+:root{--cream:#F2EEE7;--card:#FAF8F3;--ink:#0B0B0A;--or:#F26A21;--gray:#55514B;--dk:#151512}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink)}
+body{font-family:'Archivo',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.s{width:1920px;height:1080px;position:relative;overflow:hidden;break-after:page;page-break-after:always;background:var(--cream);color:var(--ink);padding:150px 104px 0}
+.s.dark{background:var(--ink);color:#F2EEE7}
+.hd,.ft{position:absolute;left:104px;right:104px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.16em;text-transform:uppercase}
+.hd{top:44px;color:#5b564f}.ft{bottom:44px;color:#5b564f}
+.hd b{color:var(--ink);font-weight:700}.dark .hd b{color:#fff}.dark .hd,.dark .ft{color:#8a857c}
+.ey{display:flex;align-items:center;gap:18px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-bottom:22px}
+.ey:before{content:"";width:36px;height:4px;background:var(--or)}
+h1,h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:-.01em;line-height:1.04}
+h2{font-size:100px}
+.hl{background:var(--or);color:var(--ink);padding:0 16px;margin-left:-16px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.or{color:var(--or)}
+.sub{font-size:32px;line-height:1.4;color:var(--gray);margin-top:26px;max-width:1000px}
+.dark .sub{color:#cfc9bf}
+.box{background:var(--card);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.dark .box{background:var(--dk);border-color:#F2EEE7;box-shadow:10px 10px 0 var(--or)}
+.mono{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em}
+.ico{width:64px;height:64px;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;flex:none;background:transparent}
+.ico svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico.f{background:var(--or)}
+.dark .ico{border-color:#F2EEE7}
+.dark .ico.f{border-color:var(--ink)}
+.li{display:flex;gap:26px;align-items:center;margin-bottom:26px}
+.li h3{font-size:36px;font-weight:700;line-height:1.1}
+.li p{font-size:26px;color:var(--gray);margin-top:4px}
+.dark .li p{color:#bdb7ad}
+.split{display:flex;gap:80px;align-items:flex-start;margin-top:10px}
+.cols{display:grid;gap:28px;margin-top:56px}
+.big{font-family:'Archivo Black',sans-serif;line-height:1}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px;letter-spacing:.12em;padding:6px 14px;border:2.5px solid var(--ink);text-transform:uppercase}
+.tag.o{background:var(--or)}
+.chip{font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.1em;text-transform:uppercase;border:3px solid var(--ink);padding:14px 22px;background:var(--card)}
+.win{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:3px solid var(--ink);font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.12em;text-transform:uppercase}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.dot.o{background:var(--or)}.dot.r{border:3px solid var(--ink);background:none}
+.bb{background:#F2EEE7;color:var(--ink);padding:18px 24px}
+.ba{border:3px solid var(--or);background:#2a1c12;padding:16px 24px}
+.bl{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:16px}
+.bt{font-size:26px;line-height:1.3;margin-top:6px}
+.ban{position:absolute;left:30px;right:30px;background:var(--or);color:var(--ink);padding:16px 24px;display:flex;gap:16px;align-items:center;font-weight:700;font-size:28px}
+.ban .ico{width:46px;height:46px;border-color:var(--ink);color:var(--ink)}.ban .ico svg{width:26px;height:26px}
+.cap{position:absolute;left:30px;bottom:26px;font-size:17px;color:#8a857c}
+.row{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:2px solid #cfc9be;font-size:27px}
+.dark .row{border-color:#3a3731}
+.st{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:18px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border:2.5px solid var(--ink);white-space:nowrap}
+.st.o{background:var(--or)}.st.k{background:var(--ink);color:#fff}
+.dark .st{border-color:#F2EEE7}.dark .st.o{border-color:var(--or);color:var(--ink)}
+table{border-collapse:collapse;width:100%}th{font-family:'JetBrains Mono',monospace;font-size:18px;letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:14px 26px;border-bottom:3px solid var(--ink);color:var(--gray)}
+td{font-size:27px;padding:15px 26px;border-bottom:2px solid #cfc9be}tr.me td{background:var(--or);font-weight:700}
+.step{padding:34px}.step .n{font-family:'JetBrains Mono',monospace;font-size:19px;color:var(--or);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.step h3{font-family:'Archivo Black',sans-serif;font-size:42px;text-transform:uppercase;margin:16px 0 14px;line-height:1.05}.step p{font-size:26px;color:var(--gray);line-height:1.35}
+
+.pc{padding:34px 30px;display:flex;flex-direction:column}
+.pc .pn{font-family:'Archivo Black',sans-serif;font-size:76px;line-height:1;color:var(--or)}
+.pc h3{font-size:36px;line-height:1.1;margin:22px 0 14px;font-weight:700}
+.pc p{font-size:25px;line-height:1.35;color:var(--gray)}
+.blk{display:grid;grid-template-columns:90px 1fr 1fr;gap:30px;align-items:center;padding:34px 0;border-bottom:2px solid #3a3731}
+.blk .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:24px;color:var(--or)}
+.blk h3{font-size:36px;font-weight:700;line-height:1.15}
+.blk p{font-size:27px;color:#bdb7ad;line-height:1.35}
+.fx{padding:0;display:flex;flex-direction:column}
+.fx .t{padding:22px 24px;min-height:136px;border-bottom:3px solid var(--ink);background:#e6e0d6}
+.fx .t .mono{font-size:16px;color:var(--gray);font-weight:700}
+.fx .t div:last-child{font-size:25px;margin-top:8px;line-height:1.25;text-decoration:line-through;text-decoration-color:var(--or);text-decoration-thickness:3px}
+.fx .b{padding:24px}
+.fx .b h3{font-size:32px;line-height:1.1;margin:18px 0 10px}
+.fx .b p{font-size:23px;color:var(--gray);line-height:1.3}
+.cmp{display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;border-bottom:2px solid #3a3731;padding:18px 0;font-size:29px}
+.cmp .x{color:#8a857c}.cmp .a{text-align:center;color:var(--or);font-weight:700}.cmp .y{font-weight:700}
+
+.jr{display:grid;grid-template-columns:repeat(9,1fr);gap:14px;margin-top:50px}
+.jr .j{border:3px solid #F2EEE7;padding:20px 16px;min-height:200px;position:relative}
+.jr .j .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:18px;color:#8a857c}
+.jr .j h3{font-size:25px;line-height:1.15;margin-top:12px}
+.jr .j p{font-size:19px;color:#bdb7ad;margin-top:8px;line-height:1.3}
+.jr .j.lk{border-color:var(--or)}
+.jr .j.lk:after{content:"LEAK";position:absolute;left:-3px;right:-3px;bottom:-44px;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;letter-spacing:.14em;background:var(--or);color:var(--ink);padding:6px 0}
+.fig{border-top:3px solid #F2EEE7;padding-top:18px}
+.fig .big{font-size:76px;color:var(--or)}
+.fig p{font-size:23px;color:#d8d2c8;margin-top:10px;line-height:1.3}
+.kb{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.kb .col{background:#e6e0d6;border:3px solid var(--ink);padding:14px;min-height:270px}
+.kb .col .h{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:12px}
+.kb .cd{background:var(--card);border:2.5px solid var(--ink);padding:10px 12px;margin-bottom:10px}
+.kb .cd b{font-size:21px;display:block}
+.kb .cd span{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--gray);letter-spacing:.06em;text-transform:uppercase}
+.kb .cd.al{background:var(--or)}
+.kb .cd.al span{color:var(--ink)}
+.au{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
+.au div{border:3px solid var(--ink);padding:16px 18px;font-size:22px;line-height:1.3;background:var(--card)}
+.au div b{display:block;font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--or);margin-bottom:6px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M9 13h7M9 17h7"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-11"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l6.5 2.5L12 20z"/><path d="M9.5 13 21 3"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="shutter" viewBox="0 0 100 100"><g fill="none" stroke="#0B0B0A" stroke-width="3.6"><circle cx="50" cy="50" r="44"/><path d="M50 32l15.6 9v18L50 68 34.4 59V41z"/><path d="M50 6c7 12 10 19 12 26"/><path d="M88 28 68 40"/><path d="M88 72 68 60"/><path d="M50 94c-7-12-10-19-12-26"/><path d="M12 72l20-12"/><path d="M12 28l20 12"/></g><circle cx="50" cy="50" r="3.6" fill="#0B0B0A"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3 18l3 3 6.2-6.2a4 4 0 0 0 5.3-5.3L15 12l-3-3z"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.4 4.2 1.1 6.1L12 16.8 6.5 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
+</defs></svg>
+
+<section class="s dark" style="padding:0">
+  <div class="hd"><b>Aperture</b><span>AI automation and software studio</span><span>aperturecm.in</span></div>
+  <div style="position:absolute;left:104px;top:190px;width:1200px">
+    <div class="ey">Prepared for Indore Solar</div>
+    <h1 style="font-size:104px;line-height:.98;color:#F2EEE7">FROM ENQUIRY<br>TO SUBSIDY.<br><span class="or">NOTHING STUCK.</span></h1>
+    <p style="font-size:34px;line-height:1.4;color:#d8d2c8;margin-top:36px;width:900px">A WhatsApp assistant for every enquiry and one board for every rooftop file, from survey to net meter to subsidy.</p>
+  </div>
+  <div style="position:absolute;right:-200px;top:90px;width:800px;height:800px;background:var(--or);transform:rotate(7deg);display:flex;align-items:center;justify-content:center"><svg style="width:640px;height:640px;transform:rotate(-7deg)"><use href="#shutter"/></svg></div>
+  <div class="ft"><span>Indore Solar Energy Solution</span><span>December 2026</span></div>
+</section>
+<section class="s dark">
+  <div class="hd"><b>Aperture</b><span>The process today</span><span>aperturecm.in</span></div>
+  <div class="ey">The process today</div>
+  <h2 style="font-size:84px">Nine steps. <span class="or">Four parties.</span><br>One rooftop.</h2>
+  <div class="jr"><div class="j lk"><div class="n">01</div><h3>Enquiry</h3><p>Ad, Instagram, call, WhatsApp</p></div><div class="j"><div class="n">02</div><h3>Qualify</h3><p>Bill, own roof, load</p></div><div class="j lk"><div class="n">03</div><h3>Site survey</h3><p>Roof, shading, meter</p></div><div class="j"><div class="n">04</div><h3>Quote</h3><p>Size, price, subsidy, loan</p></div><div class="j lk"><div class="n">05</div><h3>Documents</h3><p>Bill, Aadhaar, bank</p></div><div class="j lk"><div class="n">06</div><h3>Portal and DISCOM</h3><p>Application and approval</p></div><div class="j"><div class="n">07</div><h3>Install</h3><p>Material and crew</p></div><div class="j lk"><div class="n">08</div><h3>Net meter</h3><p>Inspection, commissioning</p></div><div class="j lk"><div class="n">09</div><h3>Subsidy and after</h3><p>DBT, service, referrals</p></div></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:50px;margin-top:84px">
+    <div class="fig"><div class="big">~25,000</div><p>rooftop installations in Indore, the top city in MP</p></div>
+    <div class="fig"><div class="big">&#8377;291 Cr</div><p>subsidy paid to 37,340 consumers in West MP</p></div>
+    <div class="fig"><div class="big">22.7%</div><p>of PM Surya Ghar applications became installations, nationally</p></div>
+  </div>
+  <div class="ft"><span>Aperture &nbsp;/&nbsp; Sources: Free Press Journal, Feb 2026 / IEEFA and JMK Research via Mongabay, Dec 2025</span><span>02</span></div>
+</section>
+<section class="s">
+  <div class="hd"><b>Aperture</b><span>The problem</span><span>aperturecm.in</span></div>
+  <div class="ey">The problem</div>
+  <h2 style="font-size:92px">The demand is there.<br><span class="hl">The process leaks.</span></h2>
+  <div class="cols" style="grid-template-columns:repeat(5,1fr);gap:28px;margin-top:64px">
+    <div class="box pc"><div class="pn">01</div><h3>Enquiries go cold</h3><p>Ad leads come in at night. A competitor calls first.</p></div><div class="box pc"><div class="pn">02</div><h3>Surveys for the wrong people</h3><p>Renters, tiny bills, &ldquo;just checking price&rdquo;. A day of fuel and time.</p></div><div class="box pc"><div class="pn">03</div><h3>Files stuck on one paper</h3><p>One missing bill or passbook holds the whole portal application.</p></div><div class="box pc"><div class="pn">04</div><h3>&ldquo;Subsidy kab aayega?&rdquo;</h3><p>Approvals take weeks. Customers call you, not the DISCOM.</p></div><div class="box pc"><div class="pn">05</div><h3>After install, silence</h3><p>No service follow-up, no review, no referral ask.</p></div>
+  </div>
+  <div class="ft"><span>Aperture</span><span>03</span></div>
+</section>
+<section class="s dark">
+  <div class="hd"><b>Aperture</b><span>The blockers</span><span>aperturecm.in</span></div>
+  <div class="ey">Why it stays broken</div>
+  <h2 style="font-size:84px">More staff <span class="or">does not fix it.</span></h2>
+  <div style="margin-top:44px;border-top:3px solid #F2EEE7">
+    <div class="blk" style="padding:14px 0"><span></span><span class="mono" style="font-size:18px;color:#8a857c">The blocker</span><span class="mono" style="font-size:18px;color:#8a857c">What it costs</span></div>
+    <div class="blk"><span class="n">01</span><h3>The owners do everything</h3><p>Selling, surveys and paperwork all run through the directors.</p></div><div class="blk"><span class="n">02</span><h3>Every file waits on someone else</h3><p>The portal, the DISCOM, the bank, the meter supply.</p></div><div class="blk"><span class="n">03</span><h3>Work lives in WhatsApp groups</h3><p>Which file is at which stage? Scroll and ask.</p></div><div class="blk"><span class="n">04</span><h3>Same questions, every lead</h3><p>Price per kW, subsidy, savings, loan. Typed out again.</p></div><div class="blk"><span class="n">05</span><h3>Crews are on roofs, not laptops</h3><p>Nobody updates a sheet after a day on site.</p></div>
+  </div>
+  <div class="ft"><span>Aperture</span><span>04</span></div>
+</section>
+<section class="s">
+  <div class="hd"><b>Aperture</b><span>The solution</span><span>aperturecm.in</span></div>
+  <div class="ey">The solution</div>
+  <h2 style="font-size:92px">One WhatsApp number.<br><span class="hl">One job board.</span></h2>
+  <div class="cols" style="grid-template-columns:repeat(5,1fr);gap:28px;margin-top:56px">
+    <div class="box fx"><div class="t"><div class="mono">Problem 01</div><div>Enquiries go cold</div></div><div class="b"><div class="ico f"><svg><use href="#i-chat"/></svg></div><h3>Reply and qualify</h3><p>Every lead answered in a minute, day or night.</p></div></div><div class="box fx"><div class="t"><div class="mono">Problem 02</div><div>Wrong surveys</div></div><div class="b"><div class="ico f"><svg><use href="#i-cal"/></svg></div><h3>Surveys that count</h3><p>Roof photos and bill first. Only serious buyers get a visit.</p></div></div><div class="box fx"><div class="t"><div class="mono">Problem 03</div><div>Stuck files</div></div><div class="b"><div class="ico f"><svg><use href="#i-doc"/></svg></div><h3>Documents in chat</h3><p>A checklist per customer, chased for you.</p></div></div><div class="box fx"><div class="t"><div class="mono">Problem 04</div><div>Subsidy calls</div></div><div class="b"><div class="ico f"><svg><use href="#i-grid"/></svg></div><h3>One job board</h3><p>Every file by stage. Delays flagged. Customers updated.</p></div></div><div class="box fx"><div class="t"><div class="mono">Problem 05</div><div>Silence after install</div></div><div class="b"><div class="ico f"><svg><use href="#i-star"/></svg></div><h3>After-sales on autopilot</h3><p>Service, reviews and referrals.</p></div></div>
+  </div>
+  <div class="mono" style="margin-top:40px;font-size:22px;color:var(--gray)">Outside: WhatsApp for customers / Inside: one board for your team and crews</div>
+  <div class="ft"><span>Aperture</span><span>05</span></div>
+</section>
+<section class="s dark">
+  <div class="hd"><b>Aperture</b><span>Reply and qualify</span><span>aperturecm.in</span></div>
+  <div class="split" style="justify-content:space-between"><div style="width:860px"><div class="ey">Fix 01 / Reply and qualify</div>
+  <h2 style="font-size:88px">Reply in<br>a minute.<br><span class="or">Even at 10 pm.</span></h2>
+  <p class="sub" style="margin-bottom:44px">In Hindi or English, on your own WhatsApp number.</p>
+  <div class="li"><div class="ico"><svg><use href="#i-chat"/></svg></div><div><h3>Asks what you would ask</h3><p>Monthly bill, own roof, roof size</p></div></div>
+  <div class="li"><div class="ico"><svg><use href="#i-sun"/></svg></div><div><h3>Gives a first estimate</h3><p>System size and PM Surya Ghar subsidy</p></div></div>
+  <div class="li"><div class="ico"><svg><use href="#i-send"/></svg></div><div><h3>Hot leads to you instantly</h3><p>With the bill photo attached</p></div></div>
+  </div>
+  <div class="box" style="width:780px;height:800px;padding:0;position:relative">
+    <div class="mono" style="display:flex;justify-content:space-between;padding:24px 30px 0"><span style="font-size:19px;color:#8a857c">WhatsApp / sample</span><span style="font-size:19px;color:var(--or)">&#9679; 10:14 pm</span></div>
+    <div style="padding:18px 30px">
+      <div class="mono" style="font-size:17px;color:#8a857c;border:2px dashed #55514B;padding:10px 16px;margin-bottom:16px">Ramesh filled the &ldquo;Free site survey&rdquo; form on Instagram</div>
+      <div class="ba" style="width:640px"><div class="bl or">Indore Solar</div><div class="bt">Namaste Ramesh ji. Aapka mahine ka bijli bill kitna aata hai?</div></div>
+      <div class="bb" style="width:300px;margin:14px 0 0 auto"><div class="bl" style="color:#6b665e">Customer</div><div class="bt">Lagbhag 3,500</div></div>
+      <div class="ba" style="width:560px;margin-top:14px"><div class="bl or">Indore Solar</div><div class="bt">Chhat aapki apni hai? Kitni badi?</div></div>
+      <div class="bb" style="width:420px;margin:14px 0 0 auto"><div class="bl" style="color:#6b665e">Customer</div><div class="bt">Haan, 1,200 sq ft.</div></div>
+    </div>
+    <div class="ban" style="bottom:70px"><div class="ico"><svg><use href="#i-sun"/></svg></div>3 kW fits / subsidy &#8377;78,000 / Hot</div>
+    <div class="cap mono">Replied in 41 sec / sample conversation</div>
+  </div></div>
+  <div class="ft"><span>Aperture &nbsp;/&nbsp; Names are sample data. Subsidy as per PM Surya Ghar for 3 kW</span><span>06</span></div>
+</section>
+<section class="s">
+  <div class="hd"><b>Aperture</b><span>Site surveys</span><span>aperturecm.in</span></div>
+  <div class="split" style="justify-content:space-between"><div style="width:840px"><div class="ey">Fix 02 / Site surveys</div>
+  <h2 style="font-size:92px">Only survey<br><span class="hl">serious roofs.</span></h2>
+  <p class="sub" style="margin-bottom:44px">Pre-checked online, booked on your crew&rsquo;s calendar.</p>
+  <div class="li"><div class="ico"><svg><use href="#i-cam"/></svg></div><div><h3>Roof photos first</h3><p>Most of the survey, before anyone drives</p></div></div>
+  <div class="li"><div class="ico"><svg><use href="#i-mic"/></svg></div><div><h3>Survey by voice note</h3><p>The surveyor speaks, the record is written</p></div></div>
+  <div class="li"><div class="ico"><svg><use href="#i-doc"/></svg></div><div><h3>Quote the same day</h3><p>Before the buyer asks someone else</p></div></div>
+  </div>
+  <div class="box" style="width:820px;padding:0">
+    <div class="win"><span class="dot"></span><span class="dot o"></span><span class="dot r"></span><span style="margin-left:14px">Survey flow / sample</span></div>
+    <div style="padding:6px 34px 30px"><div style="display:flex;gap:26px;padding:22px 0;border-bottom:2px solid #cfc9be;align-items:flex-start"><div class="mono" style="width:170px;font-size:19px;font-weight:700;color:var(--or);padding-top:6px">Before</div><div style="font-size:27px;line-height:1.3;flex:1">Customer sends roof photos and the latest bill on WhatsApp. Renters and tiny bills are filtered out.</div></div><div style="display:flex;gap:26px;padding:22px 0;border-bottom:2px solid #cfc9be;align-items:flex-start"><div class="mono" style="width:170px;font-size:19px;font-weight:700;color:var(--or);padding-top:6px">Day before</div><div style="font-size:27px;line-height:1.3;flex:1">Reminder with the surveyor&rsquo;s name and number.</div></div><div style="display:flex;gap:26px;padding:22px 0;border-bottom:2px solid #cfc9be;align-items:flex-start"><div class="mono" style="width:170px;font-size:19px;font-weight:700;color:var(--or);padding-top:6px">On the roof</div><div style="font-size:27px;line-height:1.3;flex:1">Surveyor answers six questions and records a voice note: shading, roof type, meter spot.</div></div><div style="display:flex;gap:26px;padding:22px 0;border-bottom:2px solid #cfc9be;align-items:flex-start"><div class="mono" style="width:170px;font-size:19px;font-weight:700;color:var(--or);padding-top:6px">Same day</div><div style="font-size:27px;line-height:1.3;flex:1">Quote drafted from the survey. You check it, the customer gets it on WhatsApp.</div></div>
+    <div style="display:flex;gap:12px;margin-top:22px"><span class="st o">Hot: survey this week</span><span class="st">Warm: follow up</span><span class="st k">Low: no visit</span></div></div>
+  </div></div>
+  <div class="ft"><span>Aperture</span><span>07</span></div>
+</section>
+<section class="s dark">
+  <div class="hd"><b>Aperture</b><span>Documents and portal</span><span>aperturecm.in</span></div>
+  <div class="split" style="justify-content:space-between"><div style="width:860px"><div class="ey">Fix 03 / Documents and portal</div>
+  <h2 style="font-size:88px">Files ready<br>for the<br><span class="or">portal.</span></h2>
+  <p class="sub" style="margin-bottom:44px">Customers send photos on WhatsApp. The checklist ticks itself.</p>
+  <div class="li"><div class="ico"><svg><use href="#i-doc"/></svg></div><div><h3>A checklist per customer</h3><p>What PM Surya Ghar and the bank need</p></div></div>
+  <div class="li"><div class="ico"><svg><use href="#i-clock"/></svg></div><div><h3>Missing papers chased</h3><p>Gentle reminders every few days</p></div></div>
+  <div class="li"><div class="ico"><svg><use href="#i-folder"/></svg></div><div><h3>One folder per rooftop</h3><p>Ready to file, nothing asked twice</p></div></div>
+  </div>
+  <div class="box" style="width:780px;padding:0">
+    <div class="mono" style="display:flex;justify-content:space-between;padding:24px 30px 0"><span style="font-size:19px;color:#8a857c">Customer folder / Ramesh, Vijay Nagar / sample</span><span style="font-size:19px;color:var(--or)">4 of 6</span></div>
+    <div style="padding:10px 30px 0"><div class="row"><span>Electricity bill (consumer no.)</span><span class="st o">Received</span></div><div class="row"><span>Aadhaar card</span><span class="st o">Received</span></div><div class="row"><span>Bank passbook or cheque</span><span class="st o">Received</span></div><div class="row"><span>Roof photos</span><span class="st o">Received</span></div><div class="row"><span>Signed quote</span><span class="st ">Pending</span></div><div class="row"><span>Loan papers (if loan)</span><span class="st ">Pending</span></div></div>
+    <div style="margin:26px 30px 0;border:3px dashed #F2EEE7;padding:16px 22px;font-size:24px;line-height:1.35">Reminder sent Monday 11:00 am for the signed quote.</div>
+    <div style="margin:22px 30px 30px;background:var(--or);color:var(--ink);padding:18px 24px;font-weight:700;font-size:28px;display:flex;justify-content:space-between"><span>File ready for portal application</span><span>&rarr;</span></div>
+  </div></div>
+  <div class="ft"><span>Aperture &nbsp;/&nbsp; Names are sample data</span><span>08</span></div>
+</section>
+<section class="s">
+  <div class="hd"><b>Aperture</b><span>Internal workflow</span><span>aperturecm.in</span></div>
+  <div class="ey">Fix 04 / Internal workflow</div>
+  <h2 style="font-size:80px">Every rooftop. <span class="hl">Every stage.</span></h2>
+  <p class="sub" style="margin-top:14px;max-width:1600px">One board for the office. Crews update it from WhatsApp. The next step starts on its own.</p>
+  <div class="kb" style="margin-top:34px"><div class="col"><div class="h"><span>Survey</span><span>2</span></div><div class="cd"><b>Sunil, Rau</b><span>2 days</span></div><div class="cd"><b>Anita, Palasia</b><span>1 day</span></div></div><div class="col"><div class="h"><span>Quote</span><span>2</span></div><div class="cd"><b>Ramesh, Vijay Nagar</b><span>Today</span></div><div class="cd"><b>Vikas, Bhawarkuan</b><span>3 days</span></div></div><div class="col"><div class="h"><span>Portal and DISCOM</span><span>2</span></div><div class="cd al"><b>Meena, Nipania</b><span>24 days / follow up</span></div><div class="cd"><b>Arjun, Sudama Nagar</b><span>6 days</span></div></div><div class="col"><div class="h"><span>Install</span><span>1</span></div><div class="cd"><b>Kavita, Rajendra Nagar</b><span>Thu, crew 2</span></div></div><div class="col"><div class="h"><span>Net meter</span><span>2</span></div><div class="cd"><b>Deepak, Mhow</b><span>9 days</span></div><div class="cd"><b>Pooja, MR 10</b><span>12 days</span></div></div><div class="col"><div class="h"><span>Subsidy</span><span>2</span></div><div class="cd"><b>Harish, Annapurna</b><span>Applied</span></div><div class="cd"><b>Rekha, Bicholi</b><span>Credited</span></div></div></div>
+  <div class="au"><div><b>When: Quote accepted</b>Document checklist sent</div><div><b>When: Approval received</b>Crew and material booked</div><div><b>When: Installed</b>Net meter request and customer update</div><div><b>When: Stuck too long</b>Owner gets a follow-up alert</div></div>
+  <div class="ft"><span>Aperture &nbsp;/&nbsp; Names and days are sample data</span><span>09</span></div>
+</section>
+<section class="s dark">
+  <div class="hd"><b>Aperture</b><span>Updates and after-sales</span><span>aperturecm.in</span></div>
+  <div class="split" style="justify-content:space-between"><div style="width:840px"><div class="ey">Fix 05 / Updates and after-sales</div>
+  <h2 style="font-size:88px">Customers<br>know before<br><span class="or">they ask.</span></h2>
+  <p class="sub" style="margin-bottom:44px">Each stage change on the board sends the update.</p>
+  <div class="li"><div class="ico"><svg><use href="#i-send"/></svg></div><div><h3>Status without calls</h3><p>Approval, install, net meter, subsidy</p></div></div>
+  <div class="li"><div class="ico"><svg><use href="#i-tool"/></svg></div><div><h3>Service requests logged</h3><p>Assigned to a crew, closed with a photo</p></div></div>
+  <div class="li"><div class="ico"><svg><use href="#i-star"/></svg></div><div><h3>Reviews and referrals</h3><p>Asked at the right moment</p></div></div>
+  </div>
+  <div class="box" style="width:820px;padding:0">
+    <div class="mono" style="display:flex;justify-content:space-between;padding:24px 30px 0"><span style="font-size:19px;color:#8a857c">WhatsApp / customer updates / sample</span><span style="font-size:19px;color:var(--or)">&#9679; Automatic</span></div>
+    <div style="padding:16px 30px 30px"><div class="ba" style="margin-top:14px;"><div class="bl or">DISCOM approved</div><div class="bt" style="font-size:24px">Your application is approved. Installation date coming soon.</div></div><div class="ba" style="margin-top:14px;"><div class="bl or">Install day</div><div class="bt" style="font-size:24px">Crew 2 arrives Thursday, 10 am. Mohan: 98xxx xxxxx.</div></div><div class="ba" style="margin-top:14px;"><div class="bl or">Net meter</div><div class="bt" style="font-size:24px">Net meter installed. Your plant is live.</div></div><div class="ba" style="margin-top:14px;border-color:#55514B;background:#1d1b17"><div class="bl or">Month 3</div><div class="bt" style="font-size:24px">Panel cleaning due. Book a slot?</div></div><div class="ba" style="margin-top:14px;border-color:#55514B;background:#1d1b17"><div class="bl or">Happy?</div><div class="bt" style="font-size:24px">Know a neighbour? Share this link.</div></div></div>
+  </div></div>
+  <div class="ft"><span>Aperture</span><span>10</span></div>
+</section>
+<section class="s">
+  <div class="hd"><b>Aperture</b><span>Add-on / Meta automation</span><span>aperturecm.in</span></div>
+  <div class="split" style="justify-content:space-between"><div style="width:840px"><div class="ey">Add-on / Meta automation</div>
+  <h2 style="font-size:88px">Instagram<br>on the<br><span class="hl">night shift.</span></h2>
+  <p class="sub" style="margin-bottom:44px">The same Meta automation we run for creators, set up for your ads and posts.</p>
+  <div class="li"><div class="ico"><svg><use href="#i-insta"/></svg></div><div><h3>Comment to DM</h3><p>&ldquo;SUBSIDY&rdquo; in comments gets an instant DM</p></div></div>
+  <div class="li"><div class="ico"><svg><use href="#i-chat"/></svg></div><div><h3>DMs answered</h3><p>Price, subsidy and savings questions</p></div></div>
+  <div class="li"><div class="ico"><svg><use href="#i-bolt"/></svg></div><div><h3>Lead forms to WhatsApp</h3><p>Facebook and Instagram ads, in a minute</p></div></div>
+  </div>
+  <div class="box" style="width:820px;padding:0">
+    <div class="win"><span class="dot"></span><span class="dot o"></span><span class="dot r"></span><span style="margin-left:14px">Instagram / @indoresolar / sample</span></div>
+    <div style="padding:24px 30px 0;display:flex;gap:20px">
+      <div style="width:240px;height:240px;background:var(--or);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center"><svg style="width:90px;height:90px;stroke:var(--ink);fill:none;stroke-width:1.6"><use href="#i-sun"/></svg></div>
+      <div style="flex:1;font-size:24px;line-height:1.35"><b>Reel: &#8377;3,500 bill to almost zero</b><div style="margin-top:14px;color:var(--gray)">Comment <b style="color:var(--ink)">SUBSIDY</b> for your estimate</div><div style="margin-top:18px;border-top:2px solid #cfc9be;padding-top:12px;font-size:22px"><b>priya.indore</b> SUBSIDY<br><b>amit_k</b> subsidy<br><b>neha.v</b> SUBSIDY pls</div></div>
+    </div>
+    <div style="padding:20px 30px 30px">
+      <div class="bb" style="border:3px solid var(--ink);background:var(--card)"><div class="bl" style="color:var(--or);font-weight:700">DM sent in 5 sec</div><div class="bt" style="font-size:24px">Hi Priya! Share your monthly bill and we will send your system size and subsidy. Or chat on WhatsApp &rarr;</div></div>
+      <div style="display:flex;gap:12px;margin-top:18px"><span class="st o">3 DMs sent</span><span class="st">3 leads on WhatsApp</span></div>
+    </div>
+  </div></div>
+  <div class="ft"><span>Aperture &nbsp;/&nbsp; Account handles and posts are sample data</span><span>11</span></div>
+</section>
+<section class="s dark" style="padding:0">
+  <div class="hd"><b>Aperture</b><span>Next step</span><span>aperturecm.in</span></div>
+  <div style="position:absolute;left:104px;top:170px;width:1200px">
+    <div class="ey">Next step</div>
+    <h1 style="font-size:92px;line-height:1;color:#F2EEE7">START WITH<br><span class="or">NEXT MONTH&rsquo;S LEADS.</span></h1>
+    <div style="display:flex;gap:18px;margin-top:44px"><div class="box step" style="padding:22px 24px;width:270px"><div class="n">Step 1</div><h3 style="font-size:34px;margin:8px 0 8px">Map</h3><p style="font-size:21px;color:#bdb7ad">One call on how files move today</p></div><div class="box step" style="padding:22px 24px;width:270px"><div class="n">Step 2</div><h3 style="font-size:34px;margin:8px 0 8px">Connect</h3><p style="font-size:21px;color:#bdb7ad">WhatsApp number, Meta ads, Instagram</p></div><div class="box step" style="padding:22px 24px;width:270px"><div class="n">Step 3</div><h3 style="font-size:34px;margin:8px 0 8px">Pilot</h3><p style="font-size:21px;color:#bdb7ad">30 days on new enquiries</p></div><div class="box step" style="padding:22px 24px;width:270px;background:var(--or);color:var(--ink);border-color:var(--ink)"><div class="n" style=color:var(--ink)>Step 4</div><h3 style="font-size:34px;margin:8px 0 8px">Go live</h3><p style="font-size:21px;color:var(--ink)">Job board, updates, after-sales</p></div></div>
+    <a href="https://calendly.com/aperture_inc/30min" style="text-decoration:none;display:inline-block;background:var(--or);color:var(--ink);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:24px;letter-spacing:.12em;padding:20px 32px;margin-top:44px">BOOK A CALL &rarr; CALENDLY.COM/APERTURE_INC/30MIN</a>
+  </div>
+  <div style="position:absolute;right:120px;top:150px;width:400px;height:400px;background:var(--or);transform:rotate(-6deg);display:flex;align-items:center;justify-content:center"><svg style="width:320px;height:320px;transform:rotate(6deg)"><use href="#shutter"/></svg></div>
+  <div style="position:absolute;right:104px;top:720px;text-align:right;font-size:28px;line-height:1.6;color:#d8d2c8"><b style="color:#fff">Atharva Singh</b> +91 99900 52074<br><b style="color:#fff">Sanidhya Shishodia</b> +91 93683 22072<br>info@aperturecm.in</div>
+  <div class="ft"><span>Aperture / Gurugram, India</span><span>12</span></div>
+</section>
+</body></html>

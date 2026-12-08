@@ -550,3 +550,8 @@ Built decks/services/ (Aperture_Services_Deck_v1.pdf, 14 pages, no pricing) cove
 - Real estate: `decks/real-estate/Aperture_Real_Estate_Deck.pdf` (source `decks/real-estate/source/deck_v2.html`), based on aperture-realestate-demo.vercel.app. Fixes: reply in a minute, rank every buyer, visit reminders, loan documents and construction updates, Monday report. Inventory slide from v1 dropped (not in the demo). v1 kept.
 - All figures are sample data, no pricing, no client names. Committed locally, not pushed (deck rule for the public repo).
 - Next: Sanidhya to review; decide whether to push.
+
+### 2026-12-08 - Indore Solar deck
+- Client taken to be Indore Solar Energy Solution Pvt Ltd (indoresolarenergy.com, Bicholi Hapsi Road, DISCOM and MNRE registered for PM Surya Ghar, est. 2021). Confirm with Sanidhya that this is the right company.
+- 12-slide PDF `decks/indore-solar/Aperture_Indore_Solar_Deck.pdf` (source `decks/indore-solar/source/deck.html`). Flow: cover, 9-step rooftop journey with leak points and 3 sourced figures (Indore ~25,000 installs and Rs 291 Cr to 37,340 consumers in West MP from Free Press Journal Feb 2026; 22.7% of applications became installations from IEEFA/JMK via Mongabay Dec 2025), 5 problems, 5 blockers, solution map, reply and qualify, surveys, documents and portal, internal job board with automations, customer updates and after-sales, Meta automation add-on (the creator system), next step (30-day pilot on new enquiries).
+- No pricing, sample names. Committed locally, not pushed.
