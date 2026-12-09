@@ -574,3 +574,9 @@ Built decks/services/ (Aperture_Services_Deck_v1.pdf, 14 pages, no pricing) cove
 - Decision: all sends happen on 2026-12-09 (US) and the AU morning of 2026-12-10, in each recipient's local business hours (US 9:30-15:30 local, AU 9:05-11:25 local), random minutes, one unique minute each. Queue: data/prospects/send_queue.json, built by ops/prospecting/seo_aeo_build_queue.py.
 - Sender: scheduled task aperture-seo-outreach-sender (every 10 min) sends due drafts via Gmail send_message(draftId) and marks the queue. Runs only while the app is open and the Mac is awake (needed until about 08:30 IST on 10 Dec for the AU sends).
 - Next: watch replies, check bounces in Gmail, follow-up sequence after 4 days, tier C (46) only if bounce rate is low.
+
+## SEO/AEO batch 2, US (2026-12-10)
+- 74 new US remodeler leads (Apify new metros + batch 1 leftovers + guessed role mailboxes SMTP-verified). Short of the 100 target: Apify free cap nearly used, OSM Overpass banned. File: data/prospects/seo_aeo_batch2_us_2026-12-10.csv (gitignored).
+- New email copy: no call ask, offers a free website audit, reply "yes". Sent by 3 Haiku agents all at once (no 5-minute gaps, user chose speed). Results in data/prospects/batch2_results_{1,2,3}.json.
+- Scripts: seo_aeo_discover_batch2.py (correct actor input is searchStrings + maxResultsPerQuery), seo_aeo_guess_emails.py.
+- Next: watch for "yes" replies and send audits; need 26 more leads after Apify resets 2027-01-05 or via another source.
