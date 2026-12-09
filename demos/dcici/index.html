@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aperture · WhatsApp admissions and fee automation for design institutes</title>
-<meta name="description" content="Interactive demo: how a design institute can follow up enquiries, collect fee instalments, send class reminders and share results over WhatsApp.">
+<meta name="description" content="Interactive demo: follow one student from enquiry to results. See how a design institute can follow up enquiries, collect fee instalments, send class reminders and share results over WhatsApp.">
 <style>
 :root{--cream:#f6f1e7;--ink:#111;--orange:#ff5a1f;--mute:#6b665c;--card:#fffdf8;--wa:#d9fdd3;--bg:#efeae2;--line:#e4dccb}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -16,14 +16,18 @@ a{color:inherit}
 .btn{display:inline-block;padding:10px 18px;border:2px solid var(--ink);background:var(--orange);color:#fff;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
 .btn.alt{background:#fff;color:var(--ink)}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.hero{max-width:900px;margin:0 auto;padding:56px 24px 28px;text-align:center}
+.hero{max-width:900px;margin:0 auto;padding:52px 24px 24px;text-align:center}
 .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--ink);padding:4px 10px;background:#fff;margin-bottom:18px}
 .hero h1{font-size:clamp(32px,5.5vw,56px);line-height:1.05;letter-spacing:-.02em}
 .hero h1 em{font-style:normal;color:var(--orange)}
-.hero p{max-width:640px;margin:18px auto 24px;color:var(--mute);font-size:17px}
+.hero p{max-width:660px;margin:18px auto 24px;color:var(--mute);font-size:17px}
 .hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .hero small{display:block;margin-top:14px;color:var(--mute);font-size:13px}
 .demo{max-width:1180px;margin:20px auto 0;padding:0 24px}
+.pers{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end;border:2px solid var(--ink);background:var(--card);padding:14px;margin-bottom:14px}
+.pers label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:4px}
+.pers input,.pers select,.roi input{width:100%;padding:8px 10px;border:2px solid var(--ink);font-size:14px;background:#fff;font-family:inherit}
+.pers .hint{grid-column:1/-1;font-size:12px;color:var(--mute)}
 .bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
 .seg{display:inline-flex;border:2px solid var(--ink);background:#fff}
 .seg button{padding:7px 14px;border:0;background:#fff;font-weight:700;cursor:pointer;font-size:13px}
@@ -33,13 +37,21 @@ a{color:inherit}
 .toggle i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;background:var(--ink);transition:.2s}
 .toggle.on i{background:var(--orange)}
 .toggle.on i::after{left:20px;background:#fff}
-.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.journey{font-size:13px;color:var(--mute);margin:-4px 0 12px}
+.journey b{color:var(--ink)}
+.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
 .parts button{text-align:left;padding:12px 14px;border:2px solid var(--ink);background:var(--card);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 .parts button small{display:block;font-size:11px;font-weight:800;color:var(--orange);letter-spacing:.06em;text-transform:uppercase}
 .parts button b{font-size:14px}
+.parts button span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
 .parts button.on{background:var(--ink);color:#fff}
+.parts button.on span{color:#bbb}
 .mob{display:none;margin-bottom:12px}
 .stage{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
+.persona{display:flex;gap:10px;align-items:center;border:2px solid var(--ink);background:#fff;padding:9px 12px;margin:0 auto 14px;max-width:360px}
+.persona .pav{flex:0 0 36px;height:36px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+.persona small{display:block;font-size:12px;color:var(--mute);line-height:1.3}
+.persona b{font-size:14px}
 .phone{width:360px;max-width:100%;margin:auto;border:10px solid #111;border-radius:38px;background:var(--bg);overflow:hidden;box-shadow:8px 8px 0 var(--orange)}
 .sbar{background:#075e54;color:#fff;font-size:11px;display:flex;justify-content:space-between;padding:6px 18px 0}
 .ph-head{background:#075e54;color:#fff;padding:8px 14px 12px;display:flex;gap:10px;align-items:center}
@@ -54,7 +66,7 @@ a{color:inherit}
 .day{align-self:center;background:#e1ecf4;font-size:11px;padding:3px 10px;border-radius:6px;color:#4b5b66;text-align:center;max-width:92%}
 .typing{align-self:flex-start;background:#fff;padding:8px 14px;border-radius:8px;font-size:18px;letter-spacing:3px;color:#999;line-height:1}
 .reply{background:#f0f0f0;border-top:1px solid #ddd;padding:10px;min-height:58px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
-.reply button{flex:1 1 140px;padding:9px 10px;border:1px solid #b9d8f3;background:#fff;color:#0a6dc2;font-weight:700;font-size:13px;border-radius:18px;cursor:pointer}
+.reply button{flex:1 1 140px;padding:9px 10px;border:1px solid #b9d8f3;background:#fff;color:#0a6dc2;font-weight:700;font-size:13px;border-radius:18px;cursor:pointer;font-family:inherit}
 .reply button.pulse{animation:pulse 1s infinite}
 .reply span{font-size:12px;color:#888}
 @keyframes pop{from{transform:translateY(6px);opacity:0}to{opacity:1;transform:none}}
@@ -64,27 +76,43 @@ a{color:inherit}
 .team .sub{font-size:13px;color:var(--mute);margin:2px 0 14px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
 .tile{border:2px solid var(--ink);background:#fff;padding:10px}
-.tile b{font-size:24px;display:block;line-height:1.1}
+.tile b{font-size:22px;display:block;line-height:1.1}
 .tile span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
 table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px}
 th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:6px 8px;border-bottom:2px solid var(--ink)}
 td{padding:8px;border-bottom:1px solid var(--line)}
+tr.me td{background:#fff6e8}
+tr.me td:first-child{border-left:4px solid var(--orange)}
 .chip{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:800;background:#eee;color:#444}
 .chip.g{background:#d6f5de;color:#146c2e}.chip.o{background:#ffe3d6;color:#b53a0a}.chip.b{background:#dcebff;color:#0b53b5}.chip.r{background:#ffd9d9;color:#a11818}.chip.y{background:#fff1c2;color:#7a5a00}
 tr.flash td{animation:flash 1.2s}
-@keyframes flash{from{background:#fff1c2}to{background:transparent}}
-.feed h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:8px}
-.feed ul{list-style:none;max-height:170px;overflow-y:auto}
-.feed li{font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px;animation:pop .3s}
-.feed li time{flex:0 0 auto;color:var(--mute);font-size:11px;padding-top:2px}
-.feed li.empty{color:var(--mute)}
-.what{max-width:1180px;margin:70px auto 0;padding:0 24px}
-.what h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.01em;margin-bottom:8px}
-.what>p{color:var(--mute);margin-bottom:22px;max-width:640px}
+@keyframes flash{from{background:#ffe08a}to{background:transparent}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:8px}
+.box ul{list-style:none;max-height:170px;overflow-y:auto}
+.box li{font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px;animation:pop .3s}
+.box li time{flex:0 0 auto;color:var(--mute);font-size:11px;padding-top:2px}
+.box li.empty{color:var(--mute)}
+.box.tasks li::before{content:"☐";color:var(--orange);font-weight:900}
+.sec{max-width:1180px;margin:70px auto 0;padding:0 24px}
+.sec h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.01em;margin-bottom:8px}
+.sec>p{color:var(--mute);margin-bottom:22px;max-width:680px}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{border:2px solid var(--ink);background:var(--card);padding:18px;box-shadow:4px 4px 0 var(--ink)}
 .card b{display:block;margin-bottom:6px;font-size:16px}
 .card span{font-size:13px;color:var(--mute)}
+.card.s3{grid-column:auto}
+.roi{display:grid;grid-template-columns:1fr 1fr;gap:24px;border:2px solid var(--ink);background:var(--card);padding:24px;box-shadow:6px 6px 0 var(--ink)}
+.roi .f{margin-bottom:12px}
+.roi label{display:block;font-size:12px;font-weight:800;color:var(--mute);margin-bottom:4px}
+.roi .out{background:var(--ink);color:#fff;padding:20px}
+.roi .out b{display:block;font-size:34px;color:var(--orange);line-height:1.1}
+.roi .out span{font-size:13px;color:#bbb;display:block;margin-bottom:14px}
+.roi .out small{font-size:11px;color:#999;display:block;margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.steps .card i{display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--ink);background:var(--orange);color:#fff;font-style:normal;font-weight:900;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{border:2px solid var(--ink);background:#fff;padding:5px 12px;font-size:13px;font-weight:700}
 .cta{max-width:900px;margin:60px auto 0;padding:34px 24px;border:2px solid var(--ink);background:var(--ink);color:#fff;text-align:center;box-shadow:6px 6px 0 var(--orange)}
 .cta h2{font-size:28px;margin-bottom:8px}
 .cta p{color:#bbb;margin-bottom:18px}
@@ -93,9 +121,11 @@ footer{text-align:center;padding:36px 20px 44px;font-size:12px;color:var(--mute)
  .stage{grid-template-columns:1fr}
  .mob{display:flex}
  .parts,.cards{grid-template-columns:repeat(2,1fr)}
+ .pers{grid-template-columns:1fr 1fr}
+ .roi,.steps,.two{grid-template-columns:1fr}
  .stage>div.hide{display:none}
 }
-@media(max-width:520px){.tiles{grid-template-columns:1fr 1fr 1fr}.tile b{font-size:18px}.top{padding:12px 16px}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr 1fr 1fr}.tile b{font-size:16px}.top{padding:12px 16px}.pers{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -106,28 +136,38 @@ footer{text-align:center;padding:36px 20px 44px;font-size:12px;color:var(--mute)
 
 <section class="hero">
   <div class="eyebrow">Interactive demo for design institutes</div>
-  <h1>WhatsApp admissions and fees for <em>design institutes</em></h1>
-  <p>You play the student in the chat below. See how enquiries get followed up, fee instalments get collected, classes get reminders and parents get results, all without your team chasing anyone.</p>
+  <h1>One student, <em>enquiry to results</em>, on WhatsApp</h1>
+  <p>Follow a single student through admissions, fee instalments, class reminders and results. You play the student or parent in the chat. Your team sees every step, and only gets tasks when a real person is needed.</p>
   <div class="row">
     <button class="btn" id="startBtn">Start the walkthrough</button>
-    <a class="btn alt" href="#what">What we set up</a>
+    <a class="btn alt" href="#roi">What could this recover?</a>
   </div>
-  <small>Takes about 3 minutes and plays on its own. Tap any reply in the chat, or turn off autoplay to take over.</small>
+  <small>Takes about 4 minutes and plays on its own. Tap any reply, change the student's name, or turn off autoplay to take over.</small>
 </section>
 
 <section class="demo" id="demo">
+  <div class="pers">
+    <div><label for="inS">Student name</label><input id="inS" value="Aarav Verma"></div>
+    <div><label for="inP">Parent name</label><input id="inP" value="Rajesh Verma"></div>
+    <div><label for="inC">Course</label>
+      <select id="inC"><option value="interior">Interior Design (₹48,000)</option><option value="fashion">Fashion Design (₹48,000)</option><option value="anim">Animation &amp; VFX (₹60,000)</option></select></div>
+    <button class="btn alt" id="apply">Apply</button>
+    <div class="hint">Try it with your own details. Every message and every row on the dashboard updates. Other students shown are made-up.</div>
+  </div>
   <div class="bar">
     <div class="seg" id="lang"><button data-l="hi" class="on">Hinglish</button><button data-l="en">English</button></div>
     <div class="toggle on" id="auto"><i></i>Autoplay</div>
     <button class="btn alt" id="restart">Restart this part</button>
   </div>
+  <div class="journey" id="journey"></div>
   <div class="parts" id="parts"></div>
-  <div class="seg mob" id="mob"><button data-v="phone" class="on">Student's WhatsApp</button><button data-v="team">Your team's view</button></div>
+  <div class="seg mob" id="mob"><button data-v="phone" class="on">WhatsApp chat</button><button data-v="team">Your team's view</button></div>
   <div class="stage">
     <div id="phoneCol">
+      <div class="persona"><div class="pav" id="pav">AV</div><div><b id="pWho"></b><small id="pRole"></small></div></div>
       <div class="phone">
         <div class="sbar"><span>9:42</span><span>4G ▮▮▮ 82%</span></div>
-        <div class="ph-head"><div class="av" id="phAv">SN</div><div><b>Studio Nine Design Institute</b><small id="phSub">Business account</small></div></div>
+        <div class="ph-head"><div class="av">SN</div><div><b>Studio Nine Design Institute</b><small>Business account</small></div></div>
         <div class="chat" id="chat"></div>
         <div class="reply" id="reply"><span>Press Start to begin.</span></div>
       </div>
@@ -137,178 +177,235 @@ footer{text-align:center;padding:36px 20px 44px;font-size:12px;color:var(--mute)
       <div class="sub" id="tSub"></div>
       <div class="tiles" id="tiles"></div>
       <table><thead id="thead"></thead><tbody id="tbody"></tbody></table>
-      <div class="feed"><h4 id="feedH">What the system did</h4><ul id="feed"></ul></div>
+      <div class="two">
+        <div class="box"><h4 id="feedH">What the system did</h4><ul id="feed"></ul></div>
+        <div class="box tasks"><h4 id="taskH">Tasks for your team</h4><ul id="tasks"></ul></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="what" id="what">
+<section class="sec" id="what">
   <h2>What we set up</h2>
-  <p>Four automations, running on the WhatsApp number your students and parents already trust. Your counselors only step in when a real person is needed.</p>
+  <p>Four automations on the WhatsApp number your students and parents already trust. Your counselors, accounts team and faculty only step in when a person is really needed, and the system tells them exactly what to do.</p>
   <div class="cards">
-    <div class="card"><b>1. Enquiry follow-up</b><span>Every form fill gets a reply in under a minute, then timed nudges until they book a visit or say no.</span></div>
-    <div class="card"><b>2. Fee instalments</b><span>Reminders, UPI payment links and instant receipts. Your accounts team sees only who is overdue.</span></div>
-    <div class="card"><b>3. Class and test reminders</b><span>Batch-wise timetable, test and workshop messages, with confirmations and early absence flags.</span></div>
-    <div class="card"><b>4. Results to parents</b><span>Marks and faculty comments to the student and the parent, with low scores flagged for a mentor.</span></div>
+    <div class="card"><b>1. Enquiry follow-up</b><span>Every form fill gets a reply in under a minute, then timed nudges until they book a visit, enrol, or say no.</span></div>
+    <div class="card"><b>2. Fee instalments</b><span>Reminders to the parent, UPI payment links and instant receipts. Accounts sees only who is overdue.</span></div>
+    <div class="card"><b>3. Class and test reminders</b><span>Batch-wise timetable and test messages, confirmations, re-test slots and early absence flags.</span></div>
+    <div class="card"><b>4. Results to parents</b><span>Marks and faculty comments to the student and the parent, with low scores routed to a mentor.</span></div>
   </div>
+</section>
+
+<section class="sec" id="roi">
+  <h2>What could this recover for you?</h2>
+  <p>Change the numbers to match your institute. This is a rough estimate from your own inputs, not a promise.</p>
+  <div class="roi">
+    <div>
+      <div class="f"><label>Enquiries per month</label><input type="number" id="rE" value="150" min="0"></div>
+      <div class="f"><label>Enquiries that enrol today (%)</label><input type="number" id="rC" value="8" min="0" max="100" step="0.5"></div>
+      <div class="f"><label>Average course fee (₹)</label><input type="number" id="rF" value="48000" min="0" step="1000"></div>
+      <div class="f"><label>Extra enrolments from instant, timed follow-up (percentage points)</label><input type="number" id="rU" value="2" min="0" max="20" step="0.5"></div>
+      <div class="f"><label>Active students (for reminders and results)</label><input type="number" id="rS" value="250" min="0"></div>
+    </div>
+    <div class="out">
+      <b id="oA">0</b><span>extra admissions per month</span>
+      <b id="oR">0</b><span>extra fee revenue per year from those admissions</span>
+      <b id="oH">0</b><span>staff hours saved per month on follow-ups, reminders and result messages</span>
+      <small>Hours assume about 4 follow-ups per enquiry at 2 minutes each, plus 3 reminder or result messages per student per month at 1 minute each. Replace with your own numbers.</small>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>How we get you live</h2>
+  <p>No big IT project. We connect what you already use.</p>
+  <div class="steps">
+    <div class="card"><i>1</i><b>Week 1: connect</b><span>Your website form, your fee sheet or ledger, and your batch list. We set up the WhatsApp business number and get the message templates approved.</span></div>
+    <div class="card"><i>2</i><b>Week 2: pilot one batch</b><span>Run enquiry follow-up and fee reminders for one batch and one intake. You watch the dashboard and tune the wording.</span></div>
+    <div class="card"><i>3</i><b>Week 3: go live</b><span>Switch on class, test and result messages for all batches. Your team gets a simple task list instead of chasing people.</span></div>
+  </div>
+  <div class="chips"><span>Website enquiry form</span><span>Google Sheets / Excel</span><span>Your fee ledger</span><span>UPI payment links</span><span>WhatsApp Business</span><span>Opt-in and STOP handled</span></div>
 </section>
 
 <section class="cta">
   <h2>Want this on your institute's number?</h2>
-  <p>We connect your enquiry form, fee schedule and batches, and run a free pilot so you can see the numbers first.</p>
+  <p>We connect your enquiry form, fee schedule and batches, and run a pilot so you can see the numbers first.</p>
   <a class="btn" href="https://calendly.com/aperture_inc/30min">Book a call</a>
 </section>
 
 <footer>This is a demonstration with a fictional institute and made-up students, parents and amounts. It does not send real messages. In a live setup, messages go only to people who have opted in on WhatsApp.</footer>
 
 <script>
-const L = {hi:'hi', en:'en'};
-let lang='hi', auto=true, cur=0, token=0, view='phone';
+let lang='hi', auto=true, cur=0, token=0, view='phone', started=false;
 const $=id=>document.getElementById(id);
-const tx=o=>typeof o==='string'?o:(o[lang]||o.en);
-const now=(()=>{let m=0;return()=>{}})();
+const COURSES={interior:{n:'Interior Design',fee:48000,test:'SketchUp Practical'},fashion:{n:'Fashion Design',fee:48000,test:'Pattern Making Practical'},anim:{n:'Animation & VFX',fee:60000,test:'3D Modelling Practical'}};
+const ctx={S:'Aarav Verma',P:'Rajesh Verma',c:'interior'};
+const first=n=>(n.trim().split(/\s+/)[0]||n);
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const inst=()=>COURSES[ctx.c].fee/4;
+function sub(str){
+  const C=COURSES[ctx.c];
+  const m={s:first(ctx.S),S:ctx.S,p:first(ctx.P),P:ctx.P,c:C.n,fee:inr(C.fee),inst:inr(C.fee/4),test:C.test};
+  return String(str).replace(/\{(\w+)\}/g,(a,k)=>m[k]!==undefined?m[k]:a);
+}
+const tx=o=>sub(typeof o==='string'?o:(o[lang]||o.en));
+
+/* ---------- shared event blocks ---------- */
+const VISIT=[
+  ['row',0,'visit'],['stat','visit',1],
+  ['bot',{en:`Saturday 11:00 AM is open. I have booked it and shared the location pin. Please bring your 12th marksheet. A counselor will meet you at reception.`,hi:`Saturday 11:00 AM ka slot khaali hai. Maine book kar diya aur location pin bhej diya. 12th ki marksheet saath laana. Reception par counselor aapse milenge.`}],
+  ['feed',{en:`Visit booked: {s}, Saturday 11 AM. Reminder queued for Friday 6 PM.`,hi:`Visit book hua: {s}, Saturday 11 AM. Friday 6 PM ka reminder queue mein.`}],
+  ['task',{en:`Reception: expect {s} ({c}) on Saturday 11:00 AM`,hi:`Reception: Saturday 11:00 AM par {s} ({c}) aayenge`}]
+];
+const PAY=[
+  ['row',0,'paid'],['stat','coll',()=>inst()],['stat','pend',()=>-inst()],
+  ['bot',{en:`Payment received. Thank you!\n\nReceipt no. SN-2041\nAmount: {inst}\nNext instalment: {inst}, due 15 Feb\n\nReceipt PDF attached.`,hi:`Payment mil gaya. Thank you!\n\nReceipt no. SN-2041\nAmount: {inst}\nAgla instalment: {inst}, due 15 Feb\n\nReceipt PDF attached.`}],
+  ['feed',{en:`{inst} received from {S}. Receipt sent, ledger updated. Nobody had to chase.`,hi:`{S} se {inst} mile. Receipt gayi, ledger update. Kisi ko chase nahi karna pada.`}]
+];
 
 /* ---------- SCENES ---------- */
 const S=[
 {
- tab:'Enquiry follow-up', part:'Part 1',
- team:{title:{en:'Admissions dashboard',hi:'Admissions dashboard'},sub:{en:'Every enquiry, its stage, and what the system did next.',hi:'Har enquiry, uska stage, aur system ne aage kya kiya.'}},
- tiles:[['new',{en:'New enquiries',hi:'Nayi enquiries'},0],['visit',{en:'Visits booked',hi:'Visits booked'},0],['hot',{en:'Hot leads',hi:'Hot leads'},0]],
+ tab:{en:'Enquiry follow-up',hi:'Enquiry follow-up'}, part:'Part 1', sum:{en:'Chat goes to the student',hi:'Chat student ko jaati hai'},
+ who:'s', whoName:'{S}', role:{en:'Student, 12th pass. Enquired about {c} on your website.',hi:'Student, 12th pass. Aapki website par {c} ke liye enquiry ki.'},
+ team:{title:{en:'Admissions dashboard',hi:'Admissions dashboard'},sub:{en:'Every enquiry, its stage, and what the system did next. The highlighted row is the student in the chat.',hi:'Har enquiry, uska stage, aur system ne aage kya kiya. Highlighted row wahi student hai jo chat mein hai.'}},
+ tiles:[['new',{en:'New enquiries this week',hi:'Is hafte ki nayi enquiries'},18,'n'],['visit',{en:'Visits booked',hi:'Visits booked'},6,'n'],['hot',{en:'Hot leads',hi:'Hot leads'},3,'n']],
  cols:[{en:'Student',hi:'Student'},{en:'Course',hi:'Course'},{en:'Stage',hi:'Stage'}],
- rows:[['Riya Sharma','Fashion Design','new'],['Karan Mehta','Animation','nurture'],['Sana Khan','Interior Design','visit']],
+ rows:[['{S}','{c}','new',1],['Karan Mehta','Animation & VFX','nurture'],['Sana Khan','Fashion Design','visit'],['Ritu Jain','Interior Design','hot']],
  chips:{new:['y',{en:'New',hi:'Nayi'}],nurture:['b',{en:'Nurturing',hi:'Follow-up chal raha'}],visit:['g',{en:'Visit booked',hi:'Visit booked'}],replied:['b',{en:'Replied',hi:'Reply aaya'}],hot:['o',{en:'Hot lead',hi:'Hot lead'}],cold:['',{en:'Revisit next week',hi:'Agle hafte dobara'}]},
  ev:[
   ['stat','new',1],
-  ['feed',{en:'Riya Sharma filled "Book Free Counseling" on the website (Fashion Design).',hi:'Riya Sharma ne website par "Book Free Counseling" form bhara (Fashion Design).'}],
-  ['day',{en:'Thursday, 9:42 pm. Riya submitted the form',hi:'Thursday, 9:42 pm. Riya ne form submit kiya'}],
-  ['bot',{en:'Hi Riya! Thanks for your interest in Fashion Design at Studio Nine Design Institute.\n\nHere are your syllabus PDF and fee breakdown. You may also qualify for a merit scholarship of up to 80%.\n\nWhat would you like to do next?',hi:'Hi Riya! Studio Nine Design Institute mein Fashion Design mein interest dikhane ke liye thanks.\n\nYe raha aapka syllabus PDF aur fee breakdown. Merit scholarship 80% tak mil sakti hai.\n\nAage kya karna chahengi?'},
-   [{l:{en:'Book a campus visit',hi:'Campus visit book karo'},then:[
-     ['row',0,'visit'],['stat','visit',1],
-     ['bot',{en:'Saturday 11:00 AM is open. I have booked it and shared the location pin. Please bring your 12th marksheet. A counselor will meet you.',hi:'Saturday 11:00 AM ka slot khaali hai. Maine book kar diya aur location pin bhej diya. 12th ki marksheet saath laana. Counselor aapse milenge.'}],
-     ['feed',{en:'Visit booked for Saturday 11 AM. Reminder queued for Friday 6 PM.',hi:'Saturday 11 AM ka visit book hua. Friday 6 PM ka reminder queue mein.'}]
-   ]},
-   {l:{en:'What are the fees?',hi:'Fees kitni hai?'},then:[
-     ['row',0,'replied'],
-     ['bot',{en:'Fashion Design diploma: Rs 48,000 for 1 year, payable in 4 instalments. A merit scholarship can reduce this a lot. Want to book a free campus visit so a counselor can explain?',hi:'Fashion Design diploma: Rs 48,000, 1 saal, 4 instalments mein. Merit scholarship se ye kaafi kam ho sakti hai. Free campus visit book karein jisse counselor samjha sakein?'}],
-     ['feed',{en:'Riya asked about fees. Answer sent, still nurturing.',hi:'Riya ne fees poochi. Jawab bhej diya, follow-up chal raha.'}]
-   ]}]],
-  ['day',{en:'Two days later, no booking yet',hi:'2 din baad, abhi tak booking nahi'}],
-  ['feed',{en:'Day 2 nudge sent automatically. No staff effort.',hi:'Day 2 nudge apne aap gaya. Staff ko kuch nahi karna pada.'}],
-  ['bot',{en:'Hi Riya, quick reminder: merit scholarship registration closes on Friday. Shall I hold a seat for you?',hi:'Hi Riya, ek chhota reminder: merit scholarship registration Friday ko band ho raha hai. Aapke liye seat hold kar doon?'},
+  ['feed',{en:`{S} filled "Book Free Counseling" on the website ({c}).`,hi:`{S} ne website par "Book Free Counseling" form bhara ({c}).`}],
+  ['day',{en:`Thursday, 9:42 pm. {s} submits the form`,hi:`Thursday, 9:42 pm. {s} ne form submit kiya`}],
+  ['bot',{en:`Hi {s}! Thanks for your interest in {c} at Studio Nine Design Institute.\n\nHere are your syllabus PDF and fee breakdown ({fee} for the year, payable in 4 instalments). You may also qualify for a merit scholarship of up to 80%.\n\nWhat would you like to do next?\n\nReply STOP anytime to opt out.`,hi:`Hi {s}! Studio Nine Design Institute mein {c} mein interest dikhane ke liye thanks.\n\nYe raha syllabus PDF aur fee breakdown ({fee} saal bhar ki, 4 instalments mein). Merit scholarship 80% tak mil sakti hai.\n\nAage kya karna chahenge?\n\nOpt out ke liye kabhi bhi STOP likhein.`},
+   [{l:{en:'Book a campus visit',hi:'Campus visit book karo'},then:VISIT},
+    {l:{en:'What are the fees?',hi:'Fees kitni hai?'},then:[
+      ['row',0,'replied'],
+      ['bot',{en:`{c} diploma: {fee} for 1 year, in 4 instalments of {inst}. A merit scholarship can reduce this a lot. Want a free campus visit so a counselor can explain?`,hi:`{c} diploma: {fee}, 1 saal, 4 instalments of {inst}. Merit scholarship se ye kaafi kam ho sakti hai. Free campus visit book karein jisse counselor samjha sakein?`},
+       [{l:{en:'Yes, Saturday 11 AM',hi:'Haan, Saturday 11 AM'},then:VISIT},
+        {l:{en:'Saturday does not work',hi:'Saturday nahi chalega'},then:[
+          ['row',0,'visit'],['stat','visit',1],
+          ['bot',{en:`No problem. Sunday 11:00 AM is booked and the location pin is shared. A counselor will meet you.`,hi:`Koi baat nahi. Sunday 11:00 AM book kar diya aur location pin bhej diya. Counselor aapse milenge.`}],
+          ['feed',{en:`Visit booked: {s}, Sunday 11 AM.`,hi:`Visit book hua: {s}, Sunday 11 AM.`}],
+          ['task',{en:`Reception: expect {s} ({c}) on Sunday 11:00 AM`,hi:`Reception: Sunday 11:00 AM par {s} ({c}) aayenge`}]
+        ]}]]
+    ]}]],
+  ['day',{en:`The day before the visit, 6:00 pm`,hi:`Visit se ek din pehle, 6:00 pm`}],
+  ['bot',{en:`Hi {s}, see you tomorrow at 11:00 AM at our studio. Location pin above.`,hi:`Hi {s}, kal 11:00 AM par studio mein milte hain. Location pin upar hai.`},
+   [{l:{en:'Yes, I will be there',hi:'Haan, aa raha hoon'},then:[
+      ['bot',{en:`Great! Ask for the admissions desk when you arrive.`,hi:`Badhiya! Pahunchkar admissions desk par poochh lena.`}]]},
+    {l:{en:'Need to reschedule',hi:'Reschedule karna hai'},then:[
+      ['bot',{en:`Done. Moved to Monday 11:00 AM. Reminder set.`,hi:`Ho gaya. Monday 11:00 AM par shift kar diya. Reminder set.`}],
+      ['feed',{en:`{s} rescheduled the visit to Monday 11 AM. Reception updated automatically.`,hi:`{s} ne visit Monday 11 AM par reschedule kiya. Reception ko apne aap update mila.`}]]}]],
+  ['day',{en:`After the visit`,hi:`Visit ke baad`}],
+  ['bot',{en:`Thanks for visiting, {s}! The merit scholarship test registration closes this Friday. Shall I hold a seat for you?`,hi:`Visit ke liye thanks, {s}! Merit scholarship test ka registration is Friday ko band ho raha hai. Aapke liye seat hold kar doon?`},
    [{l:{en:'Yes, hold my seat',hi:'Haan, seat hold karo'},then:[
-     ['user',{en:'My father will come with me.',hi:'Papa bhi saath aayenge.'}],
-     ['row',0,'hot'],['stat','hot',1],
-     ['bot',{en:'Wonderful. I have alerted our counselor. She will call you tomorrow at 11 AM, with your parents on the line.',hi:'Bahut accha. Maine counselor ko alert kar diya. Wo kal 11 AM par call karengi, parents ke saath.'}],
-     ['feed',{en:'HOT LEAD: Riya wants a seat. Counselor notified with the full chat.',hi:'HOT LEAD: Riya seat chahti hai. Counselor ko poori chat ke saath notify kiya.'}]
-   ]},
-   {l:{en:'Not now',hi:'Abhi nahi'},then:[
-     ['row',0,'cold'],
-     ['bot',{en:'No problem at all. I will check in again next week. You can message here anytime.',hi:'Koi baat nahi. Main agle hafte phir check karungi. Aap kabhi bhi yahan message kar sakti hain.'}],
-     ['feed',{en:'Riya said not now. Moved to a slower follow-up, nothing lost.',hi:'Riya ne abhi nahi bola. Slow follow-up mein daal diya, lead khoyi nahi.'}]
-   ]}]]
+      ['user',{en:`Yes please. My father will join the call too.`,hi:`Haan please. Papa bhi call par judenge.`}],
+      ['row',0,'hot'],['stat','hot',1],
+      ['bot',{en:`Wonderful. I have alerted our counselor. She will call tomorrow at 11 AM with your parents on the line.`,hi:`Bahut accha. Maine counselor ko alert kar diya. Wo kal 11 AM par parents ke saath call karengi.`}],
+      ['feed',{en:`HOT LEAD: {s} wants a seat. Counselor notified with the full chat.`,hi:`HOT LEAD: {s} seat chahta hai. Counselor ko poori chat ke saath notify kiya.`}],
+      ['task',{en:`Counselor: call {P} and {s} tomorrow 11:00 AM about admission in {c}`,hi:`Counselor: kal 11:00 AM {P} aur {s} ko {c} admission ke liye call karein`}]]},
+    {l:{en:'Not now',hi:'Abhi nahi'},then:[
+      ['row',0,'cold'],
+      ['bot',{en:`No problem at all. I will check in again next week. You can message here anytime.`,hi:`Koi baat nahi. Main agle hafte phir check karunga. Aap kabhi bhi yahan message kar sakte hain.`}],
+      ['feed',{en:`{s} said not now. Moved to a slower follow-up, lead not lost.`,hi:`{s} ne abhi nahi bola. Slow follow-up mein daala, lead khoyi nahi.`}]]}]]
  ]
 },
 {
- tab:'Fee instalments', part:'Part 2',
- team:{title:{en:'Fee collection dashboard',hi:'Fee collection dashboard'},sub:{en:'Who has paid, who is due, and nothing to chase by hand.',hi:'Kisne pay kiya, kiski baaki hai, aur haath se chase karna nahi.'}},
- tiles:[['coll',{en:'Collected this month',hi:'Is mahine collect hua'},'Rs 4,20,000'],['pend',{en:'Pending',hi:'Baaki'},'Rs 1,10,000'],['man',{en:'Chased by hand',hi:'Haath se chase kiya'},0]],
+ tab:{en:'Fee instalments',hi:'Fee instalments'}, part:'Part 2', sum:{en:'Chat goes to the parent',hi:'Chat parent ko jaati hai'},
+ who:'p', whoName:'{P}', role:{en:'Parent of {S}. Pays the fees.',hi:'{S} ke parent. Fees yehi bharte hain.'},
+ team:{title:{en:'Fee collection dashboard',hi:'Fee collection dashboard'},sub:{en:'Who has paid, who is due, and nothing to chase by hand. The highlighted row is the student whose parent is in the chat.',hi:'Kisne pay kiya, kiski baaki hai, haath se chase nahi. Highlighted row us student ki hai jiske parent chat mein hain.'}},
+ tiles:[['coll',{en:'Collected this month',hi:'Is mahine collect hua'},420000,'inr'],['pend',{en:'Still pending',hi:'Abhi baaki'},110000,'inr'],['man',{en:'Chased by hand',hi:'Haath se chase kiya'},0,'n']],
  cols:[{en:'Student',hi:'Student'},{en:'Instalment',hi:'Instalment'},{en:'Status',hi:'Status'}],
- rows:[['Aman Verma','2 of 4 · Rs 12,000','due'],['Neha Patel','3 of 4 · Rs 12,000','due'],['Kabir Singh','1 of 4 · Rs 12,000','paid']],
- chips:{due:['y',{en:'Due soon',hi:'Jaldi due'}],paid:['g',{en:'Paid',hi:'Paid'}],over:['r',{en:'Overdue',hi:'Overdue'}],ext:['b',{en:'Extension asked',hi:'Time maanga'}],call:['o',{en:'Call requested',hi:'Call maanga'}]},
+ rows:[['{S}','2 of 4 · {inst}','due',1],['Meera Joshi','2 of 4 · ₹12,000','paid'],['Priya Nair','3 of 4 · ₹12,000','over'],['Dev Malhotra','1 of 4 · ₹12,000','due']],
+ chips:{due:['y',{en:'Due soon',hi:'Jaldi due'}],paid:['g',{en:'Paid',hi:'Paid'}],over:['r',{en:'Overdue, 2nd reminder sent',hi:'Overdue, 2nd reminder gaya'}],ext:['b',{en:'Extension, due 20 Jan',hi:'Extension, due 20 Jan'}],call:['o',{en:'Call requested',hi:'Call maanga'}]},
  ev:[
-  ['feed',{en:'3 days before due date: reminders queued for all students with an instalment this week.',hi:'Due date se 3 din pehle: is hafte ke saare instalments ke reminders queue mein.'}],
-  ['day',{en:'3 days before the due date',hi:'Due date se 3 din pehle'}],
-  ['bot',{en:'Namaste Mr. Verma. A gentle reminder from Studio Nine Design Institute.\n\nStudent: Aman Verma (Interior Design)\nInstalment 2 of 4: Rs 12,000\nDue: 15 Jan\n\nYou can pay securely with the link below.',hi:'Namaste Verma ji. Studio Nine Design Institute ki taraf se ek chhota reminder.\n\nStudent: Aman Verma (Interior Design)\nInstalment 2 of 4: Rs 12,000\nDue: 15 Jan\n\nNeeche diye link se aap safely pay kar sakte hain.'},
-   [{l:{en:'Pay Rs 12,000 via UPI',hi:'UPI se Rs 12,000 pay karo'},then:[
-     ['row',0,'paid'],['stat','coll','Rs 4,32,000'],['stat','pend','Rs 98,000'],
-     ['bot',{en:'Payment received. Thank you!\n\nReceipt no. SN-2041\nAmount: Rs 12,000\nNext instalment: Rs 12,000, due 15 Feb\n\nReceipt PDF attached.',hi:'Payment mil gaya. Thank you!\n\nReceipt no. SN-2041\nAmount: Rs 12,000\nAgla instalment: Rs 12,000, due 15 Feb\n\nReceipt PDF attached.'}],
-     ['feed',{en:'Rs 12,000 received from Aman Verma. Receipt sent, ledger updated.',hi:'Aman Verma se Rs 12,000 mile. Receipt gayi, ledger update.'}]
-   ]},
-   {l:{en:'Need 5 more days',hi:'5 din aur chahiye'},then:[
-     ['row',0,'ext'],
-     ['bot',{en:'No problem. I have noted a 5-day extension and informed our accounts team. I will remind you again on the new date.',hi:'Koi baat nahi. 5 din ka extension note kar liya aur accounts team ko bata diya. Nayi date par phir remind karunga.'}],
-     ['feed',{en:'Aman\'s parent asked for 5 more days. Accounts team informed, new reminder set.',hi:'Aman ke parent ne 5 din aur maange. Accounts team ko bataya, naya reminder set.'}]
-   ]}]],
-  ['day',{en:'Another student, 1 day after the due date',hi:'Doosra student, due date ke 1 din baad'}],
-  ['row',1,'over'],
-  ['feed',{en:'Neha Patel\'s instalment is overdue. Polite second reminder sent.',hi:'Neha Patel ka instalment overdue hai. Polite second reminder gaya.'}],
-  ['bot',{en:'Hello, this is a reminder that the Rs 12,000 instalment for Neha Patel was due yesterday. You can pay here, or ask for a call from our accounts team.',hi:'Namaste, Neha Patel ka Rs 12,000 ka instalment kal due tha. Aap yahan pay kar sakte hain, ya accounts team se call maang sakte hain.'},
-   [{l:{en:'Pay now',hi:'Abhi pay karo'},then:[
-     ['row',1,'paid'],['stat','coll','Rs 4,44,000'],['stat','pend','Rs 86,000'],
-     ['bot',{en:'Payment received. Receipt no. SN-2042 attached. Thank you!',hi:'Payment mil gaya. Receipt no. SN-2042 attached. Thank you!'}],
-     ['feed',{en:'Overdue cleared by the second reminder. No call was needed.',hi:'Second reminder se overdue clear. Call ki zaroorat nahi padi.'}]
-   ]},
-   {l:{en:'Please call me',hi:'Mujhe call karo'},then:[
-     ['row',1,'call'],
-     ['bot',{en:'Sure. Our accounts team will call you today between 4 and 6 PM.',hi:'Zaroor. Accounts team aaj 4 se 6 PM ke beech aapko call karegi.'}],
-     ['feed',{en:'Neha\'s parent asked for a call. Task created for accounts, 4 to 6 PM.',hi:'Neha ke parent ne call maangi. Accounts ke liye task bana, 4 se 6 PM.'}]
-   ]}]]
+  ['feed',{en:`Instalment 2 of 4 for {S} is due on 15 Jan. Reminder to {P} scheduled for 10:00 AM.`,hi:`{S} ka instalment 2 of 4 15 Jan ko due hai. {P} ko 10:00 AM par reminder schedule.`}],
+  ['day',{en:`3 days before the due date, 10:00 AM`,hi:`Due date se 3 din pehle, 10:00 AM`}],
+  ['bot',{en:`Namaste {p}. A gentle reminder from Studio Nine Design Institute.\n\nStudent: {S} ({c})\nInstalment 2 of 4: {inst}\nDue: 15 Jan\n\nYou can pay securely with the link below.`,hi:`Namaste {p} ji. Studio Nine Design Institute ki taraf se ek chhota reminder.\n\nStudent: {S} ({c})\nInstalment 2 of 4: {inst}\nDue: 15 Jan\n\nNeeche diye link se aap safely pay kar sakte hain.`},
+   [{l:{en:'Pay {inst} via UPI',hi:'UPI se {inst} pay karo'},then:PAY},
+    {l:{en:'Need 5 more days',hi:'5 din aur chahiye'},then:[
+      ['row',0,'ext'],
+      ['bot',{en:`No problem. I have noted an extension to 20 Jan and informed our accounts team. I will remind you again that day.`,hi:`Koi baat nahi. 20 Jan tak ka extension note kar liya aur accounts team ko bata diya. Usi din phir remind karunga.`}],
+      ['feed',{en:`{P} asked for 5 more days. Extended to 20 Jan, new reminder set.`,hi:`{P} ne 5 din aur maange. 20 Jan tak extend, naya reminder set.`}],
+      ['task',{en:`Accounts: note extension to 20 Jan for {S} (no action needed until then)`,hi:`Accounts: {S} ke liye 20 Jan tak extension note karein (tab tak kuch nahi karna)`}],
+      ['day',{en:`20 Jan, the extended due date`,hi:`20 Jan, extended due date`}],
+      ['bot',{en:`Hello {p}, today is the extended due date for {S}'s instalment of {inst}. You can pay with the link below, or ask for a call from our accounts team.`,hi:`Namaste {p} ji, aaj {S} ke {inst} ke instalment ki extended due date hai. Neeche link se pay kar sakte hain, ya accounts team se call maang sakte hain.`},
+       [{l:{en:'Pay {inst} via UPI',hi:'UPI se {inst} pay karo'},then:PAY},
+        {l:{en:'Please call me',hi:'Mujhe call karo'},then:[
+          ['row',0,'call'],
+          ['bot',{en:`Sure. Our accounts team will call you today between 4 and 6 PM.`,hi:`Zaroor. Hamari accounts team aaj 4 se 6 PM ke beech aapko call karegi.`}],
+          ['feed',{en:`{P} asked for a call. Task created for accounts, 4 to 6 PM.`,hi:`{P} ne call maangi. Accounts ke liye task bana, 4 se 6 PM.`}],
+          ['task',{en:`Accounts: call {P} today 4 to 6 PM about {S}'s instalment ({inst})`,hi:`Accounts: aaj 4 se 6 PM {P} ko {S} ke instalment ({inst}) ke liye call karein`}]]}]]
+    ]}]]
  ]
 },
 {
- tab:'Class and test reminders', part:'Part 3',
- team:{title:{en:'Batch attendance',hi:'Batch attendance'},sub:{en:'Interior Design, Batch A. Confirmations come in on their own.',hi:'Interior Design, Batch A. Confirmations apne aap aate hain.'}},
- tiles:[['conf',{en:'Confirmed',hi:'Confirmed'},'0 / 24'],['no',{en:'Cannot attend',hi:'Nahi aa sakte'},0],['flag',{en:'Flagged to mentor',hi:'Mentor ko flag'},0]],
- cols:[{en:'Student',hi:'Student'},{en:'Test tomorrow',hi:'Kal ka test'},{en:'Status',hi:'Status'}],
- rows:[['Aman Verma','SketchUp Practical','wait'],['Riya Sharma','SketchUp Practical','wait'],['Kabir Singh','SketchUp Practical','wait']],
- chips:{wait:['y',{en:'Awaiting reply',hi:'Reply ka wait'}],conf:['g',{en:'Confirmed',hi:'Confirmed'}],no:['r',{en:'Cannot attend',hi:'Nahi aa sakta'}],flag:['o',{en:'Mentor assigned',hi:'Mentor assign'}]},
+ tab:{en:'Class and test reminders',hi:'Class aur test reminders'}, part:'Part 3', sum:{en:'Chat goes to the student',hi:'Chat student ko jaati hai'},
+ who:'s', whoName:'{S}', role:{en:'Student, {c}, Batch A.',hi:'Student, {c}, Batch A.'},
+ team:{title:{en:'Batch A: test and attendance',hi:'Batch A: test aur attendance'},sub:{en:'Confirmations come in on their own. The highlighted row is the student in the chat.',hi:'Confirmations apne aap aate hain. Highlighted row wahi student hai jo chat mein hai.'}},
+ tiles:[['conf',{en:'Confirmed',hi:'Confirmed'},21,'of24'],['no',{en:'Cannot attend',hi:'Nahi aa sakte'},1,'n'],['flag',{en:'Flagged to mentor',hi:'Mentor ko flag'},1,'n']],
+ cols:[{en:'Student',hi:'Student'},{en:'{test}',hi:'{test}'},{en:'Status',hi:'Status'}],
+ rows:[['{S}','9:30 AM, Lab 2','wait',1],['Ishita Rao','9:30 AM, Lab 2','conf'],['Neil Kapoor','9:30 AM, Lab 2','conf'],['Kabir Singh','Missed 3 classes in a row','flag']],
+ chips:{wait:['y',{en:'Awaiting reply',hi:'Reply ka wait'}],conf:['g',{en:'Confirmed',hi:'Confirmed'}],no:['r',{en:'Cannot attend, re-test held',hi:'Nahi aa sakta, re-test hold'}],retest:['b',{en:'Re-test Thu 3 PM',hi:'Re-test Thu 3 PM'}],flag:['o',{en:'Mentor assigned',hi:'Mentor assign'}]},
  ev:[
-  ['feed',{en:'Faculty added "SketchUp Practical Test, 9:30 AM, Lab 2" for Batch A.',hi:'Faculty ne Batch A ke liye "SketchUp Practical Test, 9:30 AM, Lab 2" daala.'}],
-  ['day',{en:'The evening before the test',hi:'Test se ek shaam pehle'}],
-  ['bot',{en:'Hi Aman! Reminder for tomorrow:\n\nInterior Design, Batch A\nSketchUp Practical Test\n9:30 AM, Lab 2\n\nPlease bring: laptop with charger and your layout file.',hi:'Hi Aman! Kal ka reminder:\n\nInterior Design, Batch A\nSketchUp Practical Test\n9:30 AM, Lab 2\n\nSaath laana: laptop charger ke saath aur apni layout file.'},
+  ['feed',{en:`Faculty added "{test}, 9:30 AM, Lab 2" for Batch A (24 students).`,hi:`Faculty ne Batch A (24 students) ke liye "{test}, 9:30 AM, Lab 2" daala.`}],
+  ['day',{en:`The evening before the test, 7:00 pm`,hi:`Test se ek shaam pehle, 7:00 pm`}],
+  ['bot',{en:`Hi {s}! Reminder for tomorrow:\n\n{c}, Batch A\n{test}\n9:30 AM, Lab 2\n\nPlease bring: laptop with charger and your work file.`,hi:`Hi {s}! Kal ka reminder:\n\n{c}, Batch A\n{test}\n9:30 AM, Lab 2\n\nSaath laana: laptop charger ke saath aur apni work file.`},
    [{l:{en:'Confirm attendance',hi:'Aa raha hoon'},then:[
-     ['row',0,'conf'],['stat','conf','1 / 24'],
-     ['bot',{en:'Noted. All the best for the test!',hi:'Note kar liya. Test ke liye all the best!'}],
-     ['feed',{en:'Aman confirmed. 23 students still to reply, a reminder goes out at 8 PM.',hi:'Aman ne confirm kiya. 23 students ka reply baaki, 8 PM par reminder jayega.'}]
-   ]},
-   {l:{en:'I cannot attend',hi:'Nahi aa paunga'},then:[
-     ['row',0,'no'],['stat','no',1],
-     ['bot',{en:'Thanks for telling us. Please share the reason, and the faculty will be informed about a possible re-test slot.',hi:'Batane ke liye thanks. Reason bata dijiye, faculty ko re-test slot ke liye inform kar dete hain.'}],
-     ['feed',{en:'Aman cannot attend. Faculty informed about a re-test.',hi:'Aman nahi aa sakta. Re-test ke liye faculty ko inform kiya.'}]
-   ]}]],
-  ['day',{en:'Test day, 1 hour before',hi:'Test ka din, 1 ghanta pehle'}],
-  ['bot',{en:'Starts in 1 hour. Lab 2, 9:30 AM sharp. See you there!',hi:'1 ghante mein shuru. Lab 2, 9:30 AM sharp. Wahin milte hain!'}],
-  ['day',{en:'End of the week, attendance check',hi:'Hafte ke end mein attendance check'}],
-  ['row',2,'flag'],['stat','flag',1],
-  ['feed',{en:'Kabir Singh missed 3 classes in a row. Flagged, mentor assigned to call him.',hi:'Kabir Singh ne lagatar 3 classes miss kin. Flag hua, mentor ko call ke liye assign kiya.'}],
-  ['bot',{en:'Hi Kabir, we missed you in class this week. Is everything okay? Reply here and your mentor will get in touch.',hi:'Hi Kabir, is hafte class mein aapki kami mehsoos hui. Sab theek hai? Yahan reply kijiye, aapke mentor contact karenge.'},
-   [{l:{en:'Was unwell, I will come',hi:'Tabiyat kharab thi, aaunga'},then:[
-     ['user',{en:'Was unwell. I will be there Monday.',hi:'Tabiyat kharab thi. Monday se aaunga.'}],
-     ['bot',{en:'Glad to hear. Get well soon, and see you Monday.',hi:'Sunkar accha laga. Jaldi theek ho jaiye, Monday ko milte hain.'}],
-     ['feed',{en:'Kabir replied, back from Monday. Mentor call cancelled.',hi:'Kabir ne reply kiya, Monday se aayega. Mentor call cancel.'}]
-   ]}]]
+      ['row',0,'conf'],['stat','conf',1],
+      ['bot',{en:`Noted. All the best for the test!`,hi:`Note kar liya. Test ke liye all the best!`}],
+      ['feed',{en:`{s} confirmed. Reminders for the rest of the batch go out again at 8 PM.`,hi:`{s} ne confirm kiya. Baaki batch ko 8 PM par phir reminder jayega.`}],
+      ['day',{en:`Test day, 8:30 am`,hi:`Test ka din, 8:30 am`}],
+      ['bot',{en:`Starts in 1 hour. Lab 2, 9:30 AM sharp. See you there!`,hi:`1 ghante mein shuru. Lab 2, 9:30 AM sharp. Wahin milte hain!`}]]},
+    {l:{en:'I cannot attend',hi:'Nahi aa paunga'},then:[
+      ['row',0,'no'],['stat','no',1],
+      ['bot',{en:`Sorry you cannot make it. I have held a re-test slot for Thursday 3:00 PM, Lab 2. Shall I confirm it for you?`,hi:`Aap nahi aa paayenge, koi baat nahi. Maine Thursday 3:00 PM, Lab 2 ka re-test slot hold kar diya hai. Aapke liye confirm kar doon?`},
+       [{l:{en:'Confirm re-test',hi:'Re-test confirm karo'},then:[
+          ['row',0,'retest'],
+          ['bot',{en:`Re-test confirmed: Thursday 3:00 PM, Lab 2. I will remind you that morning.`,hi:`Re-test confirm: Thursday 3:00 PM, Lab 2. Usi subah remind karunga.`}],
+          ['feed',{en:`{s} cannot attend and confirmed the re-test slot. Faculty informed.`,hi:`{s} nahi aa sakta aur re-test slot confirm kiya. Faculty ko inform kiya.`}],
+          ['task',{en:`Faculty: re-test for {s}, Thursday 3:00 PM, Lab 2`,hi:`Faculty: {s} ka re-test, Thursday 3:00 PM, Lab 2`}]]}]]
+    ]}]],
+  ['day',{en:`Next week, a timetable change`,hi:`Agle hafte, timetable change`}],
+  ['bot',{en:`Update for {c}, Batch A: Tuesday's class moves from 10:00 AM to 2:00 PM because the faculty is on a site visit. Same lab, same batch.`,hi:`{c}, Batch A ke liye update: Tuesday ki class 10:00 AM se 2:00 PM par shift ho gayi kyunki faculty site visit par hain. Same lab, same batch.`},
+   [{l:{en:'Got it',hi:'Theek hai'},then:[
+      ['bot',{en:`Thanks! See you at 2:00 PM on Tuesday.`,hi:`Thanks! Tuesday 2:00 PM par milte hain.`}],
+      ['feed',{en:`Timetable change sent to 24 students. {s} acknowledged.`,hi:`Timetable change 24 students ko bheja. {s} ne acknowledge kiya.`}]]},
+    {l:{en:'I have a clash at 2 PM',hi:'2 PM par clash hai'},then:[
+      ['bot',{en:`Noted. Faculty will share the class notes and slot you into the next session. No need to do anything else.`,hi:`Note kar liya. Faculty class notes bhej denge aur aapko agle session mein jod denge. Aur kuch karne ki zaroorat nahi.`}],
+      ['feed',{en:`{s} has a clash at 2 PM. Flagged to faculty.`,hi:`{s} ka 2 PM par clash hai. Faculty ko flag kiya.`}],
+      ['task',{en:`Faculty: share Tuesday class notes with {s}, add to next session`,hi:`Faculty: Tuesday ke class notes {s} ko bhejein, agle session mein jodein`}]]}]]
  ]
 },
 {
- tab:'Results to parents', part:'Part 4',
- team:{title:{en:'Results and progress',hi:'Results aur progress'},sub:{en:'Faculty enter marks once. Everyone is informed.',hi:'Faculty marks ek baar daalte hain. Sabko inform ho jata hai.'}},
- tiles:[['sent',{en:'Results sent',hi:'Results bheje'},'0 / 24'],['avg',{en:'Batch average',hi:'Batch average'},'71%'],['low',{en:'Need support',hi:'Support chahiye'},0]],
- cols:[{en:'Student',hi:'Student'},{en:'SketchUp test',hi:'SketchUp test'},{en:'Status',hi:'Status'}],
- rows:[['Aman Verma','42 / 50 (84%)','wait'],['Riya Sharma','31 / 50 (62%)','wait'],['Kabir Singh','19 / 50 (38%)','wait']],
- chips:{wait:['y',{en:'Pending',hi:'Pending'}],sent:['g',{en:'Sent to student + parent',hi:'Student + parent ko bheja'}],low:['o',{en:'Mentor support',hi:'Mentor support'}]},
+ tab:{en:'Results to parents',hi:'Parents ko results'}, part:'Part 4', sum:{en:'Chat goes to the parent',hi:'Chat parent ko jaati hai'},
+ who:'p', whoName:'{P}', role:{en:'Parent of {S}. {S} also gets their own copy on their own WhatsApp.',hi:'{S} ke parent. {S} ko apna copy apne WhatsApp par alag milta hai.'},
+ team:{title:{en:'Results and progress',hi:'Results aur progress'},sub:{en:'Faculty enter marks once. Everyone is informed. The highlighted row is the student whose parent is in the chat.',hi:'Faculty marks ek baar daalte hain. Sabko inform ho jata hai. Highlighted row us student ki hai jiske parent chat mein hain.'}},
+ tiles:[['sent',{en:'Results sent',hi:'Results bheje'},23,'of24'],['avg',{en:'Batch average',hi:'Batch average'},'71%','n'],['low',{en:'Need support',hi:'Support chahiye'},1,'n']],
+ cols:[{en:'Student',hi:'Student'},{en:'{test}',hi:'{test}'},{en:'Status',hi:'Status'}],
+ rows:[['{S}','42 / 50 (84%)','wait',1],['Ishita Rao','46 / 50 (92%)','sent'],['Neil Kapoor','38 / 50 (76%)','sent'],['Kabir Singh','19 / 50 (38%)','low']],
+ chips:{wait:['y',{en:'Pending',hi:'Pending'}],sent:['g',{en:'Sent to student + parent',hi:'Student + parent ko bheja'}],low:['o',{en:'Mentor session booked',hi:'Mentor session book'}]},
  ev:[
-  ['feed',{en:'Faculty uploaded marks for SketchUp Practical, Batch A (24 students).',hi:'Faculty ne SketchUp Practical, Batch A (24 students) ke marks upload kiye.'}],
-  ['day',{en:'Result day, message to the student',hi:'Result ka din, student ko message'}],
-  ['bot',{en:'Test result\n\nStudent: Aman Verma\nSubject: SketchUp Practical\nMarks: 42 / 50 (84%)\nBatch rank: 3 of 24\n\nFaculty comment: Strong layouts. Work on lighting and rendering.',hi:'Test result\n\nStudent: Aman Verma\nSubject: SketchUp Practical\nMarks: 42 / 50 (84%)\nBatch rank: 3 of 24\n\nFaculty comment: Layouts strong hain. Lighting aur rendering par kaam karein.'},
-   [{l:{en:'View full report',hi:'Poori report dekho'},then:[
-     ['bot',{en:'Here is your report card for this term so far (PDF). Marks, attendance and faculty notes are all in one place.',hi:'Ye raha is term ka ab tak ka report card (PDF). Marks, attendance aur faculty notes ek jagah.'}]
-   ]},
-   {l:{en:'Thanks!',hi:'Thanks!'},then:[]}]],
-  ['row',0,'sent'],['stat','sent','24 / 24'],
-  ['feed',{en:'Results sent to 24 students and 24 parents in under 2 minutes.',hi:'24 students aur 24 parents ko 2 minute se kam mein results bheje.'}],
-  ['day',{en:'The same result, the parent\'s copy',hi:'Wahi result, parent ki copy'}],
-  ['bot',{en:'Dear Mr. Verma, Aman scored 84% in the SketchUp Practical test, above the batch average of 71%. Attendance this month: 92%.\n\nFor any concern, reply here and our team will call you.',hi:'Verma ji, Aman ne SketchUp Practical test mein 84% score kiya, jo batch average 71% se upar hai. Is mahine ki attendance: 92%.\n\nKoi sawaal ho to yahan reply karein, hamari team call karegi.'},
-   [{l:{en:'Thank you, very good',hi:'Thank you, bahut accha'},then:[
-     ['bot',{en:'Thank you! We will keep you updated after every test.',hi:'Thank you! Har test ke baad aapko update dete rahenge.'}]
-   ]}]],
-  ['day',{en:'Another student, a low score',hi:'Doosra student, kam score'}],
-  ['row',2,'low'],['stat','low',1],
-  ['feed',{en:'Kabir Singh scored 38%, below the support threshold. Mentor session booked, parent informed gently.',hi:'Kabir Singh ka score 38%, support threshold se neeche. Mentor session book hua, parent ko politely bataya.'}],
-  ['bot',{en:'Dear Mr. Singh, Kabir scored 38% in the SketchUp Practical. We would like to help him improve. A mentor session is booked for Saturday 4 PM. Would that work?',hi:'Singh ji, Kabir ne SketchUp Practical mein 38% score kiya. Hum uski improvement mein madad karna chahte hain. Saturday 4 PM ka mentor session book hai. Kya ye theek rahega?'},
-   [{l:{en:'Yes, that works',hi:'Haan, theek hai'},then:[
-     ['bot',{en:'Confirmed. The mentor will share a short practice plan before the session.',hi:'Confirm. Mentor session se pehle ek chhota practice plan bhejenge.'}],
-     ['feed',{en:'Parent confirmed the mentor session. Practice plan queued.',hi:'Parent ne mentor session confirm kiya. Practice plan queue mein.'}]
-   ]}]]
+  ['feed',{en:`Faculty uploaded marks for {test}, Batch A (24 students).`,hi:`Faculty ne {test}, Batch A (24 students) ke marks upload kiye.`}],
+  ['task',{en:`Mentor: session with Kabir Singh, Saturday 4 PM (scored 38%). Parent informed politely.`,hi:`Mentor: Kabir Singh ke saath Saturday 4 PM session (38% score). Parent ko politely bataya.`}],
+  ['day',{en:`Result day, 5:30 pm`,hi:`Result ka din, 5:30 pm`}],
+  ['row',0,'sent'],['stat','sent',1],
+  ['bot',{en:`Dear {p}, here is {s}'s result.\n\n{test}\nMarks: 42 / 50 (84%)\nBatch rank: 3 of 24 (batch average 71%)\nAttendance this month: 92%\n\nFaculty comment: Strong layouts. Work on lighting and rendering.\n\n{s} has also received this on their own WhatsApp.`,hi:`Namaste {p} ji, ye raha {s} ka result.\n\n{test}\nMarks: 42 / 50 (84%)\nBatch rank: 3 of 24 (batch average 71%)\nIs mahine ki attendance: 92%\n\nFaculty comment: Layouts strong hain. Lighting aur rendering par kaam karein.\n\n{s} ko bhi ye unke apne WhatsApp par mil gaya hai.`},
+   [{l:{en:'View full report card',hi:'Poora report card dekho'},then:[
+      ['bot',{en:`Here is {s}'s report card for this term so far (PDF): marks, attendance and faculty notes in one place.`,hi:`Ye raha {s} ka is term ka ab tak ka report card (PDF): marks, attendance aur faculty notes ek jagah.`}]]},
+    {l:{en:'I want to speak to faculty',hi:'Faculty se baat karni hai'},then:[
+      ['bot',{en:`Sure. The {c} faculty will call you tomorrow between 6 and 7 PM.`,hi:`Zaroor. {c} ke faculty kal 6 se 7 PM ke beech aapko call karenge.`}],
+      ['feed',{en:`{P} asked to speak to faculty. Task created.`,hi:`{P} ne faculty se baat karne ko kaha. Task bana.`}],
+      ['task',{en:`Faculty: call {P} tomorrow 6 to 7 PM about {s}'s result`,hi:`Faculty: kal 6 se 7 PM {P} ko {s} ke result ke baare mein call karein`}]]}]],
+  ['feed',{en:`Results sent to 24 students and 24 parents in under 2 minutes.`,hi:`24 students aur 24 parents ko 2 minute se kam mein results bheje.`}],
+  ['day',{en:`End of term`,hi:`Term ke end mein`}],
+  ['bot',{en:`Dear {p}, {s}'s term summary: average 79%, attendance 92%.\n\nFees: instalment 3 of 4 ({inst}) is due on 15 Mar. You can pay with the link below.`,hi:`Namaste {p} ji, {s} ka term summary: average 79%, attendance 92%.\n\nFees: instalment 3 of 4 ({inst}) 15 Mar ko due hai. Neeche link se pay kar sakte hain.`},
+   [{l:{en:'Pay {inst} via UPI',hi:'UPI se {inst} pay karo'},then:[
+      ['bot',{en:`Payment received. Thank you! Receipt no. SN-3187 attached.`,hi:`Payment mil gaya. Thank you! Receipt no. SN-3187 attached.`}],
+      ['feed',{en:`Instalment 3 of 4 paid by {P} straight from the term summary message.`,hi:`{P} ne term summary message se hi instalment 3 of 4 pay kar diya.`}]]},
+    {l:{en:'Thank you',hi:'Thank you'},then:[
+      ['bot',{en:`Thank you! We will keep you updated after every test.`,hi:`Thank you! Har test ke baad aapko update dete rahenge.`}]]}]]
  ]
 }
 ];
@@ -317,37 +414,46 @@ const S=[
 const chat=$('chat'), reply=$('reply');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let T0={m:0};
-function clock(){T0.m++;const h=9+Math.floor((42+T0.m*3)/60), m=(42+T0.m*3)%60;return h+':'+String(m).padStart(2,'0')}
+function clock(){T0.m++;const mm=42+T0.m*3;return (9+Math.floor(mm/60))+':'+String(mm%60).padStart(2,'0')}
+let rows=[], tiles={}, feedItems=[], taskItems=[];
+const fmtTile=(t,v)=>{if(typeof v!=='number')return v;if(t[3]==='inr')return inr(v);if(t[3]==='of24')return v+' / 24';return v};
 
 function buildTabs(){
-  $('parts').innerHTML=S.map((s,i)=>`<button data-i="${i}" class="${i===cur?'on':''}"><small>${s.part}</small><b>${s.tab}</b></button>`).join('');
-  [...$('parts').children].forEach(b=>b.onclick=()=>{cur=+b.dataset.i;load()});
+  $('parts').innerHTML=S.map((s,i)=>`<button data-i="${i}" class="${i===cur?'on':''}"><small>${s.part}</small><b>${tx(s.tab)}</b><span>${tx(s.sum)}</span></button>`).join('');
+  [...$('parts').children].forEach(b=>b.onclick=()=>{cur=+b.dataset.i;started=true;load()});
+  $('journey').innerHTML=lang==='hi'
+    ?`Ek hi student ko enquiry se results tak follow kar rahe hain: <b>${ctx.S}</b>. Part 1 aur 3 ki chat <b>${first(ctx.S)}</b> ko jaati hai, part 2 aur 4 ki chat unke parent <b>${ctx.P}</b> ko.`
+    :`Following one student, <b>${ctx.S}</b>, from enquiry to results. Chats in parts 1 and 3 go to <b>${first(ctx.S)}</b>. Chats in parts 2 and 4 go to their parent, <b>${ctx.P}</b>.`;
 }
-let rows=[], tiles={};
+function renderPersona(){
+  const s=S[cur]; const name=sub(s.whoName);
+  $('pWho').textContent=(lang==='hi'?'Aap chat dekh rahe hain: ':'You are viewing the chat of: ')+name;
+  $('pRole').textContent=tx(s.role);
+  $('pav').textContent=name.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+}
 function renderTeam(){
   const s=S[cur];
   $('tTitle').textContent=tx(s.team.title); $('tSub').textContent=tx(s.team.sub);
-  $('tiles').innerHTML=s.tiles.map(t=>`<div class="tile"><b id="tl_${t[0]}">${tiles[t[0]]}</b><span>${tx(t[1])}</span></div>`).join('');
+  $('tiles').innerHTML=s.tiles.map(t=>`<div class="tile"><b id="tl_${t[0]}">${fmtTile(t,tiles[t[0]])}</b><span>${tx(t[1])}</span></div>`).join('');
   $('thead').innerHTML='<tr>'+s.cols.map(c=>`<th>${tx(c)}</th>`).join('')+'</tr>';
-  $('tbody').innerHTML=rows.map((r,i)=>{const c=s.chips[r[2]];return `<tr id="r${i}"><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="chip ${c[0]}">${tx(c[1])}</span></td></tr>`}).join('');
+  $('tbody').innerHTML=rows.map((r,i)=>{const c=s.chips[r[2]];return `<tr id="r${i}" class="${r[3]?'me':''}"><td><b>${sub(r[0])}</b></td><td>${sub(r[1])}</td><td><span class="chip ${c[0]}">${tx(c[1])}</span></td></tr>`}).join('');
 }
-let feedItems=[];
-function renderFeed(){
-  $('feed').innerHTML=feedItems.length?feedItems.map(f=>`<li><time>${f.t}</time><span>${tx(f.m)}</span></li>`).join(''):'<li class="empty">'+(lang==='hi'?'Abhi kuch nahi hua. Start dabaiye.':'Nothing yet. Press Start.')+'</li>';
+function renderLists(){
+  $('feed').innerHTML=feedItems.length?feedItems.map(f=>`<li><time>${f.t}</time><span>${tx(f.m)}</span></li>`).join(''):`<li class="empty">${lang==='hi'?'Abhi kuch nahi hua.':'Nothing yet.'}</li>`;
+  $('tasks').innerHTML=taskItems.length?taskItems.map(f=>`<li><span>${tx(f)}</span></li>`).join(''):`<li class="empty">${lang==='hi'?'Abhi koi task nahi. Jab insaan ki zaroorat hogi tab yahan aayega.':'No tasks yet. They appear only when a person is needed.'}</li>`;
   $('feedH').textContent=lang==='hi'?'System ne kya kiya':'What the system did';
-  $('feed').scrollTop=0;
+  $('taskH').textContent=lang==='hi'?'Aapki team ke liye tasks':'Tasks for your team';
 }
 function load(){
   token++;
   const s=S[cur];
-  rows=s.rows.map(r=>r.slice()); tiles={}; s.tiles.forEach(t=>tiles[t[0]]=t[2]); feedItems=[]; T0.m=0;
+  rows=s.rows.map(r=>r.slice()); tiles={}; s.tiles.forEach(t=>tiles[t[0]]=t[2]); feedItems=[]; taskItems=[]; T0.m=0;
   chat.innerHTML=''; reply.innerHTML='<span>'+(started?'...':(lang==='hi'?'Start dabaiye.':'Press Start to begin.'))+'</span>';
-  buildTabs(); renderTeam(); renderFeed();
+  buildTabs(); renderPersona(); renderTeam(); renderLists();
   if(started) run(s.ev,token);
 }
 function addMsg(kind,text){
-  const d=document.createElement('div'); d.className='msg '+kind;
-  d.innerHTML=''; d.textContent=text;
+  const d=document.createElement('div'); d.className='msg '+kind; d.textContent=text;
   const t=document.createElement('span'); t.className='t'; t.textContent=clock()+(kind==='user'?' ✓✓':'');
   d.appendChild(t); chat.appendChild(d); chat.scrollTop=1e6;
 }
@@ -356,9 +462,10 @@ async function run(list,my){
   for(const e of list){
     if(my!==token) return;
     const k=e[0];
-    if(k==='day'){const d=document.createElement('div');d.className='day';d.textContent=tx(e[1]);d.dataset.k='x';chat.appendChild(d);chat.scrollTop=1e6;await sleep(650);}
-    else if(k==='feed'){feedItems.unshift({t:clock(),m:e[1]});renderFeed();await sleep(250);}
-    else if(k==='stat'){tiles[e[1]]=typeof e[2]==='number'&&typeof tiles[e[1]]==='number'?tiles[e[1]]+e[2]:e[2];const el=$('tl_'+e[1]);if(el)el.textContent=tiles[e[1]];}
+    if(k==='day'){const d=document.createElement('div');d.className='day';d.textContent=tx(e[1]);chat.appendChild(d);chat.scrollTop=1e6;await sleep(650);}
+    else if(k==='feed'){feedItems.unshift({t:clock(),m:e[1]});renderLists();await sleep(250);}
+    else if(k==='task'){taskItems.unshift(e[1]);renderLists();await sleep(250);}
+    else if(k==='stat'){const d=typeof e[2]==='function'?e[2]():e[2];tiles[e[1]]=(typeof d==='number'&&typeof tiles[e[1]]==='number')?tiles[e[1]]+d:d;const t=s.tiles.find(x=>x[0]===e[1]);const el=$('tl_'+e[1]);if(el)el.textContent=fmtTile(t,tiles[e[1]]);}
     else if(k==='row'){rows[e[1]][2]=e[2];renderTeam();const tr=$('r'+e[1]);if(tr)tr.classList.add('flash');}
     else if(k==='user'){await sleep(700);if(my!==token)return;addMsg('user',tx(e[1]));}
     else if(k==='bot'){
@@ -374,7 +481,7 @@ async function run(list,my){
   }
   if(my===token&&list===s.ev){
     reply.innerHTML='<span>'+(lang==='hi'?'Ye part khatam. Agla part chuniye.':'End of this part. Pick the next one.')+'</span>';
-    const nxt=S[cur+1]; if(nxt){const b=document.createElement('button');b.textContent=(lang==='hi'?'Agla: ':'Next: ')+nxt.tab;b.onclick=()=>{cur++;load()};reply.appendChild(b)}
+    const nxt=S[cur+1]; if(nxt){const b=document.createElement('button');b.textContent=(lang==='hi'?'Agla: ':'Next: ')+tx(nxt.tab);b.onclick=()=>{cur++;load()};reply.appendChild(b)}
   }
 }
 function choose(opts,my){
@@ -389,13 +496,33 @@ function choose(opts,my){
 }
 
 /* ---------- UI ---------- */
-let started=false;
+function applyPersonalise(){
+  ctx.S=$('inS').value.trim()||'Aarav Verma';
+  ctx.P=$('inP').value.trim()||'Rajesh Verma';
+  ctx.c=$('inC').value;
+  started=true; load();
+}
 $('startBtn').onclick=()=>{started=true;$('demo').scrollIntoView();load()};
 $('restart').onclick=()=>{started=true;load()};
+$('apply').onclick=applyPersonalise;
+['inS','inP'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')applyPersonalise()}));
+$('inC').onchange=applyPersonalise;
 $('lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;[...$('lang').children].forEach(x=>x.classList.toggle('on',x===b));load()};
 $('auto').onclick=()=>{auto=!auto;$('auto').classList.toggle('on',auto)};
-$('mob').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;[...$('mob').children].forEach(x=>x.classList.toggle('on',x===b));$('phoneCol').classList.toggle('hide',view!=='phone');$('teamCol').classList.toggle('hide',view!=='team')};
-(function(){const m=matchMedia('(max-width:960px)');const f=()=>{if(!m.matches){$('phoneCol').classList.remove('hide');$('teamCol').classList.remove('hide')}else{$('phoneCol').classList.toggle('hide',view!=='phone');$('teamCol').classList.toggle('hide',view!=='team')}};m.addEventListener('change',f);f()})();
+$('mob').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;[...$('mob').children].forEach(x=>x.classList.toggle('on',x===b));syncView()};
+function syncView(){const mobile=matchMedia('(max-width:960px)').matches;$('phoneCol').classList.toggle('hide',mobile&&view!=='phone');$('teamCol').classList.toggle('hide',mobile&&view!=='team')}
+matchMedia('(max-width:960px)').addEventListener('change',syncView);syncView();
+
+/* ROI */
+function roi(){
+  const v=id=>Math.max(0,parseFloat($(id).value)||0);
+  const extra=v('rE')*v('rU')/100;
+  $('oA').textContent=extra.toFixed(1);
+  $('oR').textContent=inr(extra*12*v('rF'));
+  $('oH').textContent=Math.round((v('rE')*4*2+v('rS')*3*1)/60);
+}
+['rE','rC','rF','rU','rS'].forEach(id=>$(id).addEventListener('input',roi));roi();
+
 load();
 </script>
 </body>
