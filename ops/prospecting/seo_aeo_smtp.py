@@ -1,6 +1,7 @@
 import json, smtplib, subprocess, random, string, socket
 from concurrent.futures import ThreadPoolExecutor
-S="data/prospects/raw"
+import os
+S=os.environ.get("SEO_RAW","data/prospects/raw")
 rows=json.load(open(S+"/enriched.json"))
 FREE=("gmail.com","yahoo.com","outlook.com","hotmail.com","icloud.com","aol.com","bigpond.com","live.com","msn.com")
 mxc={}

@@ -3,7 +3,8 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse, urljoin
 import urllib.request, ssl
 
-S = "data/prospects/raw"
+import os
+S = os.environ.get("SEO_RAW", "data/prospects/raw")
 places = json.load(open(S + "/places.json"))
 ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36"}
