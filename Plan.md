@@ -568,3 +568,9 @@ Built decks/services/ (Aperture_Services_Deck_v1.pdf, 14 pages, no pricing) cove
 - Result: 425 passed filter, 332 sites reachable, 172 leads with a usable email. 44 are A (mailbox verified), 82 B (published on their site, domain is catch-all), 46 C (gmail or unverifiable). Invalid mailboxes dropped. File: data/prospects/seo_aeo_remodelers_us_au_2026-12-09.csv (gitignored). Scripts: ops/prospecting/seo_aeo_enrich.py, seo_aeo_smtp.py.
 - Apify free cap: $3.99 of $5 used this cycle (resets 2027-01-05), so one more US/AU batch is possible now.
 - Next: user reviews top leads, we write the SEO/AEO email (use DezinePro proof) and a per-lead audit line from the gaps column; send small daily volume from a warmed Gmail/Workspace mailbox, A first, B next, C last.
+
+## SEO/AEO outreach sending (2026-12-09)
+- 126 Gmail drafts created by 6 Haiku agents (tiers A and B; tier C held back). Email format: #3 for "AI automation agency Gurugram", DezinePro +42% impressions in 4 weeks (user-supplied figures), one personalised site-gap line, Calendly CTA, signed Sanidhya / Aperture Studio. No free report offer.
+- Decision: all sends happen on 2026-12-09 (US) and the AU morning of 2026-12-10, in each recipient's local business hours (US 9:30-15:30 local, AU 9:05-11:25 local), random minutes, one unique minute each. Queue: data/prospects/send_queue.json, built by ops/prospecting/seo_aeo_build_queue.py.
+- Sender: scheduled task aperture-seo-outreach-sender (every 10 min) sends due drafts via Gmail send_message(draftId) and marks the queue. Runs only while the app is open and the Mac is awake (needed until about 08:30 IST on 10 Dec for the AU sends).
+- Next: watch replies, check bounces in Gmail, follow-up sequence after 4 days, tier C (46) only if bounce rate is low.
