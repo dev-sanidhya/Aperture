@@ -141,7 +141,7 @@ S.append(f'''<section class="s">{hd("Price")}
 <div class="split" style="justify-content:space-between;align-items:flex-start"><div style="width:720px"><div class="ey">Price</div>
 <h2 style="font-size:84px">One monthly<br><span class="hl">retainer.</span></h2>
 <div class="big" style="font-size:150px;line-height:1;margin-top:50px">₹30,000</div>
-<p style="font-size:30px;color:var(--gray);margin-top:8px">per month, plus GST</p>
+<p style="font-size:30px;color:var(--gray);margin-top:8px">per month</p>
 <p style="font-size:27px;margin-top:36px;line-height:1.35">About the cost of one counsellor. But it works nights, Sundays, and for every student at once.</p></div>
 <div class="box" style="width:960px;padding:40px 44px"><div class="mono or" style="font-size:20px;margin-bottom:10px">What is included</div>{its}
 <p style="font-size:21px;color:var(--gray);margin-top:22px;line-height:1.4">WhatsApp message charges are paid to Meta directly. Extra call minutes ₹10 each.</p></div></div>{ft(11,"Aperture")}</section>''')
