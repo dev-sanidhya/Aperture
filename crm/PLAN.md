@@ -916,3 +916,7 @@ Goal from Sanidhya: stop losing leads by neglect, see leads as flowcharts / time
 ## 41. Jas back to original replies (2026-12-08)
 - Daily and Sunday updates restored to the original full text format (pre-#35), text only. "Short by default" rule removed; CRM chat cap kept only for Diksha.
 - Pictures only when a founder asks or mentions one (chart, flowchart, timeline, picture...); never in updates. Tested: "which leads are we losing" = text only, "show me the pipeline flowchart" = picture.
+
+## 42. Claude token revoked and replaced (2026-12-10)
+- 06:38 UTC: every Jas run failed with "OAuth token revoked" (Claude subscription token). CRM/DB were fine; the generic error blamed the CRM, now it names the Claude login (d09cb10).
+- Sanidhya made a new token with the desktop app bundled CLI (claude setup-token); installed on Render (redeployed), bot/.env and the GitHub secret. Local test answered (424 leads). claude CLI is not on PATH: use "~/Library/Application Support/Claude/claude-code/<ver>/<hash>/claude.app/Contents/MacOS/claude" or npm i -g @anthropic-ai/claude-code.
