@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Go Study Overseas x Aperture · After the yes, on autopilot</title>
-<meta name="description" content="Interactive demo: how an AI agent and your team work together on every student, from the first confirmation call to the day they fly.">
+<meta name="description" content="Interactive demo: how an AI agent and your team work together on every student, from the day they join to the day they fly.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -54,7 +54,7 @@ h1,h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spa
 .ib{padding:8px 14px;border:2px solid #4a463f;background:var(--dk2);color:#eee;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .ib:hover{border-color:#F2EEE7}
 .ib.on{background:var(--or);color:var(--ink);border-color:var(--or)}
-.parts{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-bottom:14px}
+.parts{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:14px}
 .parts button{position:relative;text-align:left;padding:9px 9px 11px;border:2px solid #3a3731;background:var(--dk2);color:#ddd;cursor:pointer;overflow:hidden;font-family:inherit;min-height:62px}
 .parts button small{display:block;font-family:'JetBrains Mono';font-size:10px;color:#8a857c;margin-bottom:2px}
 .parts button b{font-size:12.5px;font-weight:700;line-height:1.2;display:block}
@@ -224,15 +224,15 @@ h1,h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spa
   <div>
    <div class="ey mono">Demo for Go Study Overseas, Indore</div>
    <h1>After the student says yes, <span class="hl">the follow-up runs itself.</span></h1>
-   <p>Your Meta ads and lead qualifying are already automated. This is the next part: an AI agent that calls new leads to confirm them, then looks after every student on WhatsApp until they fly. Your team only steps in for the decisions.</p>
+   <p>Your Meta ads and lead qualifying are already automated. This is the next part: once a student joins, an AI agent looks after them on WhatsApp until they fly. Your team only steps in for the decisions.</p>
    <div class="row"><a class="btn" href="#demo" onclick="startDemo()">▶ Watch one student's journey</a><a class="btn alt" href="#who">Who does what</a></div>
-   <small>About 4 minutes. Plays on its own. All names and numbers are sample data.</small>
+   <small>About 3 minutes. Plays on its own. All names and numbers are sample data.</small>
   </div>
   <div class="box flowmini">
    <div class="mono" style="margin-bottom:8px">Where this fits</div>
    <div class="st"><span class="tag done">ALREADY LIVE</span>Meta ad lead comes in</div>
    <div class="st"><span class="tag done">ALREADY LIVE</span>Lead is qualified, team is told</div>
-   <div class="st"><span class="tag new">NEW</span>AI voice agent calls to confirm and book a visit</div>
+   <div class="st"><span class="tag done">YOUR TEAM</span>Counsellor meets the student, they join</div>
    <div class="st"><span class="tag new">NEW</span>Fees, documents, resume check, SOP, applications</div>
    <div class="st"><span class="tag new">NEW</span>Offer, deposit, visa, flight, review</div>
   </div>
@@ -242,7 +242,7 @@ h1,h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spa
 <section class="sec" id="demo" style="padding-top:20px">
  <div class="wrap">
   <div class="ey mono">Live demo</div>
-  <h2>Follow <span class="hl">Riya</span> from first call to flight</h2>
+  <h2>Follow <span class="hl">Riya</span> from joining to flight</h2>
   <p class="lead">Left: what the student sees on her phone. Right: what your team sees. The strip on the right always shows who is doing the work at that moment: the student, the AI agent, or your team.</p>
   <div class="player">
    <div class="ctl">
@@ -299,7 +299,7 @@ h1,h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spa
   <p class="lead">Simple rule: the AI does the repeat work, your team makes the decisions. Every message, document and decision shows up in one place, so anyone in the team can open a student's file and see where things stand.</p>
   <div class="who3">
    <div class="box"><span class="badge" style="background:#25d366">THE STUDENT</span><h3>Just chats on WhatsApp</h3><ul><li>Sends documents as photos or PDFs</li><li>Answers questions, even as voice notes</li><li>Pays from a link</li><li>Gets told what is next, every time</li><li>No app, no portal, no login</li></ul></div>
-   <div class="box"><span class="badge" style="background:var(--or)">THE AI AGENT</span><h3>Does the chasing</h3><ul><li>Calls new leads in minutes to confirm and book a visit</li><li>Sends checklists and collects documents</li><li>Checks each document and asks again if something is wrong</li><li>Reads the resume and prepares a profile summary</li><li>Sends payment, deadline and visa reminders</li><li>Keeps student and parents updated</li></ul></div>
+   <div class="box"><span class="badge" style="background:var(--or)">THE AI AGENT</span><h3>Does the chasing</h3><ul><li>Sends checklists and collects documents</li><li>Checks each document and asks again if something is wrong</li><li>Reads the resume and prepares a profile summary</li><li>Sends payment, deadline and visa reminders</li><li>Keeps student and parents updated</li></ul></div>
    <div class="box"><span class="badge" style="background:var(--ink);color:#fff">YOUR TEAM</span><h3>Makes the calls</h3><ul><li>Meets the student and closes</li><li>Approves the university list (one tap)</li><li>Writes the final SOP</li><li>Submits applications and the visa file</li><li>Steps in whenever the AI flags something</li></ul></div>
   </div>
   <div class="rule">If the AI is not sure about anything, it does not guess. It tells the student "let me check with your counsellor" and sends the question to your team.</div>
@@ -337,7 +337,7 @@ h1,h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spa
   <div class="cvx">
    <div class="box"><h4>1. Student sends CV</h4><div class="paper"><b>Riya Sharma</b><br>B.Tech CSE, 2025 · CGPA 7.8<br><i></i>Data Analyst, 14 months<br><i></i>IELTS 6.5 (W 6.0)<br><i></i><i style="width:60%"></i></div></div>
    <div class="ar">→</div>
-   <div class="box"><h4>2. AI pulls out the facts</h4><ul><li>Degree: B.Tech CSE</li><li>Score: 7.8 CGPA</li><li>Work: 14 months</li><li>English: 6.5, writing 6.0</li><li>Gaps: none</li><li>Budget: 30 to 35 lakh (from the call)</li></ul></div>
+   <div class="box"><h4>2. AI pulls out the facts</h4><ul><li>Degree: B.Tech CSE</li><li>Score: 7.8 CGPA</li><li>Work: 14 months</li><li>English: 6.5, writing 6.0</li><li>Gaps: none</li><li>Budget: 30 to 35 lakh</li></ul></div>
    <div class="ar">→</div>
    <div class="box"><h4>3. Checks your rules, suggests</h4><ul><li>✓ Fits most UK MS entry needs</li><li>⚠ Some universities want 6.5 in writing</li><li>Suggests 5 universities: 2 reach, 2 match, 1 safe</li><li><b>Counsellor approves or edits</b></li></ul></div>
   </div>
@@ -351,16 +351,15 @@ h1,h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spa
   <p class="lead">Move the sliders to your real numbers. The starting values are our estimates, not your data.</p>
   <div class="roi">
    <div>
-    <div class="sl"><label>Qualified leads a month <b id="vL"></b></label><input type="range" id="sL" min="50" max="600" step="10" value="150"><small>The leads your team calls today to confirm.</small></div>
     <div class="sl"><label>Students who enrol a month <b id="vE"></b></label><input type="range" id="sE" min="5" max="100" step="1" value="20"></div>
     <div class="sl"><label>Average revenue per student <b id="vR"></b></label><input type="range" id="sR" min="20000" max="200000" step="5000" value="60000"><small>Your service fee plus any university commission.</small></div>
     <div class="sl"><label>Monthly salary of one counsellor <b id="vS"></b></label><input type="range" id="sS" min="15000" max="60000" step="1000" value="25000"></div>
-    <p style="font-size:13px;color:var(--gray);margin-top:10px">Our assumptions: calling every lead within minutes turns 1 extra lead in 100 into a student. Steady follow-up saves half of the students who drop out after enrolling (we assume 1 in 10 drop out today). The AI saves about 6 hours of chasing per student and 15 minutes per confirmation call.</p>
+    <p style="font-size:13px;color:var(--gray);margin-top:10px">Our assumptions: steady follow-up saves half of the students who drop out after joining (we assume 1 in 10 drop out today). The AI saves about 6 hours of chasing per student. Asking every student for a referral brings 1 new student for every 40 who join.</p>
    </div>
    <div class="res box" style="padding:24px">
-    <div class="rr"><span>Extra students from fast confirmation calls</span><b id="r1"></b></div>
     <div class="rr"><span>Students kept who would have dropped out</span><b id="r2"></b></div>
     <div class="rr"><span>Team time freed (<span id="hrs"></span> hours a month)</span><b id="r3"></b></div>
+    <div class="rr"><span>New students from referrals</span><b id="r1"></b></div>
     <div class="tot"><span>Estimated value each month</span><b id="rt"></b></div>
     <div class="x"><span id="rx"></span> <span style="font-size:20px;font-family:Archivo">the monthly fee</span></div>
    </div>
@@ -380,14 +379,13 @@ h1,h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spa
   <div class="box" style="padding:26px">
    <div class="mono" style="margin-bottom:6px">What is included</div>
    <ul>
-    <li>AI voice agent that calls every qualified lead to confirm and book a visit (1,000 call minutes a month)</li>
-    <li>WhatsApp AI agent for every enrolled student, from fees to flight</li>
+        <li>WhatsApp AI agent for every enrolled student, from fees to flight</li>
     <li>Document checks and resume summaries, with counsellor approval</li>
     <li>Payment, deadline and visa reminders, plus parent updates</li>
     <li>Team dashboard: every student, every stage, in one place</li>
     <li>Setup from your team's answers, and monthly updates as your process changes</li>
    </ul>
-   <p style="font-size:13px;color:var(--gray);margin-top:14px">WhatsApp message charges are paid to Meta directly, at actual cost. Extra call minutes ₹10 each.</p>
+   <p style="font-size:13px;color:var(--gray);margin-top:14px">WhatsApp message charges are paid to Meta directly, at actual cost.</p>
   </div>
  </div>
 </section>
@@ -405,7 +403,7 @@ h1,h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spa
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let speed=1,playing=true,cur=0,token=0,fast=false,waitApprove=null;
-const STAGES=['Confirm call','Welcome and fee','Documents','Resume check','SOP and LORs','Applications','Offer and deposit','Visa','Fly and after'];
+const STAGES=['Welcome and fee','Documents','Resume check','SOP and LORs','Applications','Offer and deposit','Visa','Fly and after'];
 
 /* ---------- dashboard state ---------- */
 let S;
@@ -452,38 +450,10 @@ function setRow(list,name,st,txt){const r=list.find(x=>x[0]===name);if(r){r[1]=s
 // actions: ['cap',who,text] ['bot',text] ['user',text] ['doc',name,meta,isImg] ['voice',len] ['day',text]
 // ['call',a|s,text] ['callon'] ['calloff'] ['ai',text] ['team',text] ['par',text] ['set',fn] ['approve'] ['w',ms]
 const SC=[
- {title:'Confirm call',focus:'call',a:[
-  ['cap','ai','Riya filled the Meta form and was qualified by your current system. Within 4 minutes, the AI voice agent calls her. No one in your team has to dial.'],
-  ['callon'],
-  ['call','a','Hi Riya, this is Aanya calling from Go Study Overseas. You asked about studying in the UK. Is this a good time?'],
-  ['call','s','Haan, yes, tell me.'],
-  ['set',()=>{S.call={i:'Confirmed, wants to go'}}],
-  ['call','a','Great. Which course, and which intake are you aiming for?'],
-  ['call','s','MS in Data Science, September 2027.'],
-  ['set',()=>{S.call.c='MS Data Science, Sep 2027'}],
-  ['call','a','Have you taken IELTS or PTE yet?'],
-  ['call','s','IELTS, I got 6.5.'],
-  ['set',()=>{S.call.e='IELTS 6.5'}],
-  ['call','a','Good. And roughly what budget is the family planning, including living costs?'],
-  ['call','s','Around 30 to 35 lakh.'],
-  ['set',()=>{S.call.b='30 to 35 lakh'}],
-  ['call','a','Perfect. Our counsellor Neha can meet you this Saturday at 11 am at our office, or on a video call. Which is better?'],
-  ['call','s','Office is fine. Saturday.'],
-  ['call','a','Done. I am sending the location on WhatsApp now. See you Saturday!'],
-  ['set',()=>{S.call.n='Office visit, Sat 11:00 ✓'}],
-  ['ai','Called Riya 4 min after qualifying. Visit booked. Summary saved.'],
-  ['cap','ai','The AI writes the call summary into Riya\'s file, books the visit and sends her a WhatsApp confirmation. Neha gets a task.'],
-  ['calloff'],
-  ['bot','Hi Riya! 👋 Your visit is booked.\n\n📅 Saturday, 11:00 am\n👩 With counsellor Neha\n📍 Location: (map pin)\n\nPlease bring your marksheets if you have them handy.'],
-  ['day','Saturday, 8:00 am'],
-  ['bot','Good morning Riya! Reminder: see you at 11:00 today with Neha. Reply 1 if you are coming, 2 to reschedule.'],
-  ['user','1'],
-  ['ai','Sent visit reminder. Riya confirmed.'],
-  ['cap','team','Riya visits the office. Neha does the counselling and Riya signs up. This part stays human.'],
-  ['team','Neha met Riya. Marked her as Enrolled (1 tap).'],
- ]},
  {title:'Welcome and fee',focus:'pay',a:[
-  ['cap','ai','The moment Neha taps "Enrolled", the AI takes over the follow-up. It welcomes Riya, explains what happens next, and sends the fee link.'],
+  ['cap','team','Riya was qualified by your current system. Neha met her and Riya decided to join. Neha taps "Enrolled" in Riya\'s file. That is the only thing she has to do.'],
+  ['team','Neha met Riya. Marked her as Enrolled (1 tap).'],
+  ['cap','ai','From here, the AI takes over the follow-up. It welcomes Riya, explains what happens next, and sends the fee link.'],
   ['set',()=>{S.pay=[['Service fee, part 1 (sample)','due','₹25,000 due']]}],
   ['bot','Welcome to Go Study Overseas, Riya! 🎓\n\nHere is what happens next:\n1. Fee confirmation\n2. Send your documents here\n3. We shortlist universities\n4. SOP and letters\n5. Applications, offer, visa ✈\n\nI will guide you at every step. Neha is your counsellor.'],
   ['bot','Your service fee (part 1) is ₹25,000.\nPay here: gso.pay/riya (sample link)'],
@@ -539,7 +509,7 @@ const SC=[
   ['bot','Got your CV ✓ Neha will share your university list within 24 hours.'],
   ['cap','ai','The AI reads the CV like a trained counsellor would: it pulls out the facts and puts them next to everything else Riya already sent.'],
   ['set',()=>{S.profile={facts:[['Degree','B.Tech CSE, 2025'],['Score','7.8 CGPA']]}}],['w',700],
-  ['set',()=>{S.profile.facts.push(['Work','Data Analyst, 14 months'],['English','IELTS 6.5, writing 6.0'],['Gaps','None'],['Budget','30 to 35 lakh (from call)'])}],
+  ['set',()=>{S.profile.facts.push(['Work','Data Analyst, 14 months'],['English','IELTS 6.5, writing 6.0'],['Gaps','None'],['Budget','30 to 35 lakh'])}],
   ['ai','Read CV. Profile summary ready.'],
   ['cap','ai','Then it checks your team\'s own shortlisting rules and suggests universities. It also flags anything risky, like the writing score.'],
   ['set',()=>{S.profile.flag='Writing 6.0: some universities ask for 6.5 in every part. Leeds and Glasgow are fine with 6.0.';S.profile.list=[['University of Glasgow','Reach'],['University of Leeds','Reach'],['University of Birmingham','Match'],['University of Sheffield','Match'],['Coventry University','Safe']]}],
@@ -649,7 +619,7 @@ const SC=[
   ['bot','Thank you! And if a friend is planning to study abroad, send them our number. We will take good care of them 🙂'],
   ['user','My cousin wants Canada, sharing now'],
   ['ai','Review received. Referral lead created and sent to the team.'],
-  ['cap','ai','One student, nine stages. Your team made the decisions. The AI did everything in between, for every student at the same time.'],
+  ['cap','ai','One student, eight stages. Your team made the decisions. The AI did everything in between, for every student at the same time.'],
  ]},
 ];
 // stage index per scene
@@ -726,18 +696,18 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){startDemo();o.disconnec
 /* ---------- ROI ---------- */
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 function roi(){
- const L=+$('sL').value,E=+$('sE').value,R=+$('sR').value,Sal=+$('sS').value,FEE=30000;
- $('vL').textContent=L;$('vE').textContent=E;$('vR').textContent=inr(R);$('vS').textContent=inr(Sal);
- const s1=L*0.01,v1=s1*R;
+ const E=+$('sE').value,R=+$('sR').value,Sal=+$('sS').value,FEE=30000;
+ $('vE').textContent=E;$('vR').textContent=inr(R);$('vS').textContent=inr(Sal);
+ const s1=E*0.025,v1=s1*R;
  const s2=E*0.10*0.5,v2=s2*R;
- const hrs=E*6+L*0.25,v3=hrs/160*Sal;
+ const hrs=E*6,v3=hrs/160*Sal;
  const t=v1+v2+v3;
  $('r1').textContent=s1.toFixed(1)+' students · '+inr(v1);
  $('r2').textContent=s2.toFixed(1)+' students · '+inr(v2);
  $('hrs').textContent=Math.round(hrs);$('r3').textContent=inr(v3);
  $('rt').textContent=inr(t);$('rx').textContent=(t/FEE).toFixed(1)+'x';
 }
-['sL','sE','sR','sS'].forEach(id=>$(id).oninput=roi);roi();
+['sE','sR','sS'].forEach(id=>$(id).oninput=roi);roi();
 </script>
 </body>
 </html>
