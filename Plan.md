@@ -587,3 +587,13 @@ Built decks/services/ (Aperture_Services_Deck_v1.pdf, 14 pages, no pricing) cove
 - ROI (all assumptions, labelled): 150 enquiries a month, project margin 2,00,000. Meta 1,24,400 (5.6x), +workflow 1,33,400 (4.0x), +voice 2,13,400 (4.8x). Replace with the studio's real numbers on the call.
 - Committed locally, not pushed (public repo rule for decks).
 - (same day, later) Deck v1 now 12 pages: added a CRM slide (leads sorted hot/warm/cold/not a fit, ranked by priority, team alerted on WhatsApp for hot leads, "nothing gets lost") and rewrote the value slide as 4 plain tiles (Fast, Nothing lost, Right clients, Less work). ROI and pricing unchanged. Committed locally, not pushed.
+
+### 2026-12-10 - Go Study Overseas demo and deck
+- Context: demo call with Go Study Overseas (Indore, study abroad admissions) went badly because we could not explain the flow. Their Meta ads to qualification part is already automated. We pitched automating everything after that (follow-up, documents, resume check, coordination) plus an AI voice agent that calls qualified leads to confirm and close instead of the team.
+- Demo (live): https://aperture-gostudyoverseas-demo.vercel.app (Vercel project aperture-gostudyoverseas-demo, same team as the DCICI demo). Source `demos/go-study-overseas/index.html`, single file, preview config `gso-demo` on port 3021. Self-playing 9-step journey of one sample student (confirm call, welcome and fee, documents, resume check with counsellor approval, SOP and LORs, applications, offer and deposit, visa with funds check, fly and after). Phone on the left, team screen on the right with a Student / AI agent / Your team strip showing who acts. Sections below: who does what, "your team is the knowledge base" (questionnaire, playbook, 2-week review), how the AI reads a resume, ROI calculator, price, next step.
+- Deck: `decks/go-study-overseas/Aperture_Go_Study_Overseas_Deck_v1.pdf` (12 pages, generator `source/build.py`, Indore Solar theme).
+- Pricing picked: Rs 30,000 a month plus GST (user gave 25-30K). Includes voice agent with 1,000 call minutes, extra minute Rs 10, WhatsApp fees at Meta cost. No setup fee mentioned (open decision).
+- ROI defaults (my assumptions, labelled): 150 qualified leads, 20 enrolments, Rs 60,000 per student, Rs 25,000 counsellor salary -> about Rs 1,74,600 a month, 5.8x.
+- Company not found online under that name; no client facts used beyond name and city. All student data is sample.
+- Committed locally, not pushed (deck rule for the public repo). Demo is public on Vercel (noindex).
+- Next: Sanidhya reviews; decide setup fee; send demo link and deck to the client; book the questionnaire session.

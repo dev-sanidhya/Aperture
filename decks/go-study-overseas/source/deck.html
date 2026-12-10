@@ -1,0 +1,208 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Aperture for Go Study Overseas</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"><style>
+@page{size:1920px 1080px;margin:0}
+:root{--cream:#F2EEE7;--card:#FAF8F3;--ink:#0B0B0A;--or:#F26A21;--gray:#55514B;--dk:#151512}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink)}
+body{font-family:'Archivo',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.s{width:1920px;height:1080px;position:relative;overflow:hidden;break-after:page;page-break-after:always;background:var(--cream);color:var(--ink);padding:150px 104px 0}
+.s.dark{background:var(--ink);color:#F2EEE7}
+.hd,.ft{position:absolute;left:104px;right:104px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.16em;text-transform:uppercase}
+.hd{top:44px;color:#5b564f}.ft{bottom:44px;color:#5b564f}
+.hd b{color:var(--ink);font-weight:700}.dark .hd b{color:#fff}.dark .hd,.dark .ft{color:#8a857c}
+.ey{display:flex;align-items:center;gap:18px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-bottom:22px}
+.ey:before{content:"";width:36px;height:4px;background:var(--or)}
+h1,h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:-.01em;line-height:1.04}
+h2{font-size:100px}
+.hl{background:var(--or);color:var(--ink);padding:0 16px;margin-left:-16px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.or{color:var(--or)}
+.sub{font-size:32px;line-height:1.4;color:var(--gray);margin-top:26px;max-width:1000px}
+.dark .sub{color:#cfc9bf}
+.box{background:var(--card);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.dark .box{background:var(--dk);border-color:#F2EEE7;box-shadow:10px 10px 0 var(--or)}
+.mono{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em}
+.ico{width:64px;height:64px;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;flex:none;background:transparent}
+.ico svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico.f{background:var(--or)}
+.dark .ico{border-color:#F2EEE7}
+.dark .ico.f{border-color:var(--ink)}
+.li{display:flex;gap:26px;align-items:center;margin-bottom:26px}
+.li h3{font-size:36px;font-weight:700;line-height:1.1}
+.li p{font-size:26px;color:var(--gray);margin-top:4px}
+.dark .li p{color:#bdb7ad}
+.split{display:flex;gap:80px;align-items:flex-start;margin-top:10px}
+.cols{display:grid;gap:28px;margin-top:56px}
+.big{font-family:'Archivo Black',sans-serif;line-height:1}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px;letter-spacing:.12em;padding:6px 14px;border:2.5px solid var(--ink);text-transform:uppercase}
+.tag.o{background:var(--or)}
+.chip{font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.1em;text-transform:uppercase;border:3px solid var(--ink);padding:14px 22px;background:var(--card)}
+.win{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:3px solid var(--ink);font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.12em;text-transform:uppercase}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.dot.o{background:var(--or)}.dot.r{border:3px solid var(--ink);background:none}
+.bb{background:#F2EEE7;color:var(--ink);padding:18px 24px}
+.ba{border:3px solid var(--or);background:#2a1c12;padding:16px 24px}
+.bl{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:16px}
+.bt{font-size:26px;line-height:1.3;margin-top:6px}
+.ban{position:absolute;left:30px;right:30px;background:var(--or);color:var(--ink);padding:16px 24px;display:flex;gap:16px;align-items:center;font-weight:700;font-size:28px}
+.ban .ico{width:46px;height:46px;border-color:var(--ink);color:var(--ink)}.ban .ico svg{width:26px;height:26px}
+.cap{position:absolute;left:30px;bottom:26px;font-size:17px;color:#8a857c}
+.row{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:2px solid #cfc9be;font-size:27px}
+.dark .row{border-color:#3a3731}
+.st{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:18px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border:2.5px solid var(--ink);white-space:nowrap}
+.st.o{background:var(--or)}.st.k{background:var(--ink);color:#fff}
+.dark .st{border-color:#F2EEE7}.dark .st.o{border-color:var(--or);color:var(--ink)}
+table{border-collapse:collapse;width:100%}th{font-family:'JetBrains Mono',monospace;font-size:18px;letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:14px 26px;border-bottom:3px solid var(--ink);color:var(--gray)}
+td{font-size:27px;padding:15px 26px;border-bottom:2px solid #cfc9be}tr.me td{background:var(--or);font-weight:700}
+.step{padding:34px}.step .n{font-family:'JetBrains Mono',monospace;font-size:19px;color:var(--or);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.step h3{font-family:'Archivo Black',sans-serif;font-size:42px;text-transform:uppercase;margin:16px 0 14px;line-height:1.05}.step p{font-size:26px;color:var(--gray);line-height:1.35}
+
+.pc{padding:34px 30px;display:flex;flex-direction:column}
+.pc .pn{font-family:'Archivo Black',sans-serif;font-size:76px;line-height:1;color:var(--or)}
+.pc h3{font-size:36px;line-height:1.1;margin:22px 0 14px;font-weight:700}
+.pc p{font-size:25px;line-height:1.35;color:var(--gray)}
+.blk{display:grid;grid-template-columns:90px 1fr 1fr;gap:30px;align-items:center;padding:34px 0;border-bottom:2px solid #3a3731}
+.blk .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:24px;color:var(--or)}
+.blk h3{font-size:36px;font-weight:700;line-height:1.15}
+.blk p{font-size:27px;color:#bdb7ad;line-height:1.35}
+.fx{padding:0;display:flex;flex-direction:column}
+.fx .t{padding:22px 24px;min-height:136px;border-bottom:3px solid var(--ink);background:#e6e0d6}
+.fx .t .mono{font-size:16px;color:var(--gray);font-weight:700}
+.fx .t div:last-child{font-size:25px;margin-top:8px;line-height:1.25;text-decoration:line-through;text-decoration-color:var(--or);text-decoration-thickness:3px}
+.fx .b{padding:24px}
+.fx .b h3{font-size:32px;line-height:1.1;margin:18px 0 10px}
+.fx .b p{font-size:23px;color:var(--gray);line-height:1.3}
+.cmp{display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;border-bottom:2px solid #3a3731;padding:18px 0;font-size:29px}
+.cmp .x{color:#8a857c}.cmp .a{text-align:center;color:var(--or);font-weight:700}.cmp .y{font-weight:700}
+
+.jr{display:grid;grid-template-columns:repeat(9,1fr);gap:14px;margin-top:50px}
+.jr .j{border:3px solid #F2EEE7;padding:20px 16px;min-height:200px;position:relative}
+.jr .j .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:18px;color:#8a857c}
+.jr .j h3{font-size:25px;line-height:1.15;margin-top:12px}
+.jr .j p{font-size:19px;color:#bdb7ad;margin-top:8px;line-height:1.3}
+.jr .j.lk{border-color:var(--or)}
+.jr .j.lk:after{content:"LEAK";position:absolute;left:-3px;right:-3px;bottom:-44px;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;letter-spacing:.14em;background:var(--or);color:var(--ink);padding:6px 0}
+.fig{border-top:3px solid #F2EEE7;padding-top:18px}
+.fig .big{font-size:76px;color:var(--or)}
+.fig p{font-size:23px;color:#d8d2c8;margin-top:10px;line-height:1.3}
+.kb{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.kb .col{background:#e6e0d6;border:3px solid var(--ink);padding:14px;min-height:270px}
+.kb .col .h{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:12px}
+.kb .cd{background:var(--card);border:2.5px solid var(--ink);padding:10px 12px;margin-bottom:10px}
+.kb .cd b{font-size:21px;display:block}
+.kb .cd span{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--gray);letter-spacing:.06em;text-transform:uppercase}
+.kb .cd.al{background:var(--or)}
+.kb .cd.al span{color:var(--ink)}
+.au{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
+.au div{border:3px solid var(--ink);padding:16px 18px;font-size:22px;line-height:1.3;background:var(--card)}
+.au div b{display:block;font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--or);margin-bottom:6px}
+
+.cb{display:flex;flex-direction:column;gap:12px;padding:24px 30px}
+.m{max-width:84%;padding:12px 20px;font-size:23px;line-height:1.3;border:3px solid var(--ink)}
+.m.u{background:var(--card);align-self:flex-end}.m.b{background:var(--or);align-self:flex-start;font-weight:600}
+.m.f{background:#e9f1ff;align-self:flex-end;font-family:'JetBrains Mono',monospace;font-size:20px}
+.dark .m{border-color:#F2EEE7}.dark .m.u{background:#1d1b17}.dark .m.b{border-color:var(--or);color:var(--ink)}
+.rt{display:grid;grid-template-columns:1fr 240px;gap:20px;align-items:center;padding:20px 0;border-bottom:2px solid #3a3731}
+.rt h3{font-size:31px;font-weight:700}.rt p{font-size:21px;color:#bdb7ad;margin-top:6px;line-height:1.3}
+.rt .v{font-family:'Archivo Black',sans-serif;font-size:42px;color:var(--or);text-align:right}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:17px;padding:5px 12px;border:3px solid var(--ink);letter-spacing:.06em}
+.tag.ai{background:var(--or)}.tag.tm{background:var(--ink);color:#F2EEE7}.tag.st{background:#25d366}.tag.old{background:#e3ded4;color:var(--gray);border-color:var(--gray)}
+.jr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 22px}
+.jr .box{padding:18px 26px}
+.jr .n{font-family:'Archivo Black',sans-serif;font-size:30px;color:var(--or)}
+.jr h3{font-size:31px;margin:6px 0 8px}.jr p{font-size:21px;color:var(--gray);line-height:1.3;margin-bottom:12px}
+.w3 .box{padding:34px 32px}
+.w3 h3{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:38px;margin:16px 0 14px;line-height:1.05}
+.w3 .it{font-size:25px;padding:12px 0;border-bottom:2px dashed #cfc9be;line-height:1.25}
+.ck{display:flex;justify-content:space-between;align-items:center;font-size:24px;padding:12px 0;border-bottom:2px solid #cfc9be}
+.ck b{font-family:'JetBrains Mono',monospace;font-size:18px;padding:4px 10px;border:2px solid var(--ink)}
+.ck b.g{background:#bfe8c9}.ck b.r{background:#f6b3a8}.ck b.y{background:#ffe590}
+</style></head><body><svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M9 13h7M9 17h7"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-11"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l6.5 2.5L12 20z"/><path d="M9.5 13 21 3"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="shutter" viewBox="0 0 100 100"><g fill="none" stroke="#0B0B0A" stroke-width="3.6"><circle cx="50" cy="50" r="44"/><path d="M50 32l15.6 9v18L50 68 34.4 59V41z"/><path d="M50 6c7 12 10 19 12 26"/><path d="M88 28 68 40"/><path d="M88 72 68 60"/><path d="M50 94c-7-12-10-19-12-26"/><path d="M12 72l20-12"/><path d="M12 28l20 12"/></g><circle cx="50" cy="50" r="3.6" fill="#0B0B0A"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3 18l3 3 6.2-6.2a4 4 0 0 0 5.3-5.3L15 12l-3-3z"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.4 4.2 1.1 6.1L12 16.8 6.5 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
+</defs></svg><section class="s dark" style="padding:0"><div class="hd"><b>Aperture</b><span>Prepared for Go Study Overseas, Indore</span><span>aperturecm.in</span></div>
+<div style="position:absolute;left:104px;top:190px;width:1250px"><div class="ey">For Go Study Overseas</div>
+<h1 style="font-size:104px;line-height:.98;color:#F2EEE7">AFTER THE STUDENT<br>SAYS YES,<br><span class="or">IT RUNS ITSELF.</span></h1>
+<p style="font-size:34px;line-height:1.4;color:#d8d2c8;margin-top:36px;width:980px">An AI agent that confirms new leads on a call, then looks after every student on WhatsApp until they fly. Your team only makes the decisions.</p></div>
+<div style="position:absolute;right:-200px;top:90px;width:800px;height:800px;background:var(--or);transform:rotate(7deg);display:flex;align-items:center;justify-content:center"><svg style="width:640px;height:640px;transform:rotate(-7deg)"><use href="#shutter"/></svg></div>
+<div class="ft"><span>Live demo: aperture-gostudyoverseas-demo.vercel.app</span><span>December 2026</span></div></section><section class="s"><div class="hd"><b>Aperture</b><span>Where this fits</span><span>aperturecm.in</span></div><div class="ey">Where this fits</div>
+<h2>You automated the start.<br><span class="hl">We automate the rest.</span></h2>
+<div class="cols" style="grid-template-columns:repeat(5,1fr);margin-top:70px"><div class="box step" style="padding:26px 24px;opacity:.6"><span class="tag old">ALREADY LIVE</span><h3 style="font-size:34px;margin:22px 0 10px">Meta ad lead</h3><p>Comes in from your ads</p></div><div class="box step" style="padding:26px 24px;opacity:.6"><span class="tag old">ALREADY LIVE</span><h3 style="font-size:34px;margin:22px 0 10px">Qualified</h3><p>Team is told</p></div><div class="box step" style="padding:26px 24px"><span class="tag ai">NEW</span><h3 style="font-size:34px;margin:22px 0 10px">Confirm call</h3><p>AI voice agent calls and books a visit</p></div><div class="box step" style="padding:26px 24px"><span class="tag ai">NEW</span><h3 style="font-size:34px;margin:22px 0 10px">After the yes</h3><p>Fees, documents, resume, SOP, applications</p></div><div class="box step" style="padding:26px 24px"><span class="tag ai">NEW</span><h3 style="font-size:34px;margin:22px 0 10px">Until they fly</h3><p>Offer, deposit, visa, travel, review</p></div></div>
+<p class="sub" style="margin-top:56px">Today your team takes over after qualifying. That is where most of the hours go.</p><div class="ft"><span>Aperture</span><span>02</span></div></section><section class="s" style="padding-top:150px"><div class="hd"><b>Aperture</b><span>The student journey</span><span>aperturecm.in</span></div><div class="ey">The journey after the yes</div>
+<h2 style="font-size:76px">Nine steps. <span class="hl">One agent runs them.</span></h2>
+<div class="jr" style="margin-top:30px"><div class="box"><div class="n">01</div><h3>Confirm call</h3><p>Call the lead, book a visit</p><span class="tag ai">AI LEADS</span></div><div class="box"><div class="n">02</div><h3>Welcome and fee</h3><p>Next steps, fee link, reminders</p><span class="tag ai">AI LEADS</span></div><div class="box"><div class="n">03</div><h3>Documents</h3><p>Checklist, collect, check each file</p><span class="tag ai">AI LEADS</span></div><div class="box"><div class="n">04</div><h3>Resume check</h3><p>Profile summary, university list</p><span class="tag tm">TEAM DECIDES, AI HELPS</span></div><div class="box"><div class="n">05</div><h3>SOP and letters</h3><p>Collect the story, chase letters</p><span class="tag ai">AI LEADS</span></div><div class="box"><div class="n">06</div><h3>Applications</h3><p>Submit, then update student</p><span class="tag tm">TEAM DECIDES, AI HELPS</span></div><div class="box"><div class="n">07</div><h3>Offer and deposit</h3><p>Deadline countdown, CAS</p><span class="tag ai">AI LEADS</span></div><div class="box"><div class="n">08</div><h3>Visa</h3><p>Checklist, funds check, biometrics</p><span class="tag tm">TEAM DECIDES, AI HELPS</span></div><div class="box"><div class="n">09</div><h3>Fly and after</h3><p>Travel list, check-in, review</p><span class="tag ai">AI LEADS</span></div></div><div class="ft"><span>Aperture</span><span>03</span></div></section><section class="s"><div class="hd"><b>Aperture</b><span>Who does what</span><span>aperturecm.in</span></div><div class="ey">How it is coordinated</div>
+<h2 style="font-size:84px">Who does <span class="hl">what</span></h2>
+<div class="cols w3" style="grid-template-columns:repeat(3,1fr);margin-top:44px;gap:40px"><div class="box"><span class="tag st">THE STUDENT</span><h3>Just chats on WhatsApp</h3><div class="it">Sends photos or PDFs</div><div class="it">Answers, even by voice note</div><div class="it">Pays from a link</div><div class="it">No app, no login</div></div><div class="box"><span class="tag ai">THE AI AGENT</span><h3>Does the chasing</h3><div class="it">Calls and confirms leads</div><div class="it">Collects and checks documents</div><div class="it">Reads the resume</div><div class="it">Sends every reminder and update</div></div><div class="box"><span class="tag tm">YOUR TEAM</span><h3>Makes the decisions</h3><div class="it">Counsels and closes</div><div class="it">Approves the university list</div><div class="it">Writes the final SOP</div><div class="it">Files applications and visa</div></div></div>
+<div style="margin-top:50px;background:var(--or);border:3px solid var(--ink);padding:22px 30px;font-size:28px;font-weight:700">Not sure? The AI never guesses. It says "let me check with your counsellor" and asks your team.</div><div class="ft"><span>Aperture</span><span>04</span></div></section><section class="s dark"><div class="hd"><b>Aperture</b><span>Step 1 / voice agent</span><span>aperturecm.in</span></div>
+<div class="split" style="justify-content:space-between"><div style="width:780px"><div class="ey">Step 1 / Confirm call</div>
+<h2 style="font-size:86px">Your team<br>stops <span class="or">dialling.</span></h2>
+<p class="sub" style="margin-bottom:40px">Every qualified lead gets a call within minutes. Any hour.</p>
+<div class="li"><div class="ico f"><svg><use href="#i-phone"/></svg></div><div><h3>Calls within minutes</h3><p>Hindi and English, natural voice</p></div></div><div class="li"><div class="ico f"><svg><use href="#i-check"/></svg></div><div><h3>Confirms interest</h3><p>Course, intake, test score, budget</p></div></div><div class="li"><div class="ico f"><svg><use href="#i-cal"/></svg></div><div><h3>Books the visit</h3><p>Office or video, WhatsApp reminder</p></div></div></div>
+<div class="box" style="width:900px;padding:0"><div class="win" style="border-color:#F2EEE7"><span class="dot"></span><span class="dot o"></span><span class="dot r"></span><span style="margin-left:14px">AI voice agent / call transcript / sample</span></div>
+<div class="cb"><div class="m b">Hi Riya, this is Aanya from Go Study Overseas. You asked about the UK. Is this a good time?</div><div class="m u">Yes, tell me.</div><div class="m b">Which course and intake? Have you taken IELTS?</div><div class="m u">MS Data Science, Sep 2027. IELTS 6.5.</div><div class="m b">Our counsellor can meet you Saturday 11 am. Office or video?</div><div class="m u">Office.</div></div>
+<div style="padding:0 30px 30px"><div class="ba"><div class="bl or">Summary saved for counsellor</div><div class="bt" style="font-size:23px">Confirmed. MS Data Science, Sep 2027, IELTS 6.5, budget 30 to 35 lakh. Visit Sat 11:00.</div></div></div></div></div><div class="ft"><span>Sample data and illustrative figures</span><span>05</span></div></section><section class="s"><div class="hd"><b>Aperture</b><span>Step 3 / documents</span><span>aperturecm.in</span></div><div class="ey">Steps 2 and 3 / Fees and documents</div>
+<h2 style="font-size:80px">Every document <span class="hl">checked.</span></h2>
+<div style="display:grid;grid-template-columns:1.05fr .95fr;gap:56px;margin-top:40px">
+<div class="box" style="padding:0"><div class="win"><span class="dot"></span><span class="dot o"></span><span class="dot r"></span><span style="margin-left:14px">WhatsApp / Riya / sample</span></div><div class="cb"><div class="m b">Please send: passport, marksheets, IELTS, CV, 2 letters. Photos are fine.</div><div class="m f">12th_marksheet.jpg</div><div class="m b">The bottom is blurry, marks not readable. Could you retake it in daylight?</div><div class="m f">12th_marksheet_new.jpg</div><div class="m b">Clear now ✓ (86%)</div></div></div>
+<div class="box" style="padding:0"><div class="win"><span class="dot"></span><span class="dot o"></span><span class="dot r"></span><span style="margin-left:14px">Riya's checklist / sample</span></div><div style="padding:22px 30px"><div class="ck"><span>Passport</span><b class="g">valid till 2031</b></div><div class="ck"><span>12th marksheet</span><b class="g">86%</b></div><div class="ck"><span>B.Tech marksheets</span><b class="y">sem 8 pending</b></div><div class="ck"><span>IELTS scorecard</span><b class="g">6.5 (W 6.0)</b></div><div class="ck"><span>Recommendation letters</span><b class="r">reminder sent</b></div>
+<p style="font-size:22px;color:var(--gray);margin-top:18px;line-height:1.35">Right document, readable, name matches passport, dates valid, all pages there.</p></div></div></div><div class="ft"><span>Sample data and illustrative figures</span><span>06</span></div></section><section class="s dark"><div class="hd"><b>Aperture</b><span>Step 4 / resume check</span><span>aperturecm.in</span></div><div class="ey">Step 4 / The question from our call</div>
+<h2 style="font-size:80px">How the AI <span class="or">reads a resume</span></h2>
+<div style="display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;gap:10px;margin-top:56px;align-items:stretch">
+<div class="box" style="padding:30px"><div class="mono or" style="font-size:18px">1. Student sends CV</div><div style="background:#F2EEE7;color:var(--ink);margin-top:20px;padding:22px;font-size:22px;line-height:1.5"><b style="font-size:26px">Riya Sharma</b><br>B.Tech CSE · CGPA 7.8<br>Data Analyst · 14 months<br>IELTS 6.5 (writing 6.0)</div></div>
+<div class="big or" style="display:grid;place-items:center;font-size:60px">&rarr;</div>
+<div class="box" style="padding:30px"><div class="mono or" style="font-size:18px">2. Pulls out the facts</div><div style="font-size:24px;line-height:1.9;margin-top:18px">Degree and score<br>Work experience<br>English test, every band<br>Gaps in study<br>Budget from the call</div></div>
+<div class="big or" style="display:grid;place-items:center;font-size:60px">&rarr;</div>
+<div class="box" style="padding:30px;background:var(--or);color:var(--ink);border-color:var(--or)"><div class="mono" style="font-size:18px">3. Checks your rules</div><div style="font-size:24px;line-height:1.6;margin-top:18px">Fits most UK MS entry needs<br>Flags: writing 6.0<br>Suggests 5 universities<br><b>Counsellor approves in one tap</b></div></div></div>
+<p class="sub" style="margin-top:56px;color:#bdb7ad">It works like a new counsellor you trained. It suggests. Your senior counsellor decides.</p><div class="ft"><span>Sample data and illustrative figures</span><span>07</span></div></section><section class="s"><div class="hd"><b>Aperture</b><span>Steps 5 to 9 / until they fly</span><span>aperturecm.in</span></div>
+<div class="split" style="justify-content:space-between"><div style="width:780px"><div class="ey">Steps 5 to 9 / Until they fly</div>
+<h2 style="font-size:84px">No deadline<br><span class="hl">gets missed.</span></h2>
+<p class="sub" style="margin-bottom:34px;margin-top:18px">Every date counted down. Every problem caught before filing.</p>
+<div class="li"><div class="ico f"><svg><use href="#i-clock"/></svg></div><div><h3>Fee and deposit reminders</h3><p>7 days, 3 days, 1 day before</p></div></div><div class="li"><div class="ico f"><svg><use href="#i-doc"/></svg></div><div><h3>Visa checklist and funds check</h3><p>Short balance flagged early</p></div></div><div class="li"><div class="ico f"><svg><use href="#i-users"/></svg></div><div><h3>Parent updates</h3><p>Offer, deposit, visa, in their language</p></div></div><div class="li"><div class="ico f"><svg><use href="#i-star"/></svg></div><div><h3>After landing</h3><p>Check-in, Google review, referral</p></div></div></div>
+<div class="box" style="width:900px;padding:0"><div class="win"><span class="dot"></span><span class="dot o"></span><span class="dot r"></span><span style="margin-left:14px">WhatsApp / Riya / sample</span></div><div class="cb"><div class="m b">Leeds deposit of £3,000 is due in 3 days (15 March). Send the receipt here once paid.</div><div class="m f">deposit_receipt.pdf</div><div class="m b">Received ✓ Your CAS is being requested.</div><div class="m b">Bank statement checked: about ₹1.7 lakh short of the visa amount. Neha will call you today.</div></div>
+<div style="padding:0 30px 30px"><div style="background:var(--ink);color:#F2EEE7;padding:16px 22px;font-size:23px"><b class="or">To parent:</b> Riya has an offer from the University of Leeds 🎉</div></div></div></div><div class="ft"><span>Sample data and illustrative figures</span><span>08</span></div></section><section class="s dark"><div class="hd"><b>Aperture</b><span>How the AI learns</span><span>aperturecm.in</span></div><div class="ey">How the AI learns your process</div>
+<h2 style="font-size:84px">Your team is the <span class="or">knowledge base</span></h2>
+<div class="cols" style="grid-template-columns:repeat(4,1fr);margin-top:56px"><div class="box" style="padding:32px 30px;min-height:330px"><div class="big or" style="font-size:64px">01</div><h3 style="font-size:36px;margin:16px 0 12px">We ask</h3><p style="font-size:24px;color:#d8d2c8;line-height:1.35">Questionnaire with your counsellors. Two one-hour sessions.</p></div><div class="box" style="padding:32px 30px;min-height:330px"><div class="big or" style="font-size:64px">02</div><h3 style="font-size:36px;margin:16px 0 12px">We write it down</h3><p style="font-size:24px;color:#d8d2c8;line-height:1.35">Your answers become the rules the AI follows.</p></div><div class="box" style="padding:32px 30px;min-height:330px"><div class="big or" style="font-size:64px">03</div><h3 style="font-size:36px;margin:16px 0 12px">You check</h3><p style="font-size:24px;color:#d8d2c8;line-height:1.35">First 2 weeks, your team reviews what it sends.</p></div><div class="box" style="padding:32px 30px;min-height:330px"><div class="big or" style="font-size:64px">04</div><h3 style="font-size:36px;margin:16px 0 12px">We keep it fresh</h3><p style="font-size:24px;color:#d8d2c8;line-height:1.35">New rule or fee? Tell us on WhatsApp.</p></div></div>
+<p class="sub" style="margin-top:52px;color:#bdb7ad">Which documents per country? How do you shortlist? When do you remind? What goes to a counsellor?</p><div class="ft"><span>Aperture</span><span>09</span></div></section><section class="s dark"><div class="hd"><b>Aperture</b><span>Value</span><span>aperturecm.in</span></div><div class="ey">Return on investment</div>
+<h2 style="font-size:78px">Value every month, <span class="or">in rupees</span></h2>
+<div style="display:grid;grid-template-columns:1.6fr 1fr;gap:64px;margin-top:20px"><div><div class="rt"><div><div class="mono or" style="font-size:16px;margin-bottom:6px">Voice agent</div><h3>Extra students from fast calls</h3><p>150 qualified leads, 1 extra in 100 becomes a student, ₹60,000 per student</p></div><div class="v">₹90,000</div></div><div class="rt"><div><div class="mono or" style="font-size:16px;margin-bottom:6px">WhatsApp agent</div><h3>Students who stop dropping out</h3><p>20 enrol a month, 1 in 10 drops today, half of those kept</p></div><div class="v">₹60,000</div></div><div class="rt"><div><div class="mono or" style="font-size:16px;margin-bottom:6px">Both</div><h3>Team time freed</h3><p>~158 hours of chasing and dialling a month, at a ₹25,000 salary</p></div><div class="v">₹24,600</div></div></div>
+<div class="box" style="padding:38px;align-self:start;margin-top:14px"><div class="mono" style="font-size:17px;color:#bdb7ad">Estimated value a month</div>
+<div class="big or" style="font-size:84px;margin-top:10px">₹1,74,600</div>
+<div class="row" style="margin-top:20px;border:none"><span>Against a fee of ₹30,000</span><b class="or" style="font-size:56px;font-family:'Archivo Black'">5.8x</b></div>
+<p style="font-size:24px;color:#bdb7ad;margin-top:16px;line-height:1.35"><b style="color:#F2EEE7">Break-even:</b> one extra student every two months.</p></div></div>
+<p style="position:absolute;left:104px;bottom:100px;font-size:21px;color:#8a857c;width:1600px">Our estimates, not your data. Put your own numbers into the calculator on the demo page.</p><div class="ft"><span>Sample data and illustrative figures</span><span>10</span></div></section><section class="s"><div class="hd"><b>Aperture</b><span>Price</span><span>aperturecm.in</span></div>
+<div class="split" style="justify-content:space-between;align-items:flex-start"><div style="width:720px"><div class="ey">Price</div>
+<h2 style="font-size:84px">One monthly<br><span class="hl">retainer.</span></h2>
+<div class="big" style="font-size:150px;line-height:1;margin-top:50px">₹30,000</div>
+<p style="font-size:30px;color:var(--gray);margin-top:8px">per month, plus GST</p>
+<p style="font-size:27px;margin-top:36px;line-height:1.35">About the cost of one counsellor. Works nights, Sundays, and for every student at once.</p></div>
+<div class="box" style="width:960px;padding:40px 44px"><div class="mono or" style="font-size:20px;margin-bottom:10px">What is included</div><div class="it" style="font-size:27px;padding:14px 0;border-bottom:2px solid #cfc9be">AI voice agent: confirmation calls, 1,000 minutes a month</div><div class="it" style="font-size:27px;padding:14px 0;border-bottom:2px solid #cfc9be">WhatsApp AI agent for every enrolled student</div><div class="it" style="font-size:27px;padding:14px 0;border-bottom:2px solid #cfc9be">Document checks and resume summaries</div><div class="it" style="font-size:27px;padding:14px 0;border-bottom:2px solid #cfc9be">Fee, deadline and visa reminders, parent updates</div><div class="it" style="font-size:27px;padding:14px 0;border-bottom:2px solid #cfc9be">Team dashboard: every student, every stage</div><div class="it" style="font-size:27px;padding:14px 0;border-bottom:2px solid #cfc9be">Setup from your team's answers, monthly updates</div>
+<p style="font-size:21px;color:var(--gray);margin-top:22px;line-height:1.4">WhatsApp message charges paid to Meta at actual cost. Extra call minutes ₹10 each.</p></div></div><div class="ft"><span>Aperture</span><span>11</span></div></section><section class="s dark" style="padding:0"><div class="hd"><b>Aperture</b><span>Next step</span><span>aperturecm.in</span></div>
+<div style="position:absolute;left:104px;top:170px;width:1250px"><div class="ey">Next step</div>
+<h1 style="font-size:92px;line-height:1;color:#F2EEE7">START WITH YOUR<br><span class="or">NEXT BATCH OF STUDENTS.</span></h1>
+<div style="display:flex;gap:18px;margin-top:44px"><div class="box step" style="padding:22px 24px;width:270px"><div class="n">Step 1</div><h3 style="font-size:32px;margin:8px 0 8px">Q and A</h3><p style="font-size:21px;color:#bdb7ad">One hour with your counsellors</p></div><div class="box step" style="padding:22px 24px;width:270px"><div class="n">Step 2</div><h3 style="font-size:32px;margin:8px 0 8px">Set up</h3><p style="font-size:21px;color:#bdb7ad">On your WhatsApp number</p></div><div class="box step" style="padding:22px 24px;width:270px"><div class="n">Step 3</div><h3 style="font-size:32px;margin:8px 0 8px">Check</h3><p style="font-size:21px;color:#bdb7ad">Your team reviews for 2 weeks</p></div><div class="box step" style="padding:22px 24px;width:270px;background:var(--or);color:var(--ink);border-color:var(--ink)"><div class="n" style=color:var(--ink)>Step 4</div><h3 style="font-size:32px;margin:8px 0 8px">Run</h3><p style="font-size:21px;color:var(--ink)">Every new student, automatically</p></div></div>
+<a href="https://aperture-gostudyoverseas-demo.vercel.app" style="text-decoration:none;display:inline-block;background:var(--or);color:var(--ink);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:24px;letter-spacing:.08em;padding:20px 32px;margin-top:44px">SEE THE DEMO &rarr; APERTURE-GOSTUDYOVERSEAS-DEMO.VERCEL.APP</a></div>
+<div style="position:absolute;right:120px;top:150px;width:400px;height:400px;background:var(--or);transform:rotate(-6deg);display:flex;align-items:center;justify-content:center"><svg style="width:320px;height:320px;transform:rotate(6deg)"><use href="#shutter"/></svg></div>
+<div style="position:absolute;right:104px;top:720px;text-align:right;font-size:28px;line-height:1.6;color:#d8d2c8"><b style="color:#fff">Atharva Singh</b> +91 99900 52074<br><b style="color:#fff">Sanidhya Shishodia</b> +91 93683 22072<br>info@aperturecm.in</div>
+<div class="ft"><span>Aperture / Gurugram, India</span><span>12</span></div></section></body></html>
