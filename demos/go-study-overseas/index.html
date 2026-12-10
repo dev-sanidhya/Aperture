@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go Study Overseas x Aperture · After the yes, on autopilot</title>
+<meta name="description" content="Interactive demo: how an AI agent and your team work together on every student, from the first confirmation call to the day they fly.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2EEE7;--ink:#0B0B0A;--or:#F26A21;--card:#FAF8F3;--gray:#6d685f;--line:#cfc9be;--dk:#141311;--dk2:#1f1d1a;--dk3:#2a2824;--ok:#2f9e57;--bad:#d64545;--wa:#d9fdd3;--chat:#efeae2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:inherit}
+h1,h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:-.01em;line-height:1.02}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+.hl{background:var(--or);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.or{color:var(--or)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;position:sticky;top:0;background:rgba(242,238,231,.94);backdrop-filter:blur(6px);z-index:40;border-bottom:3px solid var(--ink)}
+.logo{font-family:'Archivo Black';letter-spacing:.14em;text-decoration:none;font-size:15px;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;background:var(--or);border:2px solid var(--ink);transform:rotate(8deg);display:block}
+.top nav{display:flex;gap:22px}
+.top nav a{text-decoration:none;font-weight:600;font-size:14px}
+.btn{display:inline-block;padding:12px 22px;border:3px solid var(--ink);background:var(--ink);color:#fff;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;font-family:inherit;box-shadow:5px 5px 0 var(--or);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--or)}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.ey{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.ey::before{content:"";width:28px;height:3px;background:var(--or)}
+.box{border:3px solid var(--ink);background:var(--card);box-shadow:10px 10px 0 var(--ink)}
+.hero{padding:64px 0 34px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,70px)}
+.hero p{font-size:19px;color:#3b3833;margin:22px 0 28px;max-width:640px}
+.hero .row{display:flex;gap:16px;flex-wrap:wrap}
+.hero small{display:block;margin-top:18px;color:var(--gray);font-size:13px}
+.flowmini{padding:22px}
+.flowmini .st{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:2px dashed var(--line);font-weight:600;font-size:15px}
+.flowmini .st:last-child{border:0}
+.flowmini .tag{font-family:'JetBrains Mono';font-size:10.5px;font-weight:700;padding:3px 7px;border:2px solid var(--ink);white-space:nowrap}
+.flowmini .tag.done{background:#e6e1d7;color:var(--gray);border-color:var(--gray)}
+.flowmini .tag.new{background:var(--or)}
+.sec{padding:70px 0}
+.sec h2{font-size:clamp(30px,4vw,48px);margin-bottom:12px}
+.sec .lead{font-size:18px;color:#3b3833;max-width:720px;margin-bottom:34px}
+.dark{background:var(--ink);color:#F2EEE7}
+.dark .lead{color:#bdb7ad}
+/* player */
+.player{background:var(--dk);color:#eee;padding:22px;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--or)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ctl .l,.ctl .r{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ib{padding:8px 14px;border:2px solid #4a463f;background:var(--dk2);color:#eee;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.ib:hover{border-color:#F2EEE7}
+.ib.on{background:var(--or);color:var(--ink);border-color:var(--or)}
+.parts{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-bottom:14px}
+.parts button{position:relative;text-align:left;padding:9px 9px 11px;border:2px solid #3a3731;background:var(--dk2);color:#ddd;cursor:pointer;overflow:hidden;font-family:inherit;min-height:62px}
+.parts button small{display:block;font-family:'JetBrains Mono';font-size:10px;color:#8a857c;margin-bottom:2px}
+.parts button b{font-size:12.5px;font-weight:700;line-height:1.2;display:block}
+.parts button.on{border-color:var(--or);background:#2a1d14}
+.parts button.done small::after{content:" ✓";color:var(--or)}
+.parts button .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--or);transition:width .4s}
+.cap{background:var(--dk2);border:2px solid #3a3731;padding:14px 18px;margin-bottom:14px;min-height:84px;display:flex;gap:14px;align-items:flex-start}
+.cap .who{flex:0 0 auto;font-family:'JetBrains Mono';font-size:11px;font-weight:700;padding:4px 9px;border:2px solid #F2EEE7}
+.cap .who.ai{background:var(--or);color:var(--ink);border-color:var(--or)}
+.cap .who.team{background:#F2EEE7;color:var(--ink)}
+.cap .who.student{background:#25d366;color:#062;border-color:#25d366}
+.cap p{font-size:17px;line-height:1.45;color:#f2f2f2}
+.stage{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
+.pcol{display:flex;flex-direction:column;align-items:center}
+.plabel{font-size:12px;color:#aaa;margin-bottom:8px;text-align:center}
+.plabel b{color:#fff}
+.phone{width:350px;max-width:100%;border:9px solid #000;border-radius:34px;background:var(--chat);overflow:hidden;outline:2px solid #3a3731;position:relative}
+.sbar{background:#075e54;color:#fff;font-size:11px;display:flex;justify-content:space-between;padding:6px 18px 0}
+.ph-head{background:#075e54;color:#fff;padding:8px 14px 11px;display:flex;gap:10px;align-items:center}
+.av{width:36px;height:36px;border-radius:50%;background:var(--or);color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:13px;border:2px solid #fff}
+.ph-head b{font-size:14px;display:block;line-height:1.2}
+.ph-head small{font-size:11px;opacity:.85}
+.chatw{height:470px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth}
+.msg{max-width:86%;padding:7px 10px 4px;border-radius:8px;font-size:13px;line-height:1.38;white-space:pre-wrap;box-shadow:0 1px 1px rgba(0,0,0,.13);animation:pop .25s ease;color:#111}
+.msg.bot{background:#fff;align-self:flex-start;border-top-left-radius:0}
+.msg.user{background:var(--wa);align-self:flex-end;border-top-right-radius:0}
+.msg .t{display:block;text-align:right;font-size:10px;color:#8a8a8a;margin-top:2px}
+.msg .ai{display:block;font-size:10px;font-weight:700;color:var(--or);margin-bottom:2px}
+.doc{display:flex;gap:9px;align-items:center;background:rgba(0,0,0,.05);border-radius:6px;padding:8px;margin-bottom:3px}
+.doc i{width:30px;height:36px;background:#e74c3c;border-radius:3px;color:#fff;font-size:8px;font-style:normal;font-weight:800;display:grid;place-items:center}
+.doc i.img{background:#3d8bd6}
+.doc b{font-size:12.5px;display:block}
+.doc small{font-size:10.5px;color:#777}
+.vn{display:flex;align-items:center;gap:8px;font-size:12px}
+.vn .w{flex:1;height:16px;background:repeating-linear-gradient(90deg,#7aa 0 2px,transparent 2px 5px);opacity:.7;min-width:120px}
+.day{align-self:center;background:#e1ecf4;font-size:11px;padding:3px 10px;border-radius:6px;color:#4b5b66;text-align:center;max-width:92%}
+.typing{align-self:flex-start;background:#fff;padding:8px 14px;border-radius:8px;font-size:18px;letter-spacing:3px;color:#999;line-height:1}
+/* call mode */
+.callv{display:none;height:525px;background:linear-gradient(#1b2a26,#0c1412);color:#fff;flex-direction:column}
+.phone.call .callv{display:flex}
+.phone.call .wa{display:none}
+.callv .ch{text-align:center;padding:26px 10px 14px}
+.callv .ch .big{width:70px;height:70px;border-radius:50%;background:var(--or);color:var(--ink);display:grid;place-items:center;margin:0 auto 10px;font-weight:900;font-size:22px;animation:ring 1.6s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(242,106,33,.6)}70%{box-shadow:0 0 0 16px rgba(242,106,33,0)}100%{box-shadow:0 0 0 0 rgba(242,106,33,0)}}
+.callv .ch b{display:block;font-size:16px}
+.callv .ch small{font-size:12px;opacity:.75}
+.callv .tr{flex:1;overflow-y:auto;padding:6px 14px 14px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.cl{font-size:12.5px;line-height:1.4;padding:7px 10px;border-radius:10px;max-width:90%;animation:pop .25s}
+.cl.a{background:rgba(242,106,33,.18);border:1px solid rgba(242,106,33,.5);align-self:flex-start}
+.cl.s{background:rgba(255,255,255,.1);align-self:flex-end}
+.cl em{display:block;font-style:normal;font-size:9.5px;opacity:.7;font-family:'JetBrains Mono';margin-bottom:2px}
+.callv .end{display:flex;justify-content:center;padding:14px}
+.callv .end span{width:50px;height:50px;border-radius:50%;background:var(--bad);display:grid;place-items:center;font-size:20px}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{opacity:1;transform:none}}
+/* team side */
+.team{background:var(--dk2);border:2px solid #3a3731;padding:16px}
+.lanes{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px;margin-bottom:14px}
+.lane{border:2px solid #3a3731;padding:8px 10px;text-align:center;transition:.25s;background:var(--dk)}
+.lane b{display:block;font-size:13px}
+.lane small{font-size:10.5px;color:#8a857c}
+.lane.on{border-color:var(--or);background:#2a1d14;transform:translateY(-2px)}
+.lane.on.team{border-color:#F2EEE7;background:#2b2a26}
+.lane.on.student{border-color:#25d366;background:#132a1c}
+.arr{color:#6d685f;font-weight:900}
+.fhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;border-bottom:2px solid #3a3731;padding-bottom:10px;margin-bottom:10px}
+.fhead h3{font-size:16px;color:#fff}
+.fhead p{font-size:12px;color:#9a948a}
+.pipe{display:flex;gap:3px;margin-top:8px}
+.pipe span{flex:1;height:6px;background:#3a3731}
+.pipe span.d{background:var(--or)}
+.pipe span.c{background:#F2EEE7}
+.cnt{display:flex;gap:8px}
+.cnt div{background:var(--dk3);padding:6px 10px;text-align:center;min-width:72px}
+.cnt b{display:block;font-size:19px;color:#fff;line-height:1.1}
+.cnt small{font-size:10px;color:#9a948a}
+.cnt .bump b{animation:bump .6s}
+@keyframes bump{40%{color:var(--or);transform:scale(1.15)}}
+.focus{min-height:250px;background:var(--dk);border:2px solid #3a3731;padding:14px;margin-bottom:12px}
+.focus h4{font-family:'JetBrains Mono';font-size:11px;color:var(--or);letter-spacing:.08em;margin-bottom:10px;text-transform:uppercase}
+.rowi{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #2e2c28;font-size:13px;color:#ddd;align-items:center}
+.rowi span:first-child{color:#9a948a}
+.chp{display:inline-block;padding:2px 8px;font-size:10.5px;font-weight:800;font-family:'JetBrains Mono';background:#3a3731;color:#ddd;white-space:nowrap}
+.chp.g{background:#1f4a2b;color:#9be8aa}.chp.o{background:var(--or);color:var(--ink)}.chp.r{background:#5a1f1f;color:#ffb0b0}.chp.y{background:#524614;color:#ffe590}.chp.w{background:#F2EEE7;color:var(--ink)}
+.note{font-size:12px;color:#bdb7ad;margin-top:10px;padding:8px 10px;border-left:3px solid var(--or);background:#1d1b18}
+.apv{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.apv button{padding:10px 16px;background:#F2EEE7;color:var(--ink);border:2px solid #F2EEE7;font-weight:800;cursor:pointer;font-family:inherit;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(242,106,33,.45)}}
+.apv small{font-size:11.5px;color:#9a948a}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.log h4{font-family:'JetBrains Mono';font-size:11px;color:#9a948a;margin-bottom:6px;text-transform:uppercase}
+.log ul{list-style:none;max-height:150px;overflow-y:auto}
+.log li{font-size:12.5px;padding:6px 0;border-bottom:1px solid #2e2c28;display:flex;gap:8px;color:#ddd;align-items:flex-start}
+.log li .chp{flex:0 0 auto;margin-top:1px}
+.log li.empty{color:#6d685f}
+.endc{display:none;text-align:center;padding:18px;border:2px dashed #4a463f;margin-top:14px;color:#ddd}
+.endc.show{display:block}
+.endc b{display:block;font-size:19px;margin-bottom:6px;color:#fff}
+.endc .btn{margin:10px 6px 0;box-shadow:4px 4px 0 var(--or);background:#F2EEE7;color:var(--ink);border-color:#F2EEE7}
+.mtabs{display:none;gap:8px;margin-bottom:12px}
+.mtabs button{flex:1;padding:10px;border:2px solid #3a3731;background:var(--dk2);color:#bbb;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.mtabs button.on{background:#F2EEE7;color:var(--ink)}
+.hide{display:none!important}
+/* explainer sections */
+.who3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.who3 .box{padding:24px}
+.who3 h3{font-family:'Archivo Black';text-transform:uppercase;font-size:22px;margin:10px 0 12px}
+.who3 li{list-style:none;padding:8px 0;border-bottom:2px dashed var(--line);font-size:15.5px}
+.who3 li:last-child{border:0}
+.badge{display:inline-block;font-family:'JetBrains Mono';font-weight:700;font-size:11px;padding:4px 9px;border:2px solid var(--ink)}
+.rule{margin-top:28px;padding:18px 22px;border:3px solid var(--ink);background:var(--or);font-weight:700;font-size:18px}
+.kb{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kb .box{padding:22px;background:#1d1b18;border-color:#F2EEE7;box-shadow:8px 8px 0 var(--or);color:#F2EEE7}
+.kb .n{font-family:'Archivo Black';font-size:40px;color:var(--or);line-height:1}
+.kb h3{font-size:18px;margin:10px 0 8px}
+.kb p{font-size:14.5px;color:#bdb7ad}
+.qs{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.qs div{border:2px solid #4a463f;padding:12px 14px;font-size:14.5px;color:#ddd}
+.qs div::before{content:"Q";font-family:'Archivo Black';color:var(--or);margin-right:8px}
+.cvx{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;gap:10px;align-items:stretch}
+.cvx .box{padding:18px;box-shadow:7px 7px 0 var(--ink)}
+.cvx .ar{display:grid;place-items:center;font-family:'Archivo Black';font-size:28px}
+.cvx h4{font-family:'JetBrains Mono';font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--or);margin-bottom:10px}
+.cvx p,.cvx li{font-size:14px}
+.cvx li{list-style:none;padding:5px 0;border-bottom:1px dashed var(--line)}
+.paper{background:#fff;border:2px solid #ddd;padding:12px;font-size:12px;line-height:1.5;color:#333}
+.paper b{font-size:14px;color:#000}
+.paper i{display:block;height:6px;background:#e9e6df;margin:5px 0}
+/* roi */
+.roi{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.sl{margin-bottom:20px}
+.sl label{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:6px}
+.sl label b{font-family:'JetBrains Mono';color:var(--or)}
+.sl input{width:100%;accent-color:var(--or)}
+.sl small{font-size:12px;color:var(--gray)}
+.res .rr{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:2px dashed var(--line);font-size:15.5px}
+.res .rr b{font-family:'JetBrains Mono';white-space:nowrap}
+.res .tot{background:var(--ink);color:#F2EEE7;padding:18px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.res .tot b{font-family:'Archivo Black';font-size:34px;color:var(--or)}
+.res .x{font-family:'Archivo Black';font-size:44px;text-align:center;margin-top:16px}
+/* price */
+.price{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.price .pr{font-family:'Archivo Black';font-size:64px;line-height:1}
+.price ul li{list-style:none;padding:10px 0;border-bottom:2px dashed var(--line);font-size:16px;display:flex;gap:10px}
+.price ul li::before{content:"■";color:var(--or)}
+.foot{padding:40px 0;border-top:3px solid var(--ink);font-size:13px;color:var(--gray)}
+@media (max-width:960px){
+ .hero .wrap,.roi,.price{grid-template-columns:1fr}
+ .parts{grid-template-columns:repeat(3,1fr)}
+ .stage{grid-template-columns:1fr}
+ .mtabs{display:flex}
+ .who3,.kb,.qs{grid-template-columns:1fr}
+ .cvx{grid-template-columns:1fr}.cvx .ar{transform:rotate(90deg)}
+ .g2{grid-template-columns:1fr}
+ .top nav{display:none}
+ .cap{flex-direction:column;gap:8px}.player{padding:14px}.lanes small{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="logo" href="#"><i></i>APERTURE <span style="font-family:Archivo;font-weight:600;letter-spacing:0;color:var(--gray);font-size:13px">for Go Study Overseas</span></a>
+ <nav><a href="#demo">Live demo</a><a href="#who">Who does what</a><a href="#brain">How the AI learns</a><a href="#roi">ROI</a><a href="#price">Price</a></nav>
+</header>
+
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <div class="ey mono">Demo for Go Study Overseas, Indore</div>
+   <h1>After the student says yes, <span class="hl">the follow-up runs itself.</span></h1>
+   <p>Your Meta ads and lead qualifying are already automated. This is the next part: an AI agent that calls new leads to confirm them, then looks after every student on WhatsApp until they fly. Your team only steps in for the decisions.</p>
+   <div class="row"><a class="btn" href="#demo" onclick="startDemo()">▶ Watch one student's journey</a><a class="btn alt" href="#who">Who does what</a></div>
+   <small>About 4 minutes. Plays on its own. All names and numbers are sample data.</small>
+  </div>
+  <div class="box flowmini">
+   <div class="mono" style="margin-bottom:8px">Where this fits</div>
+   <div class="st"><span class="tag done">ALREADY LIVE</span>Meta ad lead comes in</div>
+   <div class="st"><span class="tag done">ALREADY LIVE</span>Lead is qualified, team is told</div>
+   <div class="st"><span class="tag new">NEW</span>AI voice agent calls to confirm and book a visit</div>
+   <div class="st"><span class="tag new">NEW</span>Fees, documents, resume check, SOP, applications</div>
+   <div class="st"><span class="tag new">NEW</span>Offer, deposit, visa, flight, review</div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="demo" style="padding-top:20px">
+ <div class="wrap">
+  <div class="ey mono">Live demo</div>
+  <h2>Follow <span class="hl">Riya</span> from first call to flight</h2>
+  <p class="lead">Left: what the student sees on her phone. Right: what your team sees. The strip on the right always shows who is doing the work at that moment: the student, the AI agent, or your team.</p>
+  <div class="player">
+   <div class="ctl">
+    <div class="l"><button class="ib on" id="playBtn" onclick="togglePlay()">❚❚ Pause</button><button class="ib" onclick="go(cur-1)">‹ Back</button><button class="ib" onclick="go(cur+1)">Next step ›</button><button class="ib" onclick="go(0)">↺ Restart</button></div>
+    <div class="r"><span class="mono" style="color:#8a857c">Speed</span><button class="ib sp" data-s="1.4">Slow</button><button class="ib sp on" data-s="1">Normal</button><button class="ib sp" data-s=".55">Fast</button></div>
+   </div>
+   <div class="parts" id="parts"></div>
+   <div class="cap" id="cap"><span class="who ai" id="capWho">AI AGENT</span><p id="capText">Press play to start.</p></div>
+   <div class="mtabs" id="mtabs"><button class="on" data-v="phone">Student's phone</button><button data-v="team">Your team's screen</button></div>
+   <div class="stage">
+    <div class="pcol" id="phoneCol">
+     <div class="plabel" id="plabel"><b>Riya Sharma</b> · student · sample</div>
+     <div class="phone" id="phone">
+      <div class="sbar"><span>9:41</span><span>●●● 5G</span></div>
+      <div class="wa">
+       <div class="ph-head"><div class="av">GS</div><div><b>Go Study Overseas</b><small>Business account · AI assistant</small></div></div>
+       <div class="chatw" id="chat"></div>
+      </div>
+      <div class="callv">
+       <div class="ch"><div class="big">GS</div><b>Go Study Overseas</b><small id="ctimer">AI voice agent · 00:00</small></div>
+       <div class="tr" id="tr"></div>
+       <div class="end"><span>✆</span></div>
+      </div>
+     </div>
+    </div>
+    <div id="teamCol">
+     <div class="team">
+      <div class="lanes">
+       <div class="lane student" id="L-student"><b>Student</b><small>on WhatsApp</small></div><span class="arr">⇄</span>
+       <div class="lane ai" id="L-ai"><b>AI agent</b><small>follows your rules</small></div><span class="arr">⇄</span>
+       <div class="lane team" id="L-team"><b>Your team</b><small>makes the decisions</small></div>
+      </div>
+      <div class="fhead">
+       <div style="flex:1;min-width:200px"><h3>Riya Sharma · MS Data Science · UK · Sep 2027</h3><p id="fstage">Stage: new lead</p><div class="pipe" id="pipe"></div></div>
+       <div class="cnt"><div id="cAi"><b>0</b><small>AI actions</small></div><div id="cTeam"><b>0</b><small>Team actions</small></div></div>
+      </div>
+      <div class="focus" id="focus"></div>
+      <div class="g2 log">
+       <div><h4>Activity</h4><ul id="log"><li class="empty">Nothing yet</li></ul></div>
+       <div><h4>Updates sent to parents</h4><ul id="par"><li class="empty">None yet</li></ul></div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="endc" id="endc"><b>That was one student. The AI does this for every student, at the same time.</b>Your team touched Riya's file <span id="eTeam">0</span> times. The AI handled <span id="eAi">0</span> actions and every reminder in between.<br><a class="btn" href="#who">See who does what</a><a class="btn" href="#roi">Work out your ROI</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="who">
+ <div class="wrap">
+  <div class="ey mono">How it is coordinated</div>
+  <h2>Who does <span class="hl">what</span></h2>
+  <p class="lead">Simple rule: the AI does the repeat work, your team makes the decisions. Every message, document and decision shows up in one place, so anyone in the team can open a student's file and see where things stand.</p>
+  <div class="who3">
+   <div class="box"><span class="badge" style="background:#25d366">THE STUDENT</span><h3>Just chats on WhatsApp</h3><ul><li>Sends documents as photos or PDFs</li><li>Answers questions, even as voice notes</li><li>Pays from a link</li><li>Gets told what is next, every time</li><li>No app, no portal, no login</li></ul></div>
+   <div class="box"><span class="badge" style="background:var(--or)">THE AI AGENT</span><h3>Does the chasing</h3><ul><li>Calls new leads in minutes to confirm and book a visit</li><li>Sends checklists and collects documents</li><li>Checks each document and asks again if something is wrong</li><li>Reads the resume and prepares a profile summary</li><li>Sends payment, deadline and visa reminders</li><li>Keeps student and parents updated</li></ul></div>
+   <div class="box"><span class="badge" style="background:var(--ink);color:#fff">YOUR TEAM</span><h3>Makes the calls</h3><ul><li>Meets the student and closes</li><li>Approves the university list (one tap)</li><li>Writes the final SOP</li><li>Submits applications and the visa file</li><li>Steps in whenever the AI flags something</li></ul></div>
+  </div>
+  <div class="rule">If the AI is not sure about anything, it does not guess. It tells the student "let me check with your counsellor" and sends the question to your team.</div>
+ </div>
+</section>
+
+<section class="sec dark" id="brain">
+ <div class="wrap">
+  <div class="ey mono">How the AI learns your process</div>
+  <h2>Your team is the <span class="or">knowledge base</span></h2>
+  <p class="lead">The AI does not invent your process. We sit with your counsellors, ask how you do things today, and the AI follows exactly that. Nothing technical is needed from your side.</p>
+  <div class="kb">
+   <div class="box"><div class="n">01</div><h3>We ask, you answer</h3><p>A short questionnaire with your counsellors. About 2 sessions of an hour each.</p></div>
+   <div class="box"><div class="n">02</div><h3>We write the playbook</h3><p>Your answers become the rules: checklists per country, reminders, what to say, when to hand over.</p></div>
+   <div class="box"><div class="n">03</div><h3>Your team checks it</h3><p>For the first 2 weeks, your team reviews what the AI sends and corrects anything.</p></div>
+   <div class="box"><div class="n">04</div><h3>It keeps learning</h3><p>New country rule or fee change? Tell us on WhatsApp and we update it the same week.</p></div>
+  </div>
+  <div class="mono" style="margin-top:44px;color:#8a857c">Sample questions we will ask your team</div>
+  <div class="qs">
+   <div>Which documents do you need for UK, Canada, Australia, USA and Germany?</div>
+   <div>How do you decide which universities fit a student?</div>
+   <div>What are your fees, and when is each part due?</div>
+   <div>When should a student be reminded, and how many times?</div>
+   <div>Which questions should always go to a counsellor?</div>
+   <div>What should parents be told at each stage?</div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="cv">
+ <div class="wrap">
+  <div class="ey mono">The question from our call</div>
+  <h2>How does the AI <span class="hl">check a resume?</span></h2>
+  <p class="lead">The same way a new counsellor would after you train them: read it, pull out the facts, compare them with your rules, and give a suggestion. A senior counsellor still says yes or no.</p>
+  <div class="cvx">
+   <div class="box"><h4>1. Student sends CV</h4><div class="paper"><b>Riya Sharma</b><br>B.Tech CSE, 2025 · CGPA 7.8<br><i></i>Data Analyst, 14 months<br><i></i>IELTS 6.5 (W 6.0)<br><i></i><i style="width:60%"></i></div></div>
+   <div class="ar">→</div>
+   <div class="box"><h4>2. AI pulls out the facts</h4><ul><li>Degree: B.Tech CSE</li><li>Score: 7.8 CGPA</li><li>Work: 14 months</li><li>English: 6.5, writing 6.0</li><li>Gaps: none</li><li>Budget: 30 to 35 lakh (from the call)</li></ul></div>
+   <div class="ar">→</div>
+   <div class="box"><h4>3. Checks your rules, suggests</h4><ul><li>✓ Fits most UK MS entry needs</li><li>⚠ Some universities want 6.5 in writing</li><li>Suggests 5 universities: 2 reach, 2 match, 1 safe</li><li><b>Counsellor approves or edits</b></li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="roi" style="background:var(--card);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)">
+ <div class="wrap">
+  <div class="ey mono">Value</div>
+  <h2>What it is <span class="hl">worth to you</span></h2>
+  <p class="lead">Move the sliders to your real numbers. The starting values are our estimates, not your data.</p>
+  <div class="roi">
+   <div>
+    <div class="sl"><label>Qualified leads a month <b id="vL"></b></label><input type="range" id="sL" min="50" max="600" step="10" value="150"><small>The leads your team calls today to confirm.</small></div>
+    <div class="sl"><label>Students who enrol a month <b id="vE"></b></label><input type="range" id="sE" min="5" max="100" step="1" value="20"></div>
+    <div class="sl"><label>Average revenue per student <b id="vR"></b></label><input type="range" id="sR" min="20000" max="200000" step="5000" value="60000"><small>Your service fee plus any university commission.</small></div>
+    <div class="sl"><label>Monthly salary of one counsellor <b id="vS"></b></label><input type="range" id="sS" min="15000" max="60000" step="1000" value="25000"></div>
+    <p style="font-size:13px;color:var(--gray);margin-top:10px">Our assumptions: calling every lead within minutes turns 1 extra lead in 100 into a student. Steady follow-up saves half of the students who drop out after enrolling (we assume 1 in 10 drop out today). The AI saves about 6 hours of chasing per student and 15 minutes per confirmation call.</p>
+   </div>
+   <div class="res box" style="padding:24px">
+    <div class="rr"><span>Extra students from fast confirmation calls</span><b id="r1"></b></div>
+    <div class="rr"><span>Students kept who would have dropped out</span><b id="r2"></b></div>
+    <div class="rr"><span>Team time freed (<span id="hrs"></span> hours a month)</span><b id="r3"></b></div>
+    <div class="tot"><span>Estimated value each month</span><b id="rt"></b></div>
+    <div class="x"><span id="rx"></span> <span style="font-size:20px;font-family:Archivo">the monthly fee</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="price">
+ <div class="wrap price">
+  <div>
+   <div class="ey mono">Price</div>
+   <h2>One monthly <span class="hl">retainer</span></h2>
+   <div class="pr" style="margin-top:24px">₹30,000</div>
+   <p style="font-size:17px;color:var(--gray);margin-top:6px">per month, plus GST</p>
+   <p style="font-size:15px;margin-top:22px;max-width:420px">Less than the cost of one more counsellor, and it works at night, on Sundays and for every student at once.</p>
+  </div>
+  <div class="box" style="padding:26px">
+   <div class="mono" style="margin-bottom:6px">What is included</div>
+   <ul>
+    <li>AI voice agent that calls every qualified lead to confirm and book a visit (1,000 call minutes a month)</li>
+    <li>WhatsApp AI agent for every enrolled student, from fees to flight</li>
+    <li>Document checks and resume summaries, with counsellor approval</li>
+    <li>Payment, deadline and visa reminders, plus parent updates</li>
+    <li>Team dashboard: every student, every stage, in one place</li>
+    <li>Setup from your team's answers, and monthly updates as your process changes</li>
+   </ul>
+   <p style="font-size:13px;color:var(--gray);margin-top:14px">WhatsApp message charges are paid to Meta directly, at actual cost. Extra call minutes ₹10 each.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec dark" style="text-align:center">
+ <div class="wrap">
+  <h2 style="font-size:clamp(30px,4.4vw,54px)">Next step: <span class="or">one hour with your counsellors.</span></h2>
+  <p class="lead" style="margin:16px auto 28px">We go through the questionnaire, set it up on your WhatsApp number, and run it on your next batch of students.</p>
+  <a class="btn" style="background:var(--or);color:var(--ink);border-color:var(--or);box-shadow:5px 5px 0 #F2EEE7" href="mailto:info@aperturecm.in?subject=Go%20Study%20Overseas%20-%20next%20step">Book the session</a>
+ </div>
+</section>
+<footer class="foot"><div class="wrap">Built by Aperture (aperturecm.in) for Go Study Overseas. Demo only: every name, number and university result shown is sample data.</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let speed=1,playing=true,cur=0,token=0,fast=false,waitApprove=null;
+const STAGES=['Confirm call','Welcome and fee','Documents','Resume check','SOP and LORs','Applications','Offer and deposit','Visa','Fly and after'];
+
+/* ---------- dashboard state ---------- */
+let S;
+function fresh(){S={ai:0,team:0,stage:-1,focus:null,log:[],par:[],call:null,pay:[],docs:[],profile:null,approved:false,sop:[],unis:[],dep:[],visa:[],done:null}}
+const ST={ok:['g','✓ OK'],chk:['y','checking'],bad:['r','fix needed'],pend:['','pending'],note:['y','noted'],paid:['g','paid'],due:['o','due'],sub:['w','submitted'],offer:['g','offer'],rej:['r','rejected'],wait:['','waiting'],done:['g','done'],flag:['r','flagged']};
+function chip(k,txt){const s=ST[k]||['',k];return `<span class="chp ${s[0]}">${txt||s[1]}</span>`}
+function rows(list){return list.map(r=>`<div class="rowi"><span>${r[0]}</span>${r[2]?chip(r[1],r[2]):chip(r[1])}</div>`).join('')}
+function renderFocus(){
+ const f=$('focus');let h='';
+ switch(S.focus){
+  case 'call':{const c=S.call||{};h=`<h4>Call summary · written by the AI</h4>`+
+   [['Interest',c.i],['Course and intake',c.c],['English test',c.e],['Budget',c.b],['Next step',c.n]].filter(x=>x[1]).map(x=>`<div class="rowi"><span>${x[0]}</span><b style="color:#fff">${x[1]}</b></div>`).join('')+
+   (c.n?`<div class="note">Recording and full transcript saved to Riya's file. Counsellor Neha has a task for Saturday 11:00.</div>`:'');break}
+  case 'pay':h=`<h4>Payments</h4>`+(S.pay.length?rows(S.pay):'<div class="rowi"><span>No payment due yet</span></div>');break;
+  case 'docs':h=`<h4>Document checklist · UK master's</h4>`+rows(S.docs)+`<div class="note">The AI checks each file: right document, readable, name matches passport, dates valid, all pages there.</div>`;break;
+  case 'profile':{const p=S.profile;h=`<h4>Profile summary · prepared by the AI from Riya's CV</h4>`;
+   if(!p){h+='<div class="rowi"><span>Waiting for CV…</span></div>';break}
+   h+=p.facts.map(x=>`<div class="rowi"><span>${x[0]}</span><b style="color:#fff">${x[1]}</b></div>`).join('');
+   if(p.flag)h+=`<div class="note">⚠ ${p.flag}</div>`;
+   if(p.list){h+=`<h4 style="margin-top:12px">Suggested universities (from your team's rules)</h4>`+p.list.map(u=>`<div class="rowi"><span>${u[0]}</span>${chip(u[1]==='Reach'?'y':u[1]==='Safe'?'ok':'w',u[1])}</div>`).join('');
+    h+=S.approved?`<div class="note" style="border-color:#9be8aa">✓ Approved by counsellor Neha. List sent to Riya.</div>`:`<div class="apv"><button id="apBtn" onclick="approve()">✓ Approve list (Neha)</button><small>The AI only suggests. A counsellor decides.</small></div>`}
+   break}
+  case 'sop':h=`<h4>SOP and recommendation letters</h4>`+rows(S.sop);break;
+  case 'apps':h=`<h4>Applications</h4>`+rows(S.unis);break;
+  case 'dep':h=`<h4>Offer, deposit and CAS</h4>`+rows(S.dep);break;
+  case 'visa':h=`<h4>UK student visa file</h4>`+rows(S.visa)+(S.visaNote?`<div class="note">${S.visaNote}</div>`:'');break;
+  case 'done':h=`<h4>File complete</h4><div class="rowi"><span>Riya</span><b style="color:#fff">Landed in Leeds ✈</b></div><div class="rowi"><span>Google review</span>${chip('ok','5 ★ received')}</div><div class="rowi"><span>Referral</span>${chip('o','1 friend sent')}</div><div class="rowi"><span>Team actions on this file</span><b style="color:#fff">${S.team}</b></div><div class="rowi"><span>AI actions on this file</span><b style="color:#fff">${S.ai}</b></div>`;break;
+  default:h=`<h4>Student file</h4><div class="rowi"><span>Waiting for the first step…</span></div>`;
+ }
+ f.innerHTML=h;
+}
+function renderAll(){
+ renderFocus();
+ $('pipe').innerHTML=STAGES.map((s,i)=>`<span class="${i<S.stage?'d':i===S.stage?'c':''}" title="${s}"></span>`).join('');
+ $('fstage').textContent='Stage: '+(S.stage<0?'new lead':STAGES[S.stage]);
+ $('cAi').querySelector('b').textContent=S.ai;$('cTeam').querySelector('b').textContent=S.team;
+ $('log').innerHTML=S.log.length?S.log.slice().reverse().map(l=>`<li>${chip(l[0]==='ai'?'o':'w',l[0]==='ai'?'AI':'TEAM')}<span>${l[1]}</span></li>`).join(''):'<li class="empty">Nothing yet</li>';
+ $('par').innerHTML=S.par.length?S.par.slice().reverse().map(p=>`<li><span>${p}</span></li>`).join(''):'<li class="empty">None yet</li>';
+}
+function bump(id){if(fast)return;const e=$(id);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
+function setRow(list,name,st,txt){const r=list.find(x=>x[0]===name);if(r){r[1]=st;r[2]=txt}else list.push([name,st,txt])}
+
+/* ---------- the script ---------- */
+// actions: ['cap',who,text] ['bot',text] ['user',text] ['doc',name,meta,isImg] ['voice',len] ['day',text]
+// ['call',a|s,text] ['callon'] ['calloff'] ['ai',text] ['team',text] ['par',text] ['set',fn] ['approve'] ['w',ms]
+const SC=[
+ {title:'Confirm call',focus:'call',a:[
+  ['cap','ai','Riya filled the Meta form and was qualified by your current system. Within 4 minutes, the AI voice agent calls her. No one in your team has to dial.'],
+  ['callon'],
+  ['call','a','Hi Riya, this is Aanya calling from Go Study Overseas. You asked about studying in the UK. Is this a good time?'],
+  ['call','s','Haan, yes, tell me.'],
+  ['set',()=>{S.call={i:'Confirmed, wants to go'}}],
+  ['call','a','Great. Which course, and which intake are you aiming for?'],
+  ['call','s','MS in Data Science, September 2027.'],
+  ['set',()=>{S.call.c='MS Data Science, Sep 2027'}],
+  ['call','a','Have you taken IELTS or PTE yet?'],
+  ['call','s','IELTS, I got 6.5.'],
+  ['set',()=>{S.call.e='IELTS 6.5'}],
+  ['call','a','Good. And roughly what budget is the family planning, including living costs?'],
+  ['call','s','Around 30 to 35 lakh.'],
+  ['set',()=>{S.call.b='30 to 35 lakh'}],
+  ['call','a','Perfect. Our counsellor Neha can meet you this Saturday at 11 am at our office, or on a video call. Which is better?'],
+  ['call','s','Office is fine. Saturday.'],
+  ['call','a','Done. I am sending the location on WhatsApp now. See you Saturday!'],
+  ['set',()=>{S.call.n='Office visit, Sat 11:00 ✓'}],
+  ['ai','Called Riya 4 min after qualifying. Visit booked. Summary saved.'],
+  ['cap','ai','The AI writes the call summary into Riya\'s file, books the visit and sends her a WhatsApp confirmation. Neha gets a task.'],
+  ['calloff'],
+  ['bot','Hi Riya! 👋 Your visit is booked.\n\n📅 Saturday, 11:00 am\n👩 With counsellor Neha\n📍 Location: (map pin)\n\nPlease bring your marksheets if you have them handy.'],
+  ['day','Saturday, 8:00 am'],
+  ['bot','Good morning Riya! Reminder: see you at 11:00 today with Neha. Reply 1 if you are coming, 2 to reschedule.'],
+  ['user','1'],
+  ['ai','Sent visit reminder. Riya confirmed.'],
+  ['cap','team','Riya visits the office. Neha does the counselling and Riya signs up. This part stays human.'],
+  ['team','Neha met Riya. Marked her as Enrolled (1 tap).'],
+ ]},
+ {title:'Welcome and fee',focus:'pay',a:[
+  ['cap','ai','The moment Neha taps "Enrolled", the AI takes over the follow-up. It welcomes Riya, explains what happens next, and sends the fee link.'],
+  ['set',()=>{S.pay=[['Service fee, part 1 (sample)','due','₹25,000 due']]}],
+  ['bot','Welcome to Go Study Overseas, Riya! 🎓\n\nHere is what happens next:\n1. Fee confirmation\n2. Send your documents here\n3. We shortlist universities\n4. SOP and letters\n5. Applications, offer, visa ✈\n\nI will guide you at every step. Neha is your counsellor.'],
+  ['bot','Your service fee (part 1) is ₹25,000.\nPay here: gso.pay/riya (sample link)'],
+  ['ai','Sent welcome message and fee link.'],
+  ['par','Mr. Sharma: "Riya is enrolled with Go Study Overseas. Counsellor: Neha. Next step: documents."'],
+  ['ai','Sent welcome update to parent.'],
+  ['day','2 days later'],
+  ['bot','Hi Riya, a gentle reminder: the ₹25,000 fee is pending. Paying it lets us start your university shortlist. Any questions? Just reply here.'],
+  ['ai','Fee reminder sent (day 2).'],
+  ['user','Paid just now 🙂'],
+  ['cap','ai','The payment is matched automatically. A receipt goes out. Nobody in your team had to chase or check the bank.'],
+  ['set',()=>{setRow(S.pay,'Service fee, part 1 (sample)','paid','₹25,000 paid')}],
+  ['bot','Received ✓ Thank you! Receipt attached.\nNext step: documents. I am sending your checklist now.'],
+  ['ai','Payment matched. Receipt sent.'],
+ ]},
+ {title:'Documents',focus:'docs',a:[
+  ['cap','ai','The AI sends a checklist made for UK master\'s students, built from your team\'s own list. Riya just sends photos or PDFs.'],
+  ['set',()=>{S.docs=[['Passport','pend'],['10th marksheet','pend'],['12th marksheet','pend'],['B.Tech marksheets (all sem)','pend'],['IELTS scorecard','pend'],['Resume / CV','pend'],['2 recommendation letters','pend'],['Work experience letter','pend']]}],
+  ['bot','Please send these here, one by one 📄\n\n☐ Passport (front and back)\n☐ 10th and 12th marksheets\n☐ B.Tech marksheets, all semesters\n☐ IELTS scorecard\n☐ Resume / CV\n☐ 2 recommendation letters\n☐ Work experience letter\n\nPhotos are fine. Good light please!'],
+  ['doc','passport.jpg','Photo · 1.2 MB',1],
+  ['set',()=>setRow(S.docs,'Passport','chk')],['w',900],
+  ['set',()=>setRow(S.docs,'Passport','ok','✓ valid till 2031')],
+  ['bot','Passport ✓ Name matches, valid till 2031.'],
+  ['ai','Checked passport: OK.'],
+  ['doc','12th_marksheet.jpg','Photo · 0.8 MB',1],
+  ['set',()=>setRow(S.docs,'12th marksheet','chk')],['w',900],
+  ['set',()=>setRow(S.docs,'12th marksheet','bad','blurry')],
+  ['bot','Thanks! The bottom half of this photo is blurry, so the marks are not readable. Could you take it again in daylight? 🙏'],
+  ['ai','12th marksheet unreadable. Asked Riya to resend.'],
+  ['doc','12th_marksheet_new.jpg','Photo · 1.1 MB',1],
+  ['set',()=>setRow(S.docs,'12th marksheet','ok','✓ 86%')],
+  ['bot','Perfect, that one is clear ✓ (86%)'],
+  ['doc','10th_marksheet.pdf','PDF · 0.4 MB'],
+  ['set',()=>setRow(S.docs,'10th marksheet','ok','✓ 91%')],
+  ['doc','btech_marksheets.pdf','PDF · 3.6 MB'],
+  ['set',()=>setRow(S.docs,'B.Tech marksheets (all sem)','chk')],['w',900],
+  ['set',()=>setRow(S.docs,'B.Tech marksheets (all sem)','note','7 of 8 sem')],
+  ['bot','Got semesters 1 to 7 ✓ Semester 8 is missing. Is the result out yet?'],
+  ['user','Not yet, it comes in January'],
+  ['bot','No problem, noted. I will remind you in January. Universities accept it later.'],
+  ['ai','Checked 4 files. Sem 8 pending, reminder set for January.'],
+  ['doc','IELTS_TRF.pdf','PDF · 0.3 MB'],
+  ['set',()=>setRow(S.docs,'IELTS scorecard','ok','✓ 6.5 (W 6.0)')],
+  ['ai','IELTS read: overall 6.5, writing 6.0. Valid till 2027.'],
+  ['day','3 days later'],
+  ['bot','Hi Riya! Almost done 💪 Still needed:\n☐ Resume / CV\n☐ 2 recommendation letters\n☐ Work experience letter'],
+  ['ai','Sent reminder for the 3 missing documents.'],
+ ]},
+ {title:'Resume check',focus:'profile',a:[
+  ['cap','student','Riya sends her CV. This is the part from our call: how does the AI "filter" a resume?'],
+  ['doc','Riya_Sharma_CV.pdf','PDF · 0.2 MB'],
+  ['set',()=>setRow(S.docs,'Resume / CV','ok','✓ read')],
+  ['bot','Got your CV ✓ Neha will share your university list within 24 hours.'],
+  ['cap','ai','The AI reads the CV like a trained counsellor would: it pulls out the facts and puts them next to everything else Riya already sent.'],
+  ['set',()=>{S.profile={facts:[['Degree','B.Tech CSE, 2025'],['Score','7.8 CGPA']]}}],['w',700],
+  ['set',()=>{S.profile.facts.push(['Work','Data Analyst, 14 months'],['English','IELTS 6.5, writing 6.0'],['Gaps','None'],['Budget','30 to 35 lakh (from call)'])}],
+  ['ai','Read CV. Profile summary ready.'],
+  ['cap','ai','Then it checks your team\'s own shortlisting rules and suggests universities. It also flags anything risky, like the writing score.'],
+  ['set',()=>{S.profile.flag='Writing 6.0: some universities ask for 6.5 in every part. Leeds and Glasgow are fine with 6.0.';S.profile.list=[['University of Glasgow','Reach'],['University of Leeds','Reach'],['University of Birmingham','Match'],['University of Sheffield','Match'],['Coventry University','Safe']]}],
+  ['ai','Suggested 5 universities. Sent to Neha for approval.'],
+  ['cap','team','Now a human decides. Neha looks at the list, can change anything, and approves with one tap. (It approves itself in a few seconds if you do not click.)'],
+  ['approve'],
+  ['team','Neha approved the university list (2 min).'],
+  ['bot','Your university list is ready 🎓\n\n1. University of Glasgow\n2. University of Leeds\n3. University of Birmingham\n4. University of Sheffield\n5. Coventry University\n\nNeha picked these for your profile and budget. Want a call to discuss? Reply CALL.'],
+  ['par','Mr. Sharma: "Riya\'s university list is ready: Glasgow, Leeds, Birmingham, Sheffield, Coventry."'],
+ ]},
+ {title:'SOP and LORs',focus:'sop',a:[
+  ['cap','ai','For the SOP, the AI collects Riya\'s story with a few simple questions. Voice notes are fine. Your writer gets everything in one place.'],
+  ['set',()=>{S.sop=[['SOP questions (6)','pend','0 of 6'],['LOR: Prof. Mehta','pend'],['LOR: Manager, current job','pend'],['Work experience letter','pend']]}],
+  ['bot','Let\'s start your SOP ✍️ 6 quick questions. You can reply with a voice note.\n\nQ1. Why Data Science, and when did you first get interested?'],
+  ['voice','0:48'],
+  ['set',()=>setRow(S.sop,'SOP questions (6)','chk','1 of 6')],
+  ['bot','Lovely answer! Q2. Tell me about a project you are proud of.'],
+  ['day','Next day'],
+  ['set',()=>setRow(S.sop,'SOP questions (6)','ok','6 of 6 ✓')],
+  ['ai','All 6 SOP answers collected and typed out for the writer.'],
+  ['team','Neha wrote the SOP from Riya\'s answers.'],
+  ['bot','Your recommenders need this format 👇 Please forward it to Prof. Mehta and your manager.\n📎 LOR_format_UK.pdf'],
+  ['day','4 days later'],
+  ['bot','Hi Riya, Prof. Mehta\'s letter is still pending. Want me to send you a polite reminder message you can forward to him?'],
+  ['user','Yes please'],
+  ['bot','Here you go:\n"Dear Sir, a gentle reminder about my recommendation letter for my UK applications. The deadline is 20 Jan. Thank you so much!"'],
+  ['ai','LOR reminder sent with a ready message.'],
+  ['doc','LOR_Prof_Mehta.pdf','PDF · 0.2 MB'],
+  ['set',()=>setRow(S.sop,'LOR: Prof. Mehta','ok','✓ signed')],
+  ['doc','LOR_manager.pdf','PDF · 0.2 MB'],
+  ['set',()=>setRow(S.sop,'LOR: Manager, current job','ok','✓ signed')],
+  ['doc','experience_letter.pdf','PDF · 0.1 MB'],
+  ['set',()=>{setRow(S.sop,'Work experience letter','ok','✓ 14 months');setRow(S.docs,'2 recommendation letters','ok','✓');setRow(S.docs,'Work experience letter','ok','✓')}],
+  ['bot','All letters received ✓ Each one is on letterhead and signed. Your file is complete and ready for applications!'],
+  ['ai','Checked letters: letterhead and signature present. File complete.'],
+ ]},
+ {title:'Applications',focus:'apps',a:[
+  ['cap','team','Your team submits the applications on the university portals, same as today. The AI just keeps everyone informed.'],
+  ['set',()=>{S.unis=[['University of Glasgow','sub'],['University of Leeds','sub'],['University of Birmingham','sub'],['University of Sheffield','sub'],['Coventry University','sub']]}],
+  ['team','Team submitted 5 applications.'],
+  ['bot','Good news Riya! All 5 applications are submitted ✓\nUniversities usually reply in 3 to 6 weeks. I will message you the moment we hear anything.'],
+  ['par','Mr. Sharma: "All 5 applications submitted. Expected replies in 3 to 6 weeks."'],
+  ['ai','Updated Riya and parent.'],
+  ['day','3 weeks later'],
+  ['cap','ai','When a decision comes in, your team just updates the status. The AI tells the student and parents right away, with what to do next.'],
+  ['set',()=>setRow(S.unis,'University of Leeds','offer','conditional offer')],
+  ['team','Logged: Leeds conditional offer.'],
+  ['bot','🎉 Congratulations Riya! You have a conditional offer from the University of Leeds!\n\nCondition: your final semester marksheet.'],
+  ['par','Mr. Sharma: "Riya has an offer from the University of Leeds 🎉"'],
+  ['set',()=>{setRow(S.unis,'University of Sheffield','offer','unconditional offer');setRow(S.unis,'University of Glasgow','rej')}],
+  ['day','1 week later'],
+  ['bot','Update: unconditional offer from Sheffield ✓ Glasgow said no this time. You have 2 offers now. Neha can help you choose. Book a call? Reply CALL.'],
+  ['user','CALL'],
+  ['ai','Booked a call with Neha for tomorrow 5 pm.'],
+  ['team','Neha and Riya chose Leeds.'],
+ ]},
+ {title:'Offer and deposit',focus:'dep',a:[
+  ['cap','ai','Deadlines are where students are lost. The AI counts down to every deadline and reminds the student, the parents and your team.'],
+  ['set',()=>{S.dep=[['Accept Leeds offer','ok','accepted'],['Tuition deposit £3,000','due','due 15 Mar'],['CAS letter','wait']]}],
+  ['bot','Leeds it is! 🎓 To confirm your seat and get your CAS (needed for the visa), Leeds needs a deposit of £3,000 by 15 March.\n\nNeed an education loan? Reply LOAN and I will send the bank document list.'],
+  ['user','Family will pay from savings'],
+  ['par','Mr. Sharma: "Deposit of £3,000 for Leeds due by 15 March. Payment guide attached."'],
+  ['day','7 days before deadline'],
+  ['bot','Reminder ⏰ Leeds deposit due in 7 days (15 March).'],
+  ['day','3 days before deadline'],
+  ['bot','Reminder ⏰ 3 days left for the Leeds deposit. Once paid, just send the receipt here.'],
+  ['ai','Deposit reminders sent: 7 days and 3 days.'],
+  ['doc','deposit_receipt.pdf','PDF · 0.1 MB'],
+  ['set',()=>setRow(S.dep,'Tuition deposit £3,000','paid','paid ✓')],
+  ['bot','Receipt received ✓ I have told the team to request your CAS.'],
+  ['team','Requested CAS from Leeds.'],
+  ['day','10 days later'],
+  ['set',()=>setRow(S.dep,'CAS letter','ok','received ✓')],
+  ['bot','Your CAS is here ✓ Next: your visa. Checklist coming up!'],
+  ['ai','CAS sent to Riya. Visa stage started.'],
+ ]},
+ {title:'Visa',focus:'visa',a:[
+  ['cap','ai','The visa checklist goes out automatically. The AI checks the bank statement against the money the visa needs, and catches problems before you file.'],
+  ['set',()=>{S.visa=[['CAS letter','ok','✓'],['Passport','ok','✓'],['Bank statement (funds)','pend'],['TB test certificate','pend'],['Visa form and fee','pend'],['Biometrics appointment','pend']]}],
+  ['bot','UK student visa checklist 🇬🇧\n\n✓ CAS\n✓ Passport\n☐ Bank statement showing the required funds, held for 28 days\n☐ TB test from an approved clinic\n☐ Visa form and fee (we do this with you)\n☐ Biometrics appointment'],
+  ['doc','bank_statement_father.pdf','PDF · 2.1 MB'],
+  ['set',()=>setRow(S.visa,'Bank statement (funds)','chk')],['w',1000],
+  ['set',()=>{setRow(S.visa,'Bank statement (funds)','flag','short ₹1.7 lakh');S.visaNote='Balance ₹27.4 lakh. Needed about ₹29.1 lakh (sample figures). Flagged to Neha before filing.'}],
+  ['bot','Thanks! I checked it: the balance is about ₹1.7 lakh less than what the visa needs, and the money has to stay in the account for 28 days.\n\nNeha will call you today to plan this. Nothing is wrong, we just fix it before we file 👍'],
+  ['ai','Funds short. Flagged to Neha with the numbers.'],
+  ['team','Neha called the family. Funds topped up.'],
+  ['bot','Please book your TB test at an approved clinic. Nearest ones are listed here: (sample link)'],
+  ['doc','TB_certificate.pdf','PDF · 0.3 MB'],
+  ['set',()=>{setRow(S.visa,'TB test certificate','ok','✓');setRow(S.visa,'Bank statement (funds)','ok','✓ 28 days held');S.visaNote='Funds now meet the requirement and have been held for 28 days ✓'}],
+  ['team','Filed the visa application with Riya.'],
+  ['set',()=>{setRow(S.visa,'Visa form and fee','ok','filed ✓');setRow(S.visa,'Biometrics appointment','ok','booked ✓')}],
+  ['bot','Visa filed ✓ Biometrics: Tuesday 10:15 am. I will remind you the day before. Carry your passport and appointment letter.'],
+  ['day','3 weeks later'],
+  ['team','Logged: visa approved.'],
+  ['bot','🎉🇬🇧 VISA APPROVED! Congratulations Riya!'],
+  ['par','Mr. Sharma: "Riya\'s UK visa is approved! 🎉"'],
+ ]},
+ {title:'Fly and after',focus:'done',a:[
+  ['cap','ai','Even after the visa, the AI keeps going: travel checklist, a pre-departure session, a check-in after landing, a review request and a referral ask.'],
+  ['bot','Before you fly ✈\n☐ Flight booked\n☐ Forex card\n☐ Accommodation confirmed\n☐ Pre-departure session: Saturday 4 pm (online)'],
+  ['ai','Sent travel checklist and session invite.'],
+  ['day','Arrival day'],
+  ['bot','Welcome to Leeds, Riya! 🇬🇧 Landed safely? Reply here if you need anything.'],
+  ['user','Landed! Thank you so much for everything 🥹'],
+  ['bot','So happy for you! Would you share your experience in a Google review? It really helps other students ⭐\n(review link)'],
+  ['user','Done ⭐⭐⭐⭐⭐'],
+  ['bot','Thank you! And if a friend is planning to study abroad, send them our number. We will take good care of them 🙂'],
+  ['user','My cousin wants Canada, sharing now'],
+  ['ai','Review received. Referral lead created and sent to the team.'],
+  ['cap','ai','One student, nine stages. Your team made the decisions. The AI did everything in between, for every student at the same time.'],
+ ]},
+];
+// stage index per scene
+SC.forEach((s,i)=>s.stage=i);
+
+/* ---------- engine ---------- */
+let total=[],prog=[];
+function buildParts(){$('parts').innerHTML=SC.map((s,i)=>`<button onclick="go(${i})"><small>STEP ${i+1}</small><b>${s.title}</b><span class="bar"></span></button>`).join('')}
+function markParts(){[...$('parts').children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('done',i<cur);b.querySelector('.bar').style.width=i<cur?'100%':i===cur?Math.min(100,(prog[i]||0)/SC[i].a.length*100)+'%':'0'})}
+function setWho(w){['student','ai','team'].forEach(k=>$('L-'+k).classList.toggle('on',k===w));const c=$('capWho');c.className='who '+w;c.textContent=w==='ai'?'AI AGENT':w==='team'?'YOUR TEAM':'STUDENT'}
+function tm(){const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
+function addMsg(kind,html){const c=$('chat');const d=document.createElement('div');d.className=kind;d.innerHTML=html;c.appendChild(d);c.scrollTop=c.scrollHeight;return d}
+let callT=null,callS=0;
+function callOn(){$('phone').classList.add('call');$('tr').innerHTML='';callS=0;clearInterval(callT);callT=setInterval(()=>{callS++;$('ctimer').textContent='AI voice agent · 00:'+String(callS).padStart(2,'0')},1000/speed>300?1000:1000);$('plabel').innerHTML='<b>Riya Sharma</b> · incoming call · sample'}
+function callOff(){$('phone').classList.remove('call');clearInterval(callT);$('plabel').innerHTML='<b>Riya Sharma</b> · student · sample'}
+async function typing(my){if(fast)return;const t=addMsg('typing','•••');await sleep(650*speed);t.remove()}
+const D=t=>Math.min(3200,900+t.length*14)*speed;
+async function wait(ms,my){const end=Date.now()+ms;while(Date.now()<end){if(my!==token)throw 0;await sleep(60);while(!playing){if(my!==token)throw 0;await sleep(100)}}}
+
+async function exec(a,my){
+ const k=a[0];
+ switch(k){
+  case 'cap':setWho(a[1]);$('capText').textContent=a[2];if(!fast)await wait(Math.min(4200,1600+a[2].length*18)*speed,my);break;
+  case 'callon':if(!fast){callOn();setWho('ai')}break;
+  case 'calloff':if(!fast)callOff();break;
+  case 'call':if(fast)break;{setWho(a[1]==='a'?'ai':'student');const d=document.createElement('div');d.className='cl '+a[1];d.innerHTML=`<em>${a[1]==='a'?'AI AGENT':'RIYA'}</em>${a[2]}`;$('tr').appendChild(d);$('tr').scrollTop=$('tr').scrollHeight;await wait(D(a[2]),my)}break;
+  case 'bot':if(fast){S.ai++;break}setWho('ai');await typing(my);addMsg('msg bot',`<span class="ai">AI assistant</span>${a[1]}<span class="t">${tm()}</span>`);S.ai++;bump('cAi');renderAll();await wait(D(a[1]),my);break;
+  case 'user':if(fast)break;setWho('student');addMsg('msg user',`${a[1]}<span class="t">${tm()} ✓✓</span>`);await wait(1100*speed,my);break;
+  case 'doc':if(fast)break;setWho('student');addMsg('msg user',`<div class="doc"><i class="${a[3]?'img':''}">${a[3]?'IMG':'PDF'}</i><div><b>${a[1]}</b><small>${a[2]}</small></div></div><span class="t">${tm()} ✓✓</span>`);await wait(1100*speed,my);break;
+  case 'voice':if(fast)break;setWho('student');addMsg('msg user',`<div class="vn">▶<span class="w"></span>${a[1]}</div><span class="t">${tm()} ✓✓</span>`);await wait(1200*speed,my);break;
+  case 'day':if(fast)break;addMsg('day',a[1]);await wait(900*speed,my);break;
+  case 'ai':S.log.push(['ai',a[1]]);S.ai++;bump('cAi');renderAll();if(!fast)await wait(700*speed,my);break;
+  case 'team':setWho('team');S.log.push(['team',a[1]]);S.team++;bump('cTeam');renderAll();if(!fast)await wait(1500*speed,my);break;
+  case 'par':S.par.push(a[1]);S.ai++;renderAll();if(!fast)await wait(800*speed,my);break;
+  case 'set':a[1]();renderAll();if(!fast)await wait(500*speed,my);break;
+  case 'w':if(!fast)await wait(a[1]*speed,my);break;
+  case 'approve':
+   if(fast){S.approved=true;renderAll();break}
+   await new Promise((res,rej)=>{let done=false;const fin=()=>{if(done)return;done=true;S.approved=true;renderAll();res()};waitApprove=fin;
+    (async()=>{try{await wait(7000*speed,my);fin()}catch(e){done=true;rej(e)}})()});
+   waitApprove=null;break;
+ }
+}
+function approve(){if(waitApprove)waitApprove()}
+async function runScene(i,my){
+ const s=SC[i];S.stage=i;S.focus=s.focus;renderAll();
+ for(let j=0;j<s.a.length;j++){if(my!==token)throw 0;await exec(s.a[j],my);prog[i]=j+1;if(!fast)markParts()}
+}
+async function go(i){
+ if(i<0)i=0;if(i>=SC.length)return;
+ const my=++token;cur=i;$('endc').classList.remove('show');
+ fresh();$('chat').innerHTML='';callOff();prog=[];
+ fast=true;for(let k=0;k<i;k++){try{await runScene(k,my)}catch(e){return}}fast=false;
+ if(i>0)addMsg('day','Earlier steps done · showing step '+(i+1));
+ markParts();renderAll();
+ try{
+  for(let k=i;k<SC.length;k++){cur=k;markParts();await runScene(k,my);await wait(1200*speed,my)}
+  cur=SC.length-1;prog[cur]=SC[cur].a.length;markParts();
+  $('eTeam').textContent=S.team;$('eAi').textContent=S.ai;$('endc').classList.add('show');setWho('ai');
+ }catch(e){}
+}
+function togglePlay(){playing=!playing;$('playBtn').textContent=playing?'❚❚ Pause':'▶ Play';$('playBtn').classList.toggle('on',playing)}
+let started=false;
+function startDemo(){if(!started){started=true;go(0)}else if(!playing)togglePlay()}
+document.querySelectorAll('.sp').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;document.querySelectorAll('.sp').forEach(x=>x.classList.toggle('on',x===b))});
+let view='phone';
+function syncView(){const mob=matchMedia('(max-width:960px)').matches;$('phoneCol').classList.toggle('hide',mob&&view!=='phone');$('teamCol').classList.toggle('hide',mob&&view!=='team')}
+[...$('mtabs').children].forEach(b=>b.onclick=()=>{view=b.dataset.v;[...$('mtabs').children].forEach(x=>x.classList.toggle('on',x===b));syncView()});
+addEventListener('resize',syncView);
+buildParts();fresh();renderAll();markParts();syncView();
+// start when the player scrolls into view
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){startDemo();o.disconnect()}},{threshold:.35}).observe($('demo'));
+
+/* ---------- ROI ---------- */
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function roi(){
+ const L=+$('sL').value,E=+$('sE').value,R=+$('sR').value,Sal=+$('sS').value,FEE=30000;
+ $('vL').textContent=L;$('vE').textContent=E;$('vR').textContent=inr(R);$('vS').textContent=inr(Sal);
+ const s1=L*0.01,v1=s1*R;
+ const s2=E*0.10*0.5,v2=s2*R;
+ const hrs=E*6+L*0.25,v3=hrs/160*Sal;
+ const t=v1+v2+v3;
+ $('r1').textContent=s1.toFixed(1)+' students · '+inr(v1);
+ $('r2').textContent=s2.toFixed(1)+' students · '+inr(v2);
+ $('hrs').textContent=Math.round(hrs);$('r3').textContent=inr(v3);
+ $('rt').textContent=inr(t);$('rx').textContent=(t/FEE).toFixed(1)+'x';
+}
+['sL','sE','sR','sS'].forEach(id=>$(id).oninput=roi);roi();
+</script>
+</body>
+</html>
