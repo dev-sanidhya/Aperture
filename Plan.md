@@ -580,3 +580,9 @@ Built decks/services/ (Aperture_Services_Deck_v1.pdf, 14 pages, no pricing) cove
 - New email copy: no call ask, offers a free website audit, reply "yes". Sent by 3 Haiku agents all at once (no 5-minute gaps, user chose speed). Results in data/prospects/batch2_results_{1,2,3}.json.
 - Scripts: seo_aeo_discover_batch2.py (correct actor input is searchStrings + maxResultsPerQuery), seo_aeo_guess_emails.py.
 - Next: watch for "yes" replies and send audits; need 26 more leads after Apify resets 2027-01-05 or via another source.
+
+### 2026-12-10 - Interior designers Meta automation deck
+- 11-page PDF `decks/interior-designers/Aperture_Interior_Designers_Deck_v1.pdf` (generator `source/build.py`, theme reused from the solar deck): cover, where Meta leads leak, 5-step flow, comment-to-DM mockup, qualify and book mockup, value table, ROI in rupees, internal workflow add-on (project board), voice agent add-on (missed call), pricing, next step.
+- Pricing reuses the unified system tiers (ex GST): Meta automation 22,222; + Workflow 33,333; + Voice 44,444 (1,500 call minutes, 1,000 scored calls; extra minute 10, scored call 5). One-time setup from 25,000 at scoping. Ad spend, numbers and WhatsApp fees at actuals.
+- ROI (all assumptions, labelled): 150 enquiries a month, project margin 2,00,000. Meta 1,24,400 (5.6x), +workflow 1,33,400 (4.0x), +voice 2,13,400 (4.8x). Replace with the studio's real numbers on the call.
+- Committed locally, not pushed (public repo rule for decks).
