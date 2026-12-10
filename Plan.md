@@ -597,3 +597,4 @@ Built decks/services/ (Aperture_Services_Deck_v1.pdf, 14 pages, no pricing) cove
 - Company not found online under that name; no client facts used beyond name and city. All student data is sample.
 - Committed locally, not pushed (deck rule for the public repo). Demo is public on Vercel (noindex).
 - Next: Sanidhya reviews; decide setup fee; send demo link and deck to the client; book the questionnaire session.
+- (same day, later) Deck revised on Sanidhya's feedback: new slide 5 "One week to learn. Then your team relaxes." (Week 1 we learn the process from his team with simple questions: shortlisting, documents per country, fees, reminders, what goes to a counsellor; Week 2 AI starts and team checks; Week 3 onwards team relaxes). It replaces the old knowledge base slide. Wording made simpler on every slide; last slide steps now read Week 1 Learn, Week 1 Set up, Week 2 Check, Week 3 on Relax. Still 12 pages. Demo unchanged.
