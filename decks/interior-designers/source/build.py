@@ -67,12 +67,24 @@ S.append(f'''<section class="s dark">{hd("Meta automation / qualify")}<div class
 <div class="box"><div class="win" style="border-color:#F2EEE7"><span class="dot" style="background:#F2EEE7"></span><span class="dot o"></span>&nbsp;WhatsApp &middot; sample data</div><div class="cb">{msgs}</div></div>
 <div class="box"><div class="win" style="border-color:#F2EEE7"><span class="dot o"></span>&nbsp;Lead card &middot; sample data</div><div style="padding:30px"><div class="big or" style="font-size:54px">Fit: high</div><div style="margin-top:18px">{rws}</div>
 <div style="margin-top:24px"><span class="st o" style="margin-right:10px">Visit Sat 11:00</span><span class="st">In CRM</span></div></div></div></div>{ft(5)}</section>''')
-# 6 value table
-cm=[("First reply","When someone is free","Within seconds, any hour"),("Instagram comments","Missed or answered late","Every keyword gets a DM"),("Qualifying","Back and forth on calls","Done in chat before you call"),("Site visits","Booked for everyone","Booked for real fits only"),("Lead record","Name and number","Full brief and chat attached"),("Follow-up","When you remember","Automatic until they answer")]
-cr="".join(f'<tr><td style="font-weight:700">{a}</td><td style="color:var(--gray)">{b}</td><td style="background:#f8dcc8;font-weight:700">{c}</td></tr>' for a,b,c in cm)
-S.append(f'''<section class="s">{hd("The value")}<div class="ey">The value</div>
-<h2 style="font-size:84px">What changes <span class="hl">for your studio</span></h2>
-<div class="box" style="margin-top:50px;background:var(--card)"><table><tr><th></th><th>Today</th><th>With Aperture</th></tr>{cr}</table></div>{ft(6)}</section>''')
+# 6 CRM
+kc=[("Hot",[("Riya M.","3BHK Pune, 14 lakh",1),("Neha K.","Villa Jaipur, 40 lakh",1)]),("Warm",[("Karan S.","2BHK Indore",0),("Amit P.","Kitchen, Delhi",0)]),("Cold",[("Sunil R.","Just exploring",0)]),("Not a fit",[("Pooja T.","Budget too low",0)])]
+kcols="".join(f'<div class="col" style="min-height:330px"><div class="h"><span>{h}</span><span>{len(c)}</span></div>'+"".join(f'<div class="cd{" al" if a else ""}"><b>{n}</b><span>{t}</span></div>' for n,t,a in c)+'</div>' for h,c in kc)
+S.append(f'''<section class="s">{hd("Built in / CRM")}
+<div class="split" style="justify-content:space-between"><div style="width:800px"><div class="ey">Built in / Your CRM</div>
+<h2 style="font-size:80px">Nothing<br>gets <span class="hl">lost.</span></h2>
+<p class="sub" style="margin-bottom:28px;margin-top:18px;font-size:28px">Every lead goes into one CRM, automatically.</p>
+{li("folder","Sorted by type","Hot, warm, cold or not a fit")}{li("star","Ranked by priority","Best projects on top")}{li("send","Team told instantly","WhatsApp alert for every hot lead")}{li("shield","Full chat saved","Open any lead and see everything")}</div>
+<div class="box" style="width:880px;padding:0"><div class="win"><span class="dot"></span><span class="dot o"></span><span class="dot r"></span><span style="margin-left:14px">Lead CRM / sample</span></div>
+<div style="padding:24px"><div class="kb" style="grid-template-columns:repeat(4,1fr)">{kcols}</div>
+<div style="margin-top:20px;background:var(--or);padding:14px 20px;font-weight:700;font-size:24px">Team alert: Hot lead Riya M., 3BHK Pune. Call today.</div></div></div></div>{ft(6)}</section>''')
+# 7 value
+V=[("Fast","Every enquiry gets a reply in seconds, day or night."),("Nothing lost","Every lead is saved in your CRM with the full chat."),("Right clients","Only serious projects reach your calendar."),("Less work","Your team stops chasing and starts designing.")]
+vt="".join(f'<div class="box pc" style="padding:40px 32px;min-height:400px"><div class="big or" style="font-size:54px;line-height:1.05;text-transform:uppercase">{a}</div><p style="font-size:31px;margin-top:26px;color:#d8d2c8;line-height:1.35">{b}</p></div>' for a,b in V)
+S.append(f'''<section class="s dark">{hd("The value")}<div class="ey">The value</div>
+<h2 style="font-size:92px">What you <span class="or">get</span></h2>
+<div class="cols" style="grid-template-columns:repeat(4,1fr);margin-top:70px">{vt}</div>
+<p class="big" style="font-size:52px;margin-top:90px;text-transform:uppercase">More projects. <span class="or">Less chasing.</span></p>{ft(7,"Aperture")}</section>''')
 # 7 ROI
 R=[("Enquiries no longer lost","Meta automation","150 a month, 20% slip away, a third recovered, 1 in 4 reaches a call, 1 in 5 signs = 0.5 project at ₹2,00,000 margin","₹1,00,000"),
 ("Wasted calls and slow replies","Meta automation","30 no-fit calls skipped x 30 min at ₹1,200, plus 16 hrs of first replies at ₹400","₹24,400"),
@@ -87,7 +99,7 @@ S.append(f'''<section class="s dark">{hd("ROI")}<div class="ey">Return on invest
 <div class="row"><span>+ Workflow</span><b class="or" style="font-size:50px;font-family:'Archivo Black'">4.0x</b></div>
 <div class="row" style="border:none"><span>+ Voice agent</span><b class="or" style="font-size:50px;font-family:'Archivo Black'">4.8x</b></div>
 <p style="font-size:24px;color:#bdb7ad;margin-top:22px;line-height:1.35"><b style="color:#F2EEE7">Break-even:</b> one extra project every 9 months covers the Meta automation fee.</p></div></div>
-<p style="position:absolute;left:104px;bottom:100px;font-size:21px;color:#8a857c;width:1500px">Illustrative assumptions, not guarantees. On the demo call we replace them with your own enquiry volume and margins.</p>{ft(7,"Value is cumulative: Meta ₹1,24,400, with workflow ₹1,33,400, with voice ₹2,13,400")}</section>''')
+<p style="position:absolute;left:104px;bottom:100px;font-size:21px;color:#8a857c;width:1500px">Illustrative assumptions, not guarantees. On the demo call we replace them with your own enquiry volume and margins.</p>{ft(8,"Value is cumulative: Meta ₹1,24,400, with workflow ₹1,33,400, with voice ₹2,13,400")}</section>''')
 # 8 internal workflow
 kb=[("Enquiry",[("Riya M.","3BHK Pune",1),("Karan S.","2BHK Indore",0)]),("Site visit",[("Ananya D.","Sat 11:00",0)]),("Design",[("Mehta villa","Quote sent, day 3",1)]),("Execution",[("Shah flat","Stage 2 due",0)])]
 cols_="".join(f'<div class="col" style="min-height:300px"><div class="h"><span>{h}</span><span>{len(c)}</span></div>'+"".join(f'<div class="cd{" al" if a else ""}"><b>{n}</b><span>{s}</span></div>' for n,s,a in c)+'</div>' for h,c in kb)
@@ -132,5 +144,7 @@ S.append(f'''<section class="s dark" style="padding:0">{hd("Next step")}
 <div style="position:absolute;right:120px;top:150px;width:400px;height:400px;background:var(--or);transform:rotate(-6deg);display:flex;align-items:center;justify-content:center"><svg style="width:320px;height:320px;transform:rotate(6deg)"><use href="#shutter"/></svg></div>
 <div style="position:absolute;right:104px;top:720px;text-align:right;font-size:28px;line-height:1.6;color:#d8d2c8"><b style="color:#fff">Atharva Singh</b> +91 99900 52074<br><b style="color:#fff">Sanidhya Shishodia</b> +91 93683 22072<br>info@aperturecm.in</div>
 <div class="ft"><span>Aperture / Gurugram, India</span><span>11</span></div></section>''')
+import re as _r
+S=[_r.sub(r'(<div class="ft"><span>[^<]*</span><span>)\d\d(</span></div>)',lambda m,i=i:m.group(1)+f"{i+1:02d}"+m.group(2),x) for i,x in enumerate(S)]
 html=f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Aperture for Interior Designers</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"><style>{css}</style></head><body>{syms}{"".join(S)}</body></html>'
 (here/"deck.html").write_text(html)
