@@ -920,3 +920,9 @@ Goal from Sanidhya: stop losing leads by neglect, see leads as flowcharts / time
 ## 42. Claude token revoked and replaced (2026-12-10)
 - 06:38 UTC: every Jas run failed with "OAuth token revoked" (Claude subscription token). CRM/DB were fine; the generic error blamed the CRM, now it names the Claude login (d09cb10).
 - Sanidhya made a new token with the desktop app bundled CLI (claude setup-token); installed on Render (redeployed), bot/.env and the GitHub secret. Local test answered (424 leads). claude CLI is not on PATH: use "~/Library/Application Support/Claude/claude-code/<ver>/<hash>/claude.app/Contents/MacOS/claude" or npm i -g @anthropic-ai/claude-code.
+
+## 43. Review reschedules no longer count as bookings (2026-12-11)
+- Moving a review is logged as another demo_booked call; Jas counted each as a new booking (36 calls, 22 leads).
+- Migration 20261211120000_review_rebook (applied via Claude in Chrome, aperturecmservices-wq): activities.rebook set by trigger (demo_booked on a lead with a booking after its last review outcome), backfilled (14 moved, 22 fresh); get_queue called list and get_activity_feed show rebooks as outcome demo_moved.
+- Jas day_overview: demos = fresh only, reviews_moved separate, kind per booking; AGENT.md rule. CRM: "Review moved" label, Today counter and EOD report count fresh only, lead history shows Review moved.
+- Tested: trigger rollback test rebook=t; 7 Dec = 1 booked + 4 moved. Live dcc80bf.
